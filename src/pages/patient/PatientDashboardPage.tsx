@@ -1,0 +1,209 @@
+import { Link } from 'react-router-dom';
+import { ArrowRight, Bell, CalendarDays, CalendarPlus, UserRound } from 'lucide-react';
+import {
+  Badge,
+  Card,
+  EmptyState,
+  ErrorState,
+  LoadingPanel,
+  MetricCard,
+  buttonClasses,
+} from '@/components/ui';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { AppointmentCard } from '@/features/appointments/components/AppointmentCard';
+import { usePatientAppointments, useNotifications } from '@/features/appointments/hooks';
+import { useAppointmentLookups } from '@/features/appointments/useAppointmentLookups';
+import { splitAppointments, useDocumentTitle } from '@/features/appointments/utils';
+import { useAuth } from '@/features/auth/context';
+import { useClinic } from '@/features/admin/hooks';
+import { formatDateLong, formatTime } from '@/lib/datetime';
+
+export function PatientDashboardPage() {
+  useDocumentTitle('Patient overview');
+  const { user } = useAuth();
+  const appointmentsQuery = usePatientAppointments(user?.id);
+  const notificationsQuery = useNotifications(user?.id);
+  const clinicQuery = useClinic();
+  const { psychologistById, serviceById } = useAppointmentLookups();
+  const timezone = clinicQuery.data?.timezone ?? 'Asia/Kolkata';
+
+  const { upcoming, past } = splitAppointments(appointmentsQuery.data ?? []);
+  const nextAppointment = upcoming[0];
+  const unread = (notificationsQuery.data ?? []).filter((item) => !item.read).length;
+  const firstName = user?.name.split(' ')[0] ?? 'there';
+
+  return (
+    <div className="space-y-7">
+      <PageHeader
+        eyebrow="Patient portal"
+        title={`Hello, ${firstName}.`}
+        description="Your in-person appointments, contact details and clinic updates. Everything here is demo data stored in this browser."
+        actions={
+          <Link to="/book" className={buttonClasses('primary', 'md')}>
+            <CalendarPlus aria-hidden="true" className="size-4" />
+            Book an appointment
+          </Link>
+        }
+        className="border-0 pb-0"
+      />
+
+      {appointmentsQuery.isPending ? (
+        <LoadingPanel label="Loading your appointments" />
+      ) : appointmentsQuery.isError ? (
+        <ErrorState
+          title="Appointments could not be loaded"
+          description="The demo appointment store failed to load. Please retry."
+          onRetry={() => void appointmentsQuery.refetch()}
+        />
+      ) : (
+        <>
+          {nextAppointment ? (
+            <Card tone="forest" padding="lg">
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.16em] text-sage-light uppercase">
+                    Next appointment
+                  </p>
+                  <h2 className="mt-2 text-2xl text-paper sm:text-3xl">
+                    {psychologistById.get(nextAppointment.psychologistId)?.name ?? 'Your psychologist'}
+                  </h2>
+                  <p className="mt-1 text-sm text-paper/70">
+                    {serviceById.get(nextAppointment.serviceId)?.name ?? 'Appointment'} ·{' '}
+                    {formatDateLong(new Date(nextAppointment.startsAt), timezone)} at{' '}
+                    {formatTime(new Date(nextAppointment.startsAt), timezone)}
+                  </p>
+                </div>
+                <Badge tone="sage">{nextAppointment.status === 'confirmed' ? 'Confirmed' : 'Requested'}</Badge>
+              </div>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/70">
+                In person at the MindCare clinic. Arrive a few minutes early; the waiting area is
+                private. Exact address is still a placeholder in this demo.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  to={`/patient/appointments/${nextAppointment.id}`}
+                  className={buttonClasses('secondary', 'sm')}
+                >
+                  View details
+                  <ArrowRight aria-hidden="true" className="size-3.5" />
+                </Link>
+                <Link
+                  to="/patient/appointments"
+                  className={buttonClasses(
+                    'ghost',
+                    'sm',
+                    'border border-paper/25 text-paper hover:bg-paper/10',
+                  )}
+                >
+                  All appointments
+                </Link>
+              </div>
+            </Card>
+          ) : (
+            <EmptyState
+              title="No upcoming appointments"
+              description="When you request a visit it will appear here. You can book with any of our psychologists."
+              icon={<CalendarDays aria-hidden="true" className="size-6" />}
+              action={
+                <Link to="/book" className={buttonClasses('primary', 'md')}>
+                  Book an appointment
+                </Link>
+              }
+            />
+          )}
+
+          <div className="grid gap-4 sm:grid-cols-3">
+            <MetricCard label="Upcoming" value={upcoming.length} hint="Requested or confirmed" />
+            <MetricCard label="Past" value={past.length} hint="Completed, cancelled or no-show" />
+            <MetricCard
+              label="Unread updates"
+              value={unread}
+              hint={unread === 0 ? 'You are all caught up' : 'Demo notifications only'}
+            />
+          </div>
+
+          <div className="grid gap-5 lg:grid-cols-[1.4fr_0.6fr]">
+            <Card padding="lg">
+              <div className="flex items-center justify-between gap-3">
+                <h2 className="text-xl">Coming up</h2>
+                <Link
+                  to="/patient/appointments"
+                  className="text-sm font-medium text-forest underline underline-offset-4"
+                >
+                  View all
+                </Link>
+              </div>
+              <div className="mt-4 space-y-3">
+                {upcoming.slice(0, 3).map((appointment) => (
+                  <AppointmentCard
+                    key={appointment.id}
+                    appointment={appointment}
+                    psychologist={psychologistById.get(appointment.psychologistId)}
+                    service={serviceById.get(appointment.serviceId)}
+                    timezone={timezone}
+                    perspective="patient"
+                    detailsHref={`/patient/appointments/${appointment.id}`}
+                  />
+                ))}
+                {upcoming.length === 0 ? (
+                  <p className="rounded-control border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
+                    Nothing scheduled yet.
+                  </p>
+                ) : null}
+              </div>
+            </Card>
+
+            <div className="space-y-5">
+              <Card padding="lg">
+                <h2 className="text-xl">Quick actions</h2>
+                <ul className="mt-3 space-y-2">
+                  <li>
+                    <Link
+                      to="/book"
+                      className="flex items-center gap-2.5 rounded-control px-2 py-2 text-sm text-forest hover:bg-sage-light/60"
+                    >
+                      <CalendarPlus aria-hidden="true" className="size-4 text-sage" />
+                      Request another appointment
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/patient/profile"
+                      className="flex items-center gap-2.5 rounded-control px-2 py-2 text-sm text-forest hover:bg-sage-light/60"
+                    >
+                      <UserRound aria-hidden="true" className="size-4 text-sage" />
+                      Check your contact details
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      to="/patient/notifications"
+                      className="flex items-center gap-2.5 rounded-control px-2 py-2 text-sm text-forest hover:bg-sage-light/60"
+                    >
+                      <Bell aria-hidden="true" className="size-4 text-sage" />
+                      Read clinic updates
+                    </Link>
+                  </li>
+                </ul>
+              </Card>
+
+              <Card tone="cream" padding="lg">
+                <h2 className="text-lg">Need urgent help?</h2>
+                <p className="mt-2 text-sm leading-relaxed text-muted">
+                  This portal is not monitored for emergencies. Contact local emergency services if
+                  you or someone else is in immediate danger.
+                </p>
+                <Link
+                  to="/policies/emergency"
+                  className="mt-3 inline-block text-sm font-medium text-forest underline underline-offset-4"
+                >
+                  Emergency guidance
+                </Link>
+              </Card>
+            </div>
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
