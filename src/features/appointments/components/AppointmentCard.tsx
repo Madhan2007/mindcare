@@ -32,7 +32,7 @@ export function AppointmentCard({
 }: AppointmentCardProps) {
   const startsAt = new Date(appointment.startsAt);
   const endsAt = new Date(appointment.endsAt);
-  const isPast = startsAt.getTime() < Date.now();
+  const isPast = ['completed', 'cancelled', 'no_show'].includes(appointment.status);
 
   const title =
     perspective === 'psychologist' || perspective === 'admin'

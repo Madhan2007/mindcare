@@ -1,5 +1,5 @@
-import { createBrowserRouter, Navigate, Outlet } from 'react-router-dom';
-import { ScrollToTop } from '@/components/shared/ScrollToTop';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
+import { lazy, type ComponentType } from 'react';
 import { RequireRole } from '@/features/auth/RequireRole';
 import {
   AdminLayout,
@@ -7,49 +7,121 @@ import {
   PsychologistLayout,
   PublicLayout,
 } from '@/app/layouts';
-import { HomePage } from '@/pages/public/HomePage';
-import { AboutPage } from '@/pages/public/AboutPage';
-import { ServicesPage } from '@/pages/public/ServicesPage';
-import { PsychologistsPage } from '@/pages/public/PsychologistsPage';
-import { PsychologistProfilePage } from '@/pages/public/PsychologistProfilePage';
-import { BookingStartPage } from '@/pages/public/BookingStartPage';
-import { BookingPage } from '@/pages/public/BookingPage';
-import { ContactPage } from '@/pages/public/ContactPage';
-import { LoginPage } from '@/pages/public/LoginPage';
-import { RegisterPage } from '@/pages/public/RegisterPage';
-import { PoliciesPage } from '@/pages/public/PoliciesPage';
+import { RootLayout } from '@/app/router/RootLayout';
 import {
   AccessDeniedPage,
   NotFoundPage,
   RouteErrorPage,
 } from '@/pages/public/ErrorPages';
-import { PatientDashboardPage } from '@/pages/patient/PatientDashboardPage';
-import { PatientAppointmentsPage } from '@/pages/patient/PatientAppointmentsPage';
-import { PatientAppointmentDetailPage } from '@/pages/patient/PatientAppointmentDetailPage';
-import { PatientProfilePage } from '@/pages/patient/PatientProfilePage';
-import { PatientNotificationsPage } from '@/pages/patient/PatientNotificationsPage';
-import { PsychologistDashboardPage } from '@/pages/psychologist/PsychologistDashboardPage';
-import { PsychologistSchedulePage } from '@/pages/psychologist/PsychologistSchedulePage';
-import { PsychologistAppointmentsPage } from '@/pages/psychologist/PsychologistAppointmentsPage';
-import { PsychologistAvailabilityPage } from '@/pages/psychologist/PsychologistAvailabilityPage';
-import { PsychologistProfilePage as PsychologistPublicProfileEditorPage } from '@/pages/psychologist/PsychologistProfilePage';
-import { AdminDashboardPage } from '@/pages/admin/AdminDashboardPage';
-import { AdminAppointmentsPage } from '@/pages/admin/AdminAppointmentsPage';
-import { AdminPsychologistsPage } from '@/pages/admin/AdminPsychologistsPage';
-import { AdminPatientsPage } from '@/pages/admin/AdminPatientsPage';
-import { AdminServicesPage } from '@/pages/admin/AdminServicesPage';
-import { AdminAvailabilityPage } from '@/pages/admin/AdminAvailabilityPage';
-import { AdminReviewsPage } from '@/pages/admin/AdminReviewsPage';
-import { AdminSettingsPage } from '@/pages/admin/AdminSettingsPage';
 
-function RootLayout() {
-  return (
-    <>
-      <ScrollToTop />
-      <Outlet />
-    </>
-  );
+/**
+ * Route-level code splitting: each page becomes its own chunk so the public entry bundle stays
+ * small. Pages are named exports, so this helper maps the named export to a lazy default.
+ */
+function lazyPage(loader: () => Promise<Record<string, ComponentType>>, exportName: string) {
+  return lazy(async () => {
+    const module = await loader();
+    const Page = module[exportName];
+    if (!Page) throw new Error(`Missing page export "${exportName}"`);
+    return { default: Page };
+  });
 }
+
+const HomePage = lazyPage(() => import('@/pages/public/HomePage'), 'HomePage');
+const AboutPage = lazyPage(() => import('@/pages/public/AboutPage'), 'AboutPage');
+const ServicesPage = lazyPage(() => import('@/pages/public/ServicesPage'), 'ServicesPage');
+const PsychologistsPage = lazyPage(
+  () => import('@/pages/public/PsychologistsPage'),
+  'PsychologistsPage',
+);
+const PsychologistProfilePage = lazyPage(
+  () => import('@/pages/public/PsychologistProfilePage'),
+  'PsychologistProfilePage',
+);
+const BookingStartPage = lazyPage(
+  () => import('@/pages/public/BookingStartPage'),
+  'BookingStartPage',
+);
+const BookingPage = lazyPage(() => import('@/pages/public/BookingPage'), 'BookingPage');
+const ContactPage = lazyPage(() => import('@/pages/public/ContactPage'), 'ContactPage');
+const LoginPage = lazyPage(() => import('@/pages/public/LoginPage'), 'LoginPage');
+const RegisterPage = lazyPage(() => import('@/pages/public/RegisterPage'), 'RegisterPage');
+const PoliciesPage = lazyPage(() => import('@/pages/public/PoliciesPage'), 'PoliciesPage');
+
+const PatientDashboardPage = lazyPage(
+  () => import('@/pages/patient/PatientDashboardPage'),
+  'PatientDashboardPage',
+);
+const PatientAppointmentsPage = lazyPage(
+  () => import('@/pages/patient/PatientAppointmentsPage'),
+  'PatientAppointmentsPage',
+);
+const PatientAppointmentDetailPage = lazyPage(
+  () => import('@/pages/patient/PatientAppointmentDetailPage'),
+  'PatientAppointmentDetailPage',
+);
+const PatientProfilePage = lazyPage(
+  () => import('@/pages/patient/PatientProfilePage'),
+  'PatientProfilePage',
+);
+const PatientNotificationsPage = lazyPage(
+  () => import('@/pages/patient/PatientNotificationsPage'),
+  'PatientNotificationsPage',
+);
+
+const PsychologistDashboardPage = lazyPage(
+  () => import('@/pages/psychologist/PsychologistDashboardPage'),
+  'PsychologistDashboardPage',
+);
+const PsychologistSchedulePage = lazyPage(
+  () => import('@/pages/psychologist/PsychologistSchedulePage'),
+  'PsychologistSchedulePage',
+);
+const PsychologistAppointmentsPage = lazyPage(
+  () => import('@/pages/psychologist/PsychologistAppointmentsPage'),
+  'PsychologistAppointmentsPage',
+);
+const PsychologistAvailabilityPage = lazyPage(
+  () => import('@/pages/psychologist/PsychologistAvailabilityPage'),
+  'PsychologistAvailabilityPage',
+);
+const PsychologistPublicProfileEditorPage = lazyPage(
+  () => import('@/pages/psychologist/PsychologistProfilePage'),
+  'PsychologistProfilePage',
+);
+
+const AdminDashboardPage = lazyPage(
+  () => import('@/pages/admin/AdminDashboardPage'),
+  'AdminDashboardPage',
+);
+const AdminAppointmentsPage = lazyPage(
+  () => import('@/pages/admin/AdminAppointmentsPage'),
+  'AdminAppointmentsPage',
+);
+const AdminPsychologistsPage = lazyPage(
+  () => import('@/pages/admin/AdminPsychologistsPage'),
+  'AdminPsychologistsPage',
+);
+const AdminPatientsPage = lazyPage(
+  () => import('@/pages/admin/AdminPatientsPage'),
+  'AdminPatientsPage',
+);
+const AdminServicesPage = lazyPage(
+  () => import('@/pages/admin/AdminServicesPage'),
+  'AdminServicesPage',
+);
+const AdminAvailabilityPage = lazyPage(
+  () => import('@/pages/admin/AdminAvailabilityPage'),
+  'AdminAvailabilityPage',
+);
+const AdminReviewsPage = lazyPage(
+  () => import('@/pages/admin/AdminReviewsPage'),
+  'AdminReviewsPage',
+);
+const AdminSettingsPage = lazyPage(
+  () => import('@/pages/admin/AdminSettingsPage'),
+  'AdminSettingsPage',
+);
 
 export const router = createBrowserRouter([
   {

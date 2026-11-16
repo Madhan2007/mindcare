@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import { ArrowRight, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { buttonClasses } from '@/components/ui/Button';
@@ -18,12 +18,7 @@ export function PublicHeader() {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const location = useLocation();
   const { user } = useAuth();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
 
   useEffect(() => {
     if (!open) return;
@@ -133,6 +128,7 @@ export function PublicHeader() {
                   key={item.to}
                   to={item.to}
                   end={item.end}
+                  onClick={() => setOpen(false)}
                   className={({ isActive }) =>
                     cn(
                       'flex items-center justify-between border-b border-border/70 py-3.5 text-base font-medium',
@@ -146,15 +142,27 @@ export function PublicHeader() {
               ))}
             </nav>
             <div className="mt-6 flex flex-col gap-3">
-              <Link to="/book" className={buttonClasses('primary', 'md', 'w-full')}>
+              <Link
+                to="/book"
+                onClick={() => setOpen(false)}
+                className={buttonClasses('primary', 'md', 'w-full')}
+              >
                 Book an appointment
               </Link>
               {user && portalHome ? (
-                <Link to={portalHome} className={buttonClasses('secondary', 'md', 'w-full')}>
+                <Link
+                  to={portalHome}
+                  onClick={() => setOpen(false)}
+                  className={buttonClasses('secondary', 'md', 'w-full')}
+                >
                   Go to {ROLE_LABELS[user.role]} area
                 </Link>
               ) : (
-                <Link to="/login" className={buttonClasses('secondary', 'md', 'w-full')}>
+                <Link
+                  to="/login"
+                  onClick={() => setOpen(false)}
+                  className={buttonClasses('secondary', 'md', 'w-full')}
+                >
                   Sign in
                 </Link>
               )}

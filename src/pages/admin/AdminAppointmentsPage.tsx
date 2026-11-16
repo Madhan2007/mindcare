@@ -131,7 +131,9 @@ export function AdminAppointmentsPage() {
     {
       key: 'actions',
       header: 'Actions',
-      render: (appointment) => <AppointmentStatusActions appointment={appointment} />,
+      render: (appointment) => (
+        <AppointmentStatusActions appointment={appointment} layout="stacked" />
+      ),
     },
   ];
 

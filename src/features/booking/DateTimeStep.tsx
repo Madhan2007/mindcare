@@ -63,7 +63,11 @@ export function DateTimeStep({
 
       <div className="mt-5">
         <h3 className="text-sm font-semibold text-forest">Date</h3>
-        <div className="mt-2 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 hide-scrollbar">
+        <div
+          role="group"
+          aria-label="Choose a date"
+          className="mt-2 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2"
+        >
           {dates.map((key) => {
             const selected = key === dateKey;
             const date = clinicNoon(key);

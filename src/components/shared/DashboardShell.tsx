@@ -56,10 +56,6 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
   const current = findNavItem(nav, location.pathname);
 
   useEffect(() => {
-    setDrawerOpen(false);
-  }, [location.pathname]);
-
-  useEffect(() => {
     if (!drawerOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';

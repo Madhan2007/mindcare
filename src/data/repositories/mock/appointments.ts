@@ -2,12 +2,11 @@ import { getDemoState, mutateDemoState, simulateLatency } from '@/data/demoStore
 import { addMinutes, toDateKey } from '@/lib/datetime';
 import { DomainError } from '@/lib/errors';
 import { generateDayAvailability, isSlotBlockingStatus } from '@/features/availability/slots';
-import { ALLOWED_TRANSITIONS } from '@/features/appointments/transitions';
+import { canTransition } from '@/features/appointments/transitions';
 import type {
   Appointment,
   AppointmentFilter,
   AppointmentRequestInput,
-  AppointmentStatus,
   PatientProfile,
 } from '@/types/domain';
 import type { AppointmentRepository } from '../types';
@@ -198,7 +197,7 @@ export const mockAppointmentRepository: AppointmentRepository = {
       const index = state.appointments.findIndex((appointment) => appointment.id === id);
       const current = index === -1 ? undefined : state.appointments[index];
       if (!current) return;
-      if (!ALLOWED_TRANSITIONS[current.status].includes(status)) {
+      if (!canTransition(current, status)) {
         throw new DomainError(
           'VALIDATION_ERROR',
           `An appointment marked “${current.status}” cannot be changed to “${status}”.`,

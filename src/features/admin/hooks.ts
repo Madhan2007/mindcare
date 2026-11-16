@@ -26,7 +26,8 @@ export function useUpdatePatient() {
   return useMutation({
     mutationFn: ({ id, patch }: { id: string; patch: PatientUpdate }) =>
       patientRepository.update(id, patch),
-    onSuccess: () => {
+    onSuccess: (patient) => {
+      queryClient.setQueryData([...queryKeys.patients, patient.id], patient);
       void queryClient.invalidateQueries({ queryKey: queryKeys.patients });
     },
   });
@@ -40,7 +41,8 @@ export function useUpdateClinic() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: (patch: Partial<ClinicProfile>) => clinicRepository.update(patch),
-    onSuccess: () => {
+    onSuccess: (clinic) => {
+      queryClient.setQueryData(queryKeys.clinic, clinic);
       void queryClient.invalidateQueries({ queryKey: queryKeys.clinic });
     },
   });

@@ -42,7 +42,9 @@ export function useUpdatePsychologist() {
   return useMutation({
     mutationFn: ({ id, patch }: { id: string; patch: PsychologistUpdate }) =>
       psychologistRepository.update(id, patch),
-    onSuccess: () => {
+    onSuccess: (psychologist) => {
+      queryClient.setQueryData(queryKeys.psychologistById(psychologist.id), psychologist);
+      queryClient.setQueryData(queryKeys.psychologist(psychologist.slug), psychologist);
       void queryClient.invalidateQueries({ queryKey: queryKeys.psychologists });
       void queryClient.invalidateQueries({ queryKey: ['psychologist'] });
     },

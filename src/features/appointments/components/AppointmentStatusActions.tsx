@@ -3,9 +3,13 @@ import { Ban, Check, CheckCheck, UserX } from 'lucide-react';
 import type { Appointment, AppointmentStatus } from '@/types/domain';
 import { Button, ConfirmDialog, useToast } from '@/components/ui';
 import { useUpdateAppointmentStatus } from '@/features/appointments/hooks';
-import { allowedNextStatuses } from '@/features/appointments/transitions';
+import {
+  allowedNextStatuses,
+  availableStatusActions,
+} from '@/features/appointments/transitions';
 import { statusLabel } from '@/components/ui/Badge';
 import { toUserMessage } from '@/lib/errors';
+import { cn } from '@/lib/cn';
 
 interface ActionMeta {
   label: string;
@@ -35,17 +39,32 @@ const CONFIRMATION_TONE: Record<AppointmentStatus, string> = {
  * Only offers transitions the repository will actually accept, then asks for confirmation
  * before writing. Keeps psychologist and admin actions consistent.
  */
-export function AppointmentStatusActions({ appointment }: { appointment: Appointment }) {
-  const nextStatuses = allowedNextStatuses(appointment.status);
+export function AppointmentStatusActions({
+  appointment,
+  layout = 'inline',
+}: {
+  appointment: Appointment;
+  layout?: 'inline' | 'stacked';
+}) {
+  const structurallyAllowed = allowedNextStatuses(appointment.status);
+  const now = new Date();
+  const nextStatuses = availableStatusActions(appointment, now);
+  const startsInFuture = new Date(appointment.startsAt).getTime() > now.getTime();
+  const waitingOnStart =
+    startsInFuture && structurallyAllowed.some((s) => s === 'completed' || s === 'no_show');
   const mutation = useUpdateAppointmentStatus();
   const { toast } = useToast();
   const [pendingStatus, setPendingStatus] = useState<AppointmentStatus | null>(null);
 
   if (nextStatuses.length === 0) {
     return (
-      <p className="text-xs text-muted">
-        {statusLabel(appointment.status)} — no further demo actions.
-      </p>
+      <div className="space-y-1">
+        <p className="text-xs text-muted">
+          {waitingOnStart
+            ? 'Completion and no-show can be recorded once the appointment has started.'
+            : `${statusLabel(appointment.status)} — no further demo actions.`}
+        </p>
+      </div>
     );
   }
 
@@ -70,7 +89,13 @@ export function AppointmentStatusActions({ appointment }: { appointment: Appoint
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2">
+      <div
+        className={cn(
+          layout === 'stacked'
+            ? 'flex flex-col items-stretch gap-2'
+            : 'flex flex-wrap items-center gap-2',
+        )}
+      >
         {nextStatuses.map((status) => {
           const meta = ACTION_META[status];
           const Icon = meta.icon;
@@ -88,6 +113,12 @@ export function AppointmentStatusActions({ appointment }: { appointment: Appoint
           );
         })}
       </div>
+
+      {waitingOnStart ? (
+        <p className="text-xs text-muted">
+          Completion and no-show can be recorded once the appointment has started.
+        </p>
+      ) : null}
 
       {mutation.isError ? (
         <p role="alert" className="mt-2 text-xs text-danger">

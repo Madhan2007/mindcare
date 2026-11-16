@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CalendarOff, Clock, Info, Plus, Trash2 } from 'lucide-react';
 import {
   Badge,
@@ -40,11 +40,6 @@ import {
 import { cn } from '@/lib/cn';
 
 const weekdayOrder: ReadonlyArray<Weekday> = [1, 2, 3, 4, 5, 6, 0];
-
-const weekdayOptions = weekdayOrder.map((weekday) => ({
-  value: String(weekday),
-  label: WEEKDAY_LABELS[weekday],
-}));
 
 let ruleCounter = 0;
 function createRule(weekday: Weekday = 1): AvailabilityRule {
@@ -112,7 +107,7 @@ export function PsychologistAvailabilityPage() {
   const timezone = clinicQuery.data?.timezone ?? 'Asia/Kolkata';
   const todayKey = clinicToday();
 
-  const [rules, setRules] = useState<ReadonlyArray<AvailabilityRule>>([]);
+  const [rulesDraft, setRulesDraft] = useState<ReadonlyArray<AvailabilityRule> | null>(null);
   const [rulesError, setRulesError] = useState<string | null>(null);
 
   const [exceptionDate, setExceptionDate] = useState('');
@@ -124,15 +119,12 @@ export function PsychologistAvailabilityPage() {
   const [pendingRemoval, setPendingRemoval] = useState<AvailabilityException | null>(null);
 
   const profile = profileQuery.data ?? null;
-
-  useEffect(() => {
-    if (profile) setRules(profile.availability);
-  }, [profile]);
+  const rules = rulesDraft ?? profile?.availability ?? [];
 
   const dirty = useMemo(() => {
-    if (!profile) return false;
-    return JSON.stringify(profile.availability) !== JSON.stringify(rules);
-  }, [profile, rules]);
+    if (rulesDraft === null) return false;
+    return JSON.stringify(profile?.availability ?? []) !== JSON.stringify(rulesDraft);
+  }, [profile, rulesDraft]);
 
   const myExceptions = useMemo(
     () =>
@@ -147,8 +139,10 @@ export function PsychologistAvailabilityPage() {
   );
 
   const updateRule = (id: string, patch: Partial<AvailabilityRule>) => {
-    setRules((current) =>
-      current.map((rule) => (rule.id === id ? { ...rule, ...patch } : rule)),
+    setRulesDraft((current) =>
+      (current ?? profile?.availability ?? []).map((rule) =>
+        rule.id === id ? { ...rule, ...patch } : rule,
+      ),
     );
     setRulesError(null);
   };
@@ -164,6 +158,7 @@ export function PsychologistAvailabilityPage() {
       { id: profile.id, patch: { availability: [...rules] } },
       {
         onSuccess: () => {
+          setRulesDraft(null);
           setRulesError(null);
           toast({
             title: 'Demo availability saved',
@@ -266,7 +261,12 @@ export function PsychologistAvailabilityPage() {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => setRules((current) => [...current, createRule()])}
+                  onClick={() =>
+                    setRulesDraft((current) => [
+                      ...(current ?? profile?.availability ?? []),
+                      createRule(),
+                    ])
+                  }
                 >
                   <Plus aria-hidden="true" className="size-4" />
                   Add window
@@ -344,7 +344,11 @@ export function PsychologistAvailabilityPage() {
                               size="sm"
                               aria-label={`Remove ${WEEKDAY_LABELS[weekday]} window`}
                               onClick={() =>
-                                setRules((current) => current.filter((item) => item.id !== rule.id))
+                                setRulesDraft((current) =>
+                                  (current ?? profile?.availability ?? []).filter(
+                                    (item) => item.id !== rule.id,
+                                  ),
+                                )
                               }
                             >
                               <Trash2 aria-hidden="true" className="size-4" />
@@ -378,7 +382,7 @@ export function PsychologistAvailabilityPage() {
                 <Button
                   variant="secondary"
                   onClick={() => {
-                    if (profile) setRules(profile.availability);
+                    setRulesDraft(null);
                     setRulesError(null);
                   }}
                   disabled={!dirty || updateProfile.isPending}

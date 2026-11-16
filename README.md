@@ -15,10 +15,28 @@ A single-clinic, in-person psychology counselling appointment platform.
 
 1. Read `AGENTS.md`.
 2. Read `docs/design.md`, `docs/product-requirements.md` and `docs/architecture.md`.
-3. Read `docs/implementation-plan.md`.
+3. Read `docs/implementation-plan.md` and `docs/implementation-status.md`.
 4. Use OpenCode's `@mindcare-orchestrator` agent or the `/mindcare-build` command.
-5. Implement Phase 0 and Phase 1 only unless explicitly asked to continue.
+5. Phases 0–6 (complete demo frontend) are implemented. Phase 7 (Supabase) is the next planned
+   milestone; do not start it without explicit approval.
 6. Verify the app with the commands in `docs/development-workflow.md`.
+
+## Local development
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run typecheck
+npm run lint
+npm run test
+npm run build
+npm run preview
+```
+
+Demo roles are selected on `/login` (no password). All data is fictional and stored only in the
+browser; there is no backend, authentication provider, notification delivery or payment.
+`docs/implementation-status.md` records what is implemented, current verification results and
+known limitations.
 
 ## OpenCode files
 

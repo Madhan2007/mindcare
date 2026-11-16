@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { CalendarOff, Clock, Info, Plus, Trash2 } from 'lucide-react';
 import {
   Badge,
@@ -51,7 +51,9 @@ export function AdminAvailabilityPage() {
   const timezone = clinicQuery.data?.timezone ?? 'Asia/Kolkata';
   const todayKey = clinicToday();
 
-  const [hours, setHours] = useState<ReadonlyArray<{ days: string; hours: string }>>([]);
+  const [hoursDraft, setHoursDraft] = useState<
+    ReadonlyArray<{ days: string; hours: string }> | null
+  >(null);
   const [hoursError, setHoursError] = useState<string | null>(null);
 
   const [closureDate, setClosureDate] = useState('');
@@ -59,14 +61,14 @@ export function AdminAvailabilityPage() {
   const [closureError, setClosureError] = useState<string | null>(null);
   const [pendingRemoval, setPendingRemoval] = useState<AvailabilityException | null>(null);
 
-  useEffect(() => {
-    if (clinicQuery.data) setHours(clinicQuery.data.openingHours);
-  }, [clinicQuery.data]);
+  const hours = hoursDraft ?? clinicQuery.data?.openingHours ?? [];
 
   const hoursDirty = useMemo(() => {
-    if (!clinicQuery.data) return false;
-    return JSON.stringify(clinicQuery.data.openingHours) !== JSON.stringify(hours);
-  }, [clinicQuery.data, hours]);
+    if (hoursDraft === null) return false;
+    return (
+      JSON.stringify(hoursDraft) !== JSON.stringify(clinicQuery.data?.openingHours ?? [])
+    );
+  }, [clinicQuery.data, hoursDraft]);
 
   const psychologists = psychologistsQuery.data ?? [];
   const psychologistName = (id: string | null) =>
@@ -86,6 +88,7 @@ export function AdminAvailabilityPage() {
       { openingHours: [...hours] },
       {
         onSuccess: () => {
+          setHoursDraft(null);
           toast({
             title: 'Demo clinic hours saved',
             description: 'Opening hours are stored in this browser only.',
@@ -196,8 +199,8 @@ export function AdminAvailabilityPage() {
                         id={`hours-days-${index}`}
                         value={row.days}
                         onChange={(event) =>
-                          setHours((current) =>
-                            current.map((item, itemIndex) =>
+                          setHoursDraft((current) =>
+                            (current ?? clinicQuery.data?.openingHours ?? []).map((item, itemIndex) =>
                               itemIndex === index ? { ...item, days: event.target.value } : item,
                             ),
                           )
@@ -216,8 +219,8 @@ export function AdminAvailabilityPage() {
                         id={`hours-value-${index}`}
                         value={row.hours}
                         onChange={(event) =>
-                          setHours((current) =>
-                            current.map((item, itemIndex) =>
+                          setHoursDraft((current) =>
+                            (current ?? clinicQuery.data?.openingHours ?? []).map((item, itemIndex) =>
                               itemIndex === index ? { ...item, hours: event.target.value } : item,
                             ),
                           )
@@ -230,7 +233,11 @@ export function AdminAvailabilityPage() {
                       size="sm"
                       aria-label={`Remove opening hours row ${index + 1}`}
                       onClick={() =>
-                        setHours((current) => current.filter((_, itemIndex) => itemIndex !== index))
+                        setHoursDraft((current) =>
+                          (current ?? clinicQuery.data?.openingHours ?? []).filter(
+                            (_, itemIndex) => itemIndex !== index,
+                          ),
+                        )
                       }
                     >
                       <Trash2 aria-hidden="true" className="size-4" />
@@ -244,7 +251,10 @@ export function AdminAvailabilityPage() {
                 size="sm"
                 className="mt-3"
                 onClick={() => {
-                  setHours((current) => [...current, { days: '', hours: '' }]);
+                  setHoursDraft((current) => [
+                    ...(current ?? clinicQuery.data?.openingHours ?? []),
+                    { days: '', hours: '' },
+                  ]);
                   setHoursError(null);
                 }}
               >
@@ -270,7 +280,7 @@ export function AdminAvailabilityPage() {
                 <Button
                   variant="secondary"
                   onClick={() => {
-                    if (clinicQuery.data) setHours(clinicQuery.data.openingHours);
+                    setHoursDraft(null);
                     setHoursError(null);
                   }}
                   disabled={!hoursDirty || updateClinic.isPending}

@@ -6,7 +6,6 @@ import { ClipboardList, Pencil, Plus } from 'lucide-react';
 import {
   Badge,
   Button,
-  Card,
   CheckboxField,
   ConfirmDialog,
   DataTable,

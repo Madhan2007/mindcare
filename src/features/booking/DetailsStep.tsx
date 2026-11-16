@@ -19,8 +19,7 @@ export const bookingDetailsSchema = z.object({
   logisticsNote: z
     .string()
     .max(280, 'Please keep this note under 280 characters')
-    .optional()
-    .default(''),
+    .optional(),
   demoAcknowledgement: z.boolean().refine((value) => value, {
     message: 'Please confirm you understand this is a demo request',
   }),
@@ -31,7 +30,7 @@ export type BookingDetails = z.infer<typeof bookingDetailsSchema>;
 interface DetailsStepProps {
   form: UseFormReturn<BookingDetails>;
   isSignedInPatient: boolean;
-  onContinue: () => void;
+  onContinue: (values: BookingDetails) => void;
   onBack: () => void;
 }
 

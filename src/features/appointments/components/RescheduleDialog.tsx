@@ -8,7 +8,9 @@ import {
   addDaysToDateKey,
   formatDateShort,
   formatDateLong,
+  formatTime,
   formatWeekday,
+  toDateKey,
 } from '@/lib/datetime';
 import { toUserMessage } from '@/lib/errors';
 import { cn } from '@/lib/cn';
@@ -33,7 +35,10 @@ export function RescheduleDialog({
   timezone,
 }: RescheduleDialogProps) {
   const todayKey = clinicToday();
-  const [dateKey, setDateKey] = useState(todayKey);
+  const appointmentDateKey = toDateKey(new Date(appointment.startsAt), timezone);
+  const [dateKey, setDateKey] = useState(
+    appointmentDateKey >= todayKey ? appointmentDateKey : todayKey,
+  );
   const [selectedSlot, setSelectedSlot] = useState('');
   const slotsQuery = useDayAvailability(
     psychologist.id,
@@ -91,7 +96,7 @@ export function RescheduleDialog({
       <div>
         <p className="text-sm text-muted">
           Current time: {formatDateLong(new Date(appointment.startsAt), timezone)} at{' '}
-          {formatDateShort(new Date(appointment.startsAt), timezone)}
+          {formatTime(new Date(appointment.startsAt), timezone)} IST
         </p>
 
         <div className="mt-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 hide-scrollbar">
@@ -142,6 +147,11 @@ export function RescheduleDialog({
                   type="button"
                   disabled={!slot.isAvailable}
                   aria-pressed={slot.start === selectedSlot}
+                  aria-label={
+                    slot.isAvailable
+                      ? `${slot.label}, available`
+                      : `${slot.label}, unavailable: ${slot.unavailableReason ?? 'not available'}`
+                  }
                   title={slot.unavailableReason}
                   onClick={() => setSelectedSlot(slot.start)}
                   className={cn(
@@ -177,7 +187,8 @@ export function RescheduleDialog({
         {selectedSlot ? (
           <p className="mt-3 flex items-center gap-1.5 text-xs text-success">
             <Check aria-hidden="true" className="size-3.5" />
-            New time selected: {formatDateLong(new Date(selectedSlot), timezone)}
+            New time selected: {formatDateLong(new Date(selectedSlot), timezone)} at{' '}
+            {formatTime(new Date(selectedSlot), timezone)} IST
           </p>
         ) : null}
       </div>

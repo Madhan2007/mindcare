@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -57,35 +57,33 @@ export function BookingPage() {
   const [selectedSlot, setSelectedSlot] = useState('');
   const [details, setDetails] = useState<BookingDetails | null>(null);
   const [confirmation, setConfirmation] = useState<AppointmentRequestResult | null>(null);
-  const [alreadyPrefilled, setAlreadyPrefilled] = useState(false);
 
   const todayKey = clinicToday();
   const timezone = clinicQuery.data?.timezone ?? 'Asia/Kolkata';
   const psychologist = psychologistQuery.data ?? null;
   const service = (servicesQuery.data ?? []).find((item) => item.id === serviceId) ?? null;
 
+  // Prefill contact details for a signed-in demo patient once their profile resolves.
+  const patientDefaults = useMemo<BookingDetails | undefined>(() => {
+    if (!isPatient || !patientQuery.data) return undefined;
+    return {
+      ...emptyDetails,
+      fullName: patientQuery.data.fullName,
+      email: patientQuery.data.email,
+      phone: patientQuery.data.phone,
+    };
+  }, [isPatient, patientQuery.data]);
+
   const form = useForm<BookingDetails>({
     resolver: zodResolver(bookingDetailsSchema),
     defaultValues: emptyDetails,
+    values: patientDefaults,
     mode: 'onTouched',
   });
 
   const requestMutation = useRequestAppointment();
 
   useDocumentTitle(psychologist ? `Book with ${psychologist.name}` : 'Book an appointment');
-
-  // Prefill contact details once for a signed-in demo patient.
-  useEffect(() => {
-    if (!isPatient || alreadyPrefilled || !patientQuery.data) return;
-    const patient = patientQuery.data;
-    form.reset({
-      ...emptyDetails,
-      fullName: patient.fullName,
-      email: patient.email,
-      phone: patient.phone,
-    });
-    setAlreadyPrefilled(true);
-  }, [isPatient, alreadyPrefilled, patientQuery.data, form]);
 
   if (psychologistQuery.isPending || servicesQuery.isPending) {
     return (
@@ -221,8 +219,12 @@ export function BookingPage() {
           <Badge tone="warning">Demo booking — nothing is sent to the clinic</Badge>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-[1.55fr_0.45fr] lg:gap-10">
-          <div className="rounded-panel border border-border bg-paper/80 p-5 shadow-soft sm:p-7">
+        <h1 className="mb-6 text-2xl text-forest sm:text-3xl">
+          Book an appointment with {psychologist.name}
+        </h1>
+
+        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10">
+          <div className="min-w-0 rounded-panel border border-border bg-paper/80 p-5 shadow-soft sm:p-7">
             <BookingStepper current={step} />
 
             {step === 1 ? (
@@ -281,7 +283,7 @@ export function BookingPage() {
             ) : null}
           </div>
 
-          <aside className="space-y-4">
+          <aside className="min-w-0 space-y-4">
             <BookingSummary
               psychologist={psychologist}
               service={service}

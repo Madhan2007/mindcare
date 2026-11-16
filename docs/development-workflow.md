@@ -1,5 +1,11 @@
 # Development Workflow
 
+## Current project state
+
+The app is already scaffolded in this repository. Use `npm install` once, then `npm run dev`.
+Do not re-run the Vite scaffold command below; it exists only as a record of how a fresh project
+should be created.
+
 ## Repository setup
 
 First inspect the machine and repository:
