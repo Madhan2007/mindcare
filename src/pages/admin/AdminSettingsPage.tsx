@@ -23,7 +23,7 @@ import { toUserMessage } from '@/lib/errors';
 import { CLINIC_TIMEZONE_LABEL } from '@/lib/datetime';
 
 const settingsSchema = z.object({
-  name: z.string().min(2, 'Enter the clinic name').max(80, 'Keep it under 80 characters'),
+  name: z.string().min(2, 'Enter the MindCare name').max(80, 'Keep it under 80 characters'),
   descriptor: z.string().min(2, 'Enter a short descriptor').max(80, 'Keep it under 80 characters'),
   tagline: z.string().min(5, 'Enter a tagline').max(120, 'Keep it under 120 characters'),
   addressLine1: z.string().min(3, 'Enter the first address line').max(120, 'Keep it under 120 characters'),
@@ -50,7 +50,7 @@ const settingsSchema = z.object({
 type SettingsValues = z.infer<typeof settingsSchema>;
 
 export function AdminSettingsPage() {
-  useDocumentTitle('Clinic settings');
+  useDocumentTitle('MindCare settings');
   const clinicQuery = useClinic();
   const updateClinic = useUpdateClinic();
   const queryClient = useQueryClient();
@@ -147,18 +147,18 @@ export function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Clinic admin"
-        title="Clinic settings"
-        description="Clinic identity, contact details and booking policy. Placeholder values stay visibly flagged until the clinic owner supplies real details."
+        eyebrow="MindCare admin"
+        title="MindCare settings"
+        description="MindCare identity, contact details and enquiry policy. Placeholder values stay visibly flagged until the service owner supplies real details."
         className="border-0 pb-0"
       />
 
       {clinicQuery.isPending ? (
-        <LoadingPanel label="Loading clinic settings" />
+        <LoadingPanel label="Loading settings" />
       ) : clinicQuery.isError || !clinic ? (
         <ErrorState
           title="Settings could not be loaded"
-          description="The demo clinic profile failed to load. Please retry."
+          description="The demo service profile failed to load. Please retry."
           onRetry={() => void clinicQuery.refetch()}
         />
       ) : (
@@ -173,7 +173,7 @@ export function AdminSettingsPage() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <TextField
                   id="clinic-name"
-                  label="Clinic name"
+                  label="MindCare name"
                   required
                   error={errors.name?.message}
                   {...register('name')}
@@ -182,7 +182,7 @@ export function AdminSettingsPage() {
                   id="clinic-descriptor"
                   label="Descriptor"
                   required
-                  hint="e.g. Psychology & Wellness Clinic"
+                  hint="e.g. Emotional & Mental Wellness Support"
                   error={errors.descriptor?.message}
                   {...register('descriptor')}
                 />

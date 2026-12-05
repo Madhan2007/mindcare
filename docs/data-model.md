@@ -2,6 +2,10 @@
 
 **Status:** Proposed for the Supabase phase. The first UI milestone uses typed mock repositories.
 
+Internal names (`patient`, `psychologist`, `appointment`, `clinic`) are retained in the schema and
+TypeScript types for compatibility with the original data model. The visible product language is
+client, support team, conversation and MindCare.
+
 ## Core tables
 
 ### `profiles`
@@ -55,10 +59,10 @@
 
 ### `availability_exceptions`
 - `id uuid primary key`
-- `psychologist_id uuid null` — null can represent clinic-wide closure
+- `psychologist_id uuid null` — null can represent a service-wide closure
 - `starts_at timestamptz`
 - `ends_at timestamptz`
-- `exception_type text check in ('leave','break','clinic_closed','extra_hours')`
+- `exception_type text check in ('leave','break','clinic_closed','extra_hours')` — `clinic_closed` internally means a service-wide closure
 - `reason text null` — operational reason only, not clinical notes
 
 ### `appointments`
@@ -70,7 +74,8 @@
 - `ends_at timestamptz`
 - `status text check in ('requested','confirmed','completed','cancelled','no_show')`
 - `patient_timezone text`
-- `booking_reference text unique`
+- `channel text check in ('whatsapp','google_meet','email','phone')` — agreed conversation channel
+- `booking_reference text unique` — conversation reference
 - `created_at timestamptz`
 - `updated_at timestamptz`
 - `cancelled_at timestamptz null`
@@ -111,7 +116,7 @@
 ## Relationships
 
 - One auth user has one profile.
-- A profile may be a patient, psychologist or admin.
+- A profile may be a client (`patient`), support-team member (`psychologist`) or admin.
 - One psychologist can have many availability rules and appointments.
 - One patient can have many appointments.
 - One service can be booked many times.
@@ -121,14 +126,14 @@
 ## Constraints and indexes
 
 - `ends_at > starts_at`.
-- `duration` must match selected service policy at booking time.
+- `duration` must match the selected support-format policy at booking time.
 - Index appointments by `(psychologist_id, starts_at)`.
 - Index patient appointment history by `(patient_id, starts_at desc)`.
 - Index appointment status and start time for admin operations.
-- Enforce no overlapping active appointments for the same psychologist using a PostgreSQL range/exclusion constraint or equivalent transaction-safe mechanism.
-- Cancelled appointments should not block future bookings.
+- Enforce no overlapping active conversations for the same support-team member using a PostgreSQL range/exclusion constraint or equivalent transaction-safe mechanism.
+- Cancelled conversations should not block future bookings.
 - Use a status transition function/policy to prevent invalid state changes.
 
 ## Privacy
 
-Do not create `clinical_notes`, `diagnoses`, `symptoms`, `medications` or therapy-session tables in the booking MVP. If the clinic later requires clinical records, treat that as a separate regulated/high-sensitivity product scope with legal, professional and security review.
+Do not create `clinical_notes`, `diagnoses`, `symptoms`, `medications` or therapy-session tables in the enquiry MVP. If MindCare later requires clinical records, treat that as a separate regulated/high-sensitivity product scope with legal, professional and security review.

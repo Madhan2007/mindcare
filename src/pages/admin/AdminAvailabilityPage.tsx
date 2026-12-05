@@ -39,7 +39,7 @@ import { cn } from '@/lib/cn';
 const weekdayOrder: ReadonlyArray<Weekday> = [1, 2, 3, 4, 5, 6, 0];
 
 export function AdminAvailabilityPage() {
-  useDocumentTitle('Clinic availability');
+  useDocumentTitle('Service availability');
   const clinicQuery = useClinic();
   const exceptionsQuery = useAvailabilityExceptions();
   const psychologistsQuery = usePsychologists({ includeInactive: true });
@@ -72,7 +72,7 @@ export function AdminAvailabilityPage() {
 
   const psychologists = psychologistsQuery.data ?? [];
   const psychologistName = (id: string | null) =>
-    id === null ? 'Clinic-wide' : (psychologists.find((item) => item.id === id)?.name ?? 'Unknown');
+    id === null ? 'Service-wide' : (psychologists.find((item) => item.id === id)?.name ?? 'Unknown');
 
   const exceptions = (exceptionsQuery.data ?? [])
     .slice()
@@ -90,7 +90,7 @@ export function AdminAvailabilityPage() {
         onSuccess: () => {
           setHoursDraft(null);
           toast({
-            title: 'Demo clinic hours saved',
+            title: 'Demo working hours saved',
             description: 'Opening hours are stored in this browser only.',
             tone: 'success',
           });
@@ -151,23 +151,23 @@ export function AdminAvailabilityPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Clinic admin"
-        title="Clinic availability"
-        description="Opening hours, clinic closures and clinician exceptions. All times follow the clinic timezone."
+        eyebrow="MindCare admin"
+        title="Service availability"
+        description="Working hours, service closures and team exceptions. All times follow the MindCare timezone."
         className="border-0 pb-0"
       />
 
       <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
         <Clock aria-hidden="true" className="size-3.5" />
-        Clinic timezone: <span className="font-medium text-forest">{timezone}</span>
+        MindCare timezone: <span className="font-medium text-forest">{timezone}</span>
       </p>
 
       {clinicQuery.isPending ? (
-        <LoadingPanel label="Loading clinic settings" />
+        <LoadingPanel label="Loading availability settings" />
       ) : clinicQuery.isError || !clinicQuery.data ? (
         <ErrorState
-          title="Clinic settings could not be loaded"
-          description="The demo clinic profile failed to load. Please retry."
+          title="Availability settings could not be loaded"
+          description="The demo service profile failed to load. Please retry."
           onRetry={() => void clinicQuery.refetch()}
         />
       ) : (
@@ -178,7 +178,7 @@ export function AdminAvailabilityPage() {
                 <div>
                   <h2 className="text-xl">Opening hours</h2>
                   <p className="mt-1 text-sm text-muted">
-                    Displayed on the public contact page. Slot generation uses clinician working
+                    Displayed on the public contact page. Slot generation uses team working
                     windows below.
                   </p>
                 </div>
@@ -293,8 +293,8 @@ export function AdminAvailabilityPage() {
             <Card padding="lg">
               <h2 className="text-xl">Exceptions and closures</h2>
               <p className="mt-1 text-sm text-muted">
-                Clinic closures block every psychologist. Psychologist leave and breaks are added by
-                the clinician.
+                Service closures block every support-team member. Team leave and breaks are added by
+                the support-team member.
               </p>
 
               {exceptionsQuery.isPending ? (
@@ -322,7 +322,7 @@ export function AdminAvailabilityPage() {
                             }
                           >
                             {exception.type === 'clinic_closed'
-                              ? 'Clinic closed'
+                              ? 'Service closed'
                               : exception.type === 'leave'
                                 ? 'Leave'
                                 : 'Break'}
@@ -359,12 +359,12 @@ export function AdminAvailabilityPage() {
             </Card>
 
             <Card padding="lg">
-              <h2 className="text-xl">Clinician working windows</h2>
+              <h2 className="text-xl">Team working windows</h2>
               <p className="mt-1 text-sm text-muted">
                 Read-only overview. Psychologists manage their own windows from their portal.
               </p>
               {psychologistsQuery.isPending ? (
-                <LoadingPanel label="Loading clinicians" />
+                <LoadingPanel label="Loading team members" />
               ) : (
                 <div className="mt-4 space-y-4">
                   {psychologists.map((psychologist) => (
@@ -399,10 +399,10 @@ export function AdminAvailabilityPage() {
 
           <div className="space-y-5">
             <Card padding="lg">
-              <h2 className="text-lg">Add a clinic closure</h2>
+              <h2 className="text-lg">Add a service closure</h2>
               <p className="mt-1 text-sm leading-relaxed text-muted">
-                A closure removes every appointment slot for that date in the demo. It does not move
-                existing appointments.
+                A closure removes every conversation slot for that date in the demo. It does not move
+                existing conversations.
               </p>
 
               <div className="mt-4 space-y-3.5">
@@ -424,7 +424,7 @@ export function AdminAvailabilityPage() {
                   required
                   rows={2}
                   maxLength={120}
-                  hint="Shown to clinic staff only."
+                  hint="Shown to MindCare staff only."
                   value={closureReason}
                   onChange={(event) => {
                     setClosureReason(event.target.value);
@@ -452,8 +452,8 @@ export function AdminAvailabilityPage() {
               <div className="flex items-start gap-2.5">
                 <Info aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-forest" />
                 <p className="text-xs leading-relaxed text-ink/80">
-                  The clinic timezone is {timezone}. In production, timestamps would be stored as
-                  timestamptz and slot generation would run against reviewed clinic configuration.
+                  The MindCare timezone is {timezone}. In production, timestamps would be stored as
+                  timestamptz and slot generation would run against reviewed service configuration.
                 </p>
               </div>
             </Card>

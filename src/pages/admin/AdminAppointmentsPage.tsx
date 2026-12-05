@@ -31,7 +31,7 @@ function isStatusFilter(value: string | null): value is StatusFilter {
 }
 
 export function AdminAppointmentsPage() {
-  useDocumentTitle('Appointments');
+  useDocumentTitle('Conversations');
   const appointmentsQuery = useAllAppointments();
   const clinicQuery = useClinic();
   const psychologists = usePsychologists({ includeInactive: true });
@@ -143,9 +143,9 @@ export function AdminAppointmentsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Clinic admin"
-        title="Appointments"
-        description="Search and filter demo appointment requests. Only operational details are shown — no clinical content exists in this dataset."
+        eyebrow="MindCare admin"
+        title="Conversations"
+        description="Search and filter demo conversation requests. Only operational details are shown — no clinical content exists in this dataset."
         className="border-0 pb-0"
       />
 
@@ -228,18 +228,18 @@ export function AdminAppointmentsPage() {
       </Card>
 
       {appointmentsQuery.isPending ? (
-        <LoadingPanel label="Loading appointments" />
+        <LoadingPanel label="Loading conversations" />
       ) : appointmentsQuery.isError ? (
         <ErrorState
-          title="Appointments could not be loaded"
-          description="The demo appointment store failed to load. Please retry."
+          title="Conversations could not be loaded"
+          description="The demo conversation store failed to load. Please retry."
           onRetry={() => void appointmentsQuery.refetch()}
         />
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={<CalendarClock aria-hidden="true" className="size-6" />}
-          title="No appointments match these filters"
-          description="Adjust the search or filters. Demo bookings you create will appear here immediately."
+          title="No conversations match these filters"
+          description="Adjust the search or filters. New demo requests will appear here immediately."
           action={
             filtersActive ? (
               <button
@@ -257,7 +257,7 @@ export function AdminAppointmentsPage() {
           rows={filtered}
           columns={columns}
           getRowKey={(appointment) => appointment.id}
-          caption="Appointment requests and confirmed visits"
+          caption="Conversation requests and confirmed arrangements"
         />
       )}
 

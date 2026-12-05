@@ -128,7 +128,7 @@ function PsychologistEditDialog({
     <Dialog
       open={open}
       onClose={onClose}
-      title={psychologist ? `Edit ${psychologist.name}` : 'Edit psychologist'}
+      title={psychologist ? `Edit ${psychologist.name}` : 'Edit team member'}
       description="Name, professional title and verification are fixed in this demo. Content changes are stored locally."
       size="lg"
       footer={
@@ -206,7 +206,7 @@ function PsychologistEditDialog({
 }
 
 export function AdminPsychologistsPage() {
-  useDocumentTitle('Psychologists');
+  useDocumentTitle('Support team');
   const psychologistsQuery = usePsychologists({ includeInactive: true });
   const updateMutation = useUpdatePsychologist();
   const { toast } = useToast();
@@ -312,9 +312,9 @@ export function AdminPsychologistsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Clinic admin"
-        title="Psychologists"
-        description="Professional profiles shown in the public directory. Deactivating hides a profile from new bookings in the demo."
+        eyebrow="MindCare admin"
+        title="Support team"
+        description="Internal support-team profiles used for the demo workspace. Public provider credentials are not published until the client confirms them."
         className="border-0 pb-0"
       />
 
@@ -345,13 +345,13 @@ export function AdminPsychologistsPage() {
       ) : psychologistsQuery.isError ? (
         <ErrorState
           title="Profiles could not be loaded"
-          description="The demo directory failed to load. Please retry."
+          description="The demo support-team list failed to load. Please retry."
           onRetry={() => void psychologistsQuery.refetch()}
         />
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={<Stethoscope aria-hidden="true" className="size-6" />}
-          title="No profiles match"
+          title="No team members match"
           description="Try a different name, specialty or language."
           action={
             query ? (

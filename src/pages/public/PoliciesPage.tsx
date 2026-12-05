@@ -17,42 +17,49 @@ const policies: Record<string, PolicyDoc> = {
     title: 'Privacy notice',
     eyebrow: 'Policy',
     intro:
-      'This notice explains what the MindCare booking website collects and why. It is a demo template pending review by the clinic owner and a qualified privacy adviser.',
+      'This notice explains what the MindCare website collects and why. It is a review-prototype template pending confirmation by the service owner and a qualified privacy adviser.',
     sections: [
       {
         heading: 'What we collect',
         body: [
-          'Your name, email address and phone number, the psychologist and service you choose, and the appointment time you request.',
-          'An optional logistics note (for example accessibility needs or who is attending). Please do not include symptoms, diagnoses, trauma history or other clinical information in that field.',
-          'No payment details are collected on this website.',
+          'Your name, email address, an optional phone number, your preferred way to be contacted, and an optional short note.',
+          'Please do not include symptoms, diagnoses, trauma history, medication details or other sensitive information in that note. We only need enough information to reply and arrange a conversation.',
+          'No payment details are collected on this website, and no clinical records are created.',
         ],
       },
       {
         heading: 'Why we collect it',
         body: [
-          'To coordinate and confirm your in-person appointment, and to contact you if the clinic needs to change or cancel it.',
-          'Essential appointment communication is separate from any optional clinic updates. Optional marketing consent is never pre-checked.',
+          'To reply to your enquiry and, if you choose, to arrange an online conversation over WhatsApp or Google Meet.',
+          'Essential conversation-related communication is separate from any optional updates. Optional consent is never pre-checked.',
         ],
       },
       {
-        heading: 'How this demo stores data',
+        heading: 'How this prototype stores data',
         body: [
-          'In this frontend preview, demo requests are stored only in your browser’s local storage on this device. They are not sent to a clinic, server or third party.',
-          'Clearing your browser storage removes the demo data permanently. The admin portal includes a reset action for demo records.',
+          'Demo requests are stored only in your browser’s local storage on this device. They are not sent to MindCare, a server or a third party.',
+          'No WhatsApp message, email, Google Meet link, appointment or payment is created. Clearing your browser storage removes the demo data permanently.',
+        ],
+      },
+      {
+        heading: 'Messaging and meeting tools',
+        body: [
+          'When a live service is connected, WhatsApp and Google Meet are third-party platforms with their own privacy terms. MindCare would share meeting details only after a time is agreed and would keep messages discreet.',
+          'Please do not use WhatsApp for urgent or crisis contact. MindCare does not monitor messages for emergencies.',
         ],
       },
       {
         heading: 'Production commitments',
         body: [
-          'When the backend launches, patient data will be held in Supabase PostgreSQL with row-level security so patients can read only their own records and psychologists only appointments assigned to them.',
-          'Access will be logged, retention periods defined, and a breach response process documented before any real personal data is collected. Indian privacy obligations, including the Digital Personal Data Protection Act and rules in force at launch, must be reviewed by the clinic.',
+          'Before any real personal data is collected, access controls, retention periods, a breach response process and the applicable Indian privacy obligations (including the Digital Personal Data Protection Act and rules in force at launch) must be reviewed by the service owner and qualified advisers.',
+          'In production, clients would be able to read only their own records, and support-team members only the conversations assigned to them.',
         ],
       },
       {
         heading: 'Your choices',
         body: [
-          'You may ask the clinic what information it holds about you, request corrections, or ask for deletion where the clinic is not legally required to retain it.',
-          'Do not use this demo website for real personal or clinical information.',
+          'You may ask what information is held about you, request corrections, or ask for deletion where there is no legal requirement to retain it.',
+          'Do not use this prototype for real personal or clinical information.',
         ],
       },
     ],
@@ -61,34 +68,41 @@ const policies: Record<string, PolicyDoc> = {
     title: 'Terms of use',
     eyebrow: 'Policy',
     intro:
-      'These terms describe the intended use of the MindCare website. They are a demo template and require review before launch.',
+      'These terms describe the intended use of the MindCare website. They are a review-prototype template and require confirmation before launch.',
     sections: [
       {
         heading: 'What this website is',
         body: [
-          'A clinic information and appointment-request service for one in-person psychology clinic.',
-          'It is not a diagnostic tool, a treatment service, a crisis line or a substitute for professional assessment.',
+          'An information and enquiry service for MindCare, a non-clinical emotional and mental wellness support service delivered online through WhatsApp and Google Meet.',
+          'It is not a diagnostic tool, clinical treatment service, psychiatric service, crisis line or substitute for professional mental healthcare.',
         ],
       },
       {
-        heading: 'Appointment requests',
+        heading: 'Enquiries and conversations',
         body: [
-          'A submitted request is not a confirmed appointment. The clinic reviews requests according to its confirmation policy and confirms by email or phone.',
-          'Availability shown on this website is advisory. The clinic may need to offer an alternative time.',
+          'A submitted enquiry is not a confirmed conversation. Any time, format or arrangement would be agreed directly with you first.',
+          'Google Meet details are shared only after a time is agreed. This website does not create meeting links or schedule meetings on its own.',
         ],
       },
       {
-        heading: 'Acceptable use',
+        heading: 'Your responsibilities',
         body: [
           'Do not submit false information, another person’s details without their permission, or clinical information about a third party.',
           'Do not attempt to access another person’s portal, probe the service for vulnerabilities, or interfere with its operation.',
         ],
       },
       {
+        heading: 'Scope and limitations',
+        body: [
+          'MindCare does not provide diagnosis, psychological assessment, psychiatric care, medication advice or clinical psychotherapy unless a separately verified and authorised service is agreed and described in writing.',
+          'Provider qualifications, consultation length and any future fees are not confirmed in this prototype and must not be inferred from sample content.',
+        ],
+      },
+      {
         heading: 'Demo status',
         body: [
-          'This build is a frontend demonstration with fictional data. No real appointment, payment, email or SMS is created.',
-          'Demo metrics, reviews and profiles are labelled and must not be treated as real clinic claims.',
+          'This build is a frontend demonstration with fictional data. No real message, meeting link, appointment or payment is created.',
+          'Sample resources, demo metrics and profiles are labelled and must not be treated as real service claims.',
         ],
       },
     ],
@@ -97,27 +111,27 @@ const policies: Record<string, PolicyDoc> = {
     title: 'Cancellation & rescheduling',
     eyebrow: 'Policy',
     intro:
-      'The clinic needs enough notice to offer a cancelled slot to someone else. The exact policy must be confirmed by the clinic before launch.',
+      'MindCare has not yet confirmed a live cancellation policy. This page describes the demo behaviour only and must be replaced before launch.',
     sections: [
       {
-        heading: 'Demo policy used in this preview',
+        heading: 'Demo behaviour in this preview',
         body: [
-          'Requests and confirmed appointments can be cancelled or rescheduled from the patient portal while more than 24 hours remain before the start time.',
-          'Inside 24 hours, the portal will not offer self-service changes; you would need to contact the clinic directly.',
+          'Conversation records in the demo portal can be cancelled or rescheduled while more than 24 hours remain before the start time.',
+          'Inside 24 hours, the portal will not offer self-service changes. In a live service, you would contact MindCare directly.',
         ],
       },
       {
         heading: 'What happens when you cancel',
         body: [
-          'The slot is released and the appointment status becomes “cancelled”. Cancelled appointments no longer block availability.',
-          'The clinic’s final policy may include a late-cancellation or no-show fee. No fee is charged in this demo.',
+          'The demo record status becomes “cancelled” and the time no longer blocks demo availability.',
+          'Any real notice period, late-cancellation or no-show policy must be confirmed by the service owner. No fee is charged in this prototype.',
         ],
       },
       {
-        heading: 'Clinic-initiated changes',
+        heading: 'Changes to an arranged time',
         body: [
-          'If the clinic needs to move an appointment, staff will contact you using the details on your booking and offer an alternative time.',
-          'Changes made by clinic staff are recorded in the appointment history in the production system.',
+          'If a time needs to move, the team would contact you using the details you provided and offer an alternative.',
+          'If you have not received a reply, please do not assume a conversation is confirmed.',
         ],
       },
     ],
@@ -132,21 +146,21 @@ const policies: Record<string, PolicyDoc> = {
         heading: 'If there is immediate danger',
         body: [
           'Contact your local emergency number immediately, or go to the nearest emergency department.',
-          'This website does not display crisis phone numbers because the clinic has not yet verified which local services to list. Number guidance varies by country; use the official emergency number for where you are.',
+          'This website does not display crisis phone numbers because MindCare has not yet verified which local services to list. Number guidance varies by country; use the official emergency number for where you are.',
         ],
       },
       {
         heading: 'If you are worried about someone else',
         body: [
           'Stay with the person if it is safe to do so, and help them contact emergency services or a trusted professional.',
-          'Do not wait for a website reply. MindCare does not monitor messages for crisis support.',
+          'Do not wait for a website, WhatsApp or email reply. MindCare does not monitor messages for crisis support.',
         ],
       },
       {
         heading: 'What MindCare can help with',
         body: [
-          'Ongoing in-person counselling for concerns that are not immediately life-threatening.',
-          'The clinic can discuss whether its services are appropriate, but it cannot provide crisis or emergency care through this website.',
+          'Non-clinical emotional wellness conversations for concerns that are not immediately life-threatening.',
+          'MindCare can discuss whether its support is appropriate, but it cannot provide crisis or emergency care.',
         ],
       },
     ],

@@ -24,7 +24,7 @@ export function PublicLayout() {
 
 export function PatientLayout() {
   return (
-    <DashboardShell nav={patientNav} areaLabel="Patient portal" tone="patient">
+    <DashboardShell nav={patientNav} areaLabel="Client portal" tone="patient">
       <Outlet />
     </DashboardShell>
   );
@@ -32,7 +32,7 @@ export function PatientLayout() {
 
 export function PsychologistLayout() {
   return (
-    <DashboardShell nav={psychologistNav} areaLabel="Psychologist portal" tone="psychologist">
+    <DashboardShell nav={psychologistNav} areaLabel="Support team portal" tone="psychologist">
       <Outlet />
     </DashboardShell>
   );
@@ -40,7 +40,7 @@ export function PsychologistLayout() {
 
 export function AdminLayout() {
   return (
-    <DashboardShell nav={adminNav} areaLabel="Clinic admin" tone="admin">
+    <DashboardShell nav={adminNav} areaLabel="MindCare admin" tone="admin">
       <Outlet />
     </DashboardShell>
   );

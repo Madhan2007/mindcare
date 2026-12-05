@@ -2,110 +2,118 @@
 
 ## 1. Product summary
 
-MindCare is a responsive website for one psychology counselling clinic. It helps prospective patients learn about the clinic, review its psychologists and services, and request in-person appointments. It also gives clinic staff role-specific tools to manage appointments and availability.
+MindCare is a responsive website for one emotional and mental wellness support service. It helps
+visitors learn about the service, read self-care resources and start an introductory conversation
+online through WhatsApp or Google Meet. It also provides demo client, support-team and admin views
+for reviewing a future operations model.
+
+The support is **non-clinical**. It is not diagnosis, psychotherapy, psychiatric care, medication
+advice or crisis support.
 
 ## 2. Goals
 
-1. Make the clinic trustworthy, welcoming and easy to contact.
-2. Make psychologist expertise and credentials understandable.
-3. Make in-person appointment booking straightforward.
-4. Reduce manual appointment coordination for clinic staff.
-5. Provide role-appropriate views for patients, psychologists and administrators.
-6. Protect personal information through data minimization and clear access boundaries.
+1. Make MindCare feel trustworthy, warm, discreet and easy to approach.
+2. Explain honestly what the service does and does not offer.
+3. Make a first contact simple: start with a simple hello.
+4. Offer sample self-care resources and clear FAQs.
+5. Provide role-appropriate demo views for clients, support team and administrators.
+6. Protect personal information through data minimization and clear boundaries.
 
 ## 3. Non-goals for the initial release
 
-- Multiple clinic marketplace or provider comparison across clinics.
-- Online video/audio counselling.
-- Diagnosis, symptom scoring, treatment recommendations or crisis triage.
-- Clinical records, session notes or prescription management.
-- AI therapist/chatbot.
+- Multiple-clinic marketplace or provider comparison.
+- Clinical diagnosis, symptom scoring, treatment recommendations or crisis triage.
+- Clinical records, session notes, prescriptions or medical history.
+- AI therapist, chatbot, diagnostic or triage features.
 - Live payment gateway. Payment is deferred.
 - Native mobile apps.
+- Public psychologist directory, professional credentials or public pricing until confirmed.
 
 ## 4. Personas and permissions
 
 ### Visitor
-- View public pages, services, psychologist profiles and clinic contact details.
-- Start the appointment request flow.
+- View public pages, support formats, resources, FAQs and contact channels.
+- Start the appointment enquiry flow.
 - Cannot access private dashboards.
 
-### Patient
-- Manage their own basic profile.
-- Create an appointment request.
-- View, reschedule or cancel their own eligible appointments.
-- See only their own appointment history and notifications.
+### Client
+- Manage their own basic contact profile.
+- View, reschedule or cancel their own demo conversations.
+- See only their own demo conversation history and updates.
 
-### Psychologist
-- View appointments assigned to them.
-- View limited appointment logistics needed to provide the service.
-- Manage their own availability subject to clinic policy.
-- Update appointment status where authorized.
-- Cannot browse all patients or access unrelated clinician schedules unless authorized.
+### Support team
+- View conversations assigned to them.
+- View limited logistics needed to arrange the conversation.
+- Manage their own demo availability.
+- Update conversation status where authorized.
+- Cannot browse all clients or unrelated schedules unless authorized.
 
-### Clinic administrator
-- Manage clinic users, psychologist profiles, services, schedules and appointments.
-- View operational reports.
-- Access only information necessary for clinic operations.
-- Sensitive clinical information is outside this product's MVP scope.
+### MindCare administrator
+- Manage demo users, support-team profiles, support formats, schedules and conversations.
+- View operational demo reports.
+- Access only information necessary for operations.
+- Clinical information is outside this product's scope.
 
 ## 5. Public pages
 
 | Page | Route | Requirements |
 |---|---|---|
-| Home | `/` | Hero, clinic value proposition, services preview, psychologist preview, process, FAQs, CTA |
-| About | `/about` | Mission, values, clinic approach, team |
-| Services | `/services` | Service descriptions, duration, audience, fee display policy |
-| Psychologists | `/psychologists` | Directory, filters, profile cards |
-| Psychologist profile | `/psychologists/:slug` | Photo, name, verified credentials, expertise, languages, experience, availability CTA |
-| Booking | `/book/:psychologistId` | Service, date, slot, contact details, review and request confirmation |
-| Contact | `/contact` | Address, opening hours, phone/email, map placeholder/link, directions |
-| Login | `/login` | Authentication UI |
-| Register | `/register` | Minimal patient registration |
+| Home | `/` | Hero, introduction, seven reasons, purpose, seven promises, offer/not-offer, resources preview, FAQ preview, final CTA, footer |
+| About | `/about` | Mission, approach, values and team introduction without invented credentials |
+| Support formats | `/services` | Format descriptions, online delivery, who it may suit, fee display policy |
+| Resources | `/resources` | Sample articles, self-care tips, activities and guides & worksheets with category filtering |
+| Resource detail | `/resources/:slug` | Educational sample content, section list, boundaries and related resources |
+| FAQ | `/faq` | Honest answers about scope, channels, confidentiality, fees and emergencies |
+| Contact | `/contact` | WhatsApp/email contact, online hours, discretion guidance and enquiry CTA |
+| Enquiry | `/book` | Minimal demo request form and clearly labelled demo confirmation |
+| Login | `/login` | Demo role selection for review |
+| Register | `/register` | Minimal future client account presentation |
+| Policies | `/policies/*` | Privacy, terms, cancellation and emergency guidance |
 
-## 6. Patient portal
+## 6. Client portal
 
-- `/patient/dashboard`: next appointment, quick actions, booking summary.
-- `/patient/appointments`: upcoming and past appointments with status filters.
-- `/patient/appointments/:id`: date, time, clinician, service, clinic location and policy.
+- `/patient/dashboard`: next demo conversation, quick actions, summary.
+- `/patient/appointments`: upcoming and past conversations with status filters.
+- `/patient/appointments/:id`: date, time, team member, format, online logistics and policy.
 - `/patient/profile`: name, email, phone and communication preference.
-- `/patient/notifications`: booking and clinic updates.
+- `/patient/notifications`: demo conversation and MindCare updates.
 
-Patients must not see clinical notes or another patient's information.
+Clients must not see clinical notes or another client's information.
 
-## 7. Psychologist portal
+## 7. Support-team portal
 
-- `/psychologist/dashboard`: today's schedule and upcoming appointments.
+- `/psychologist/dashboard`: today's online schedule and upcoming requests.
 - `/psychologist/schedule`: calendar/list views.
-- `/psychologist/appointments`: assigned appointments and statuses.
+- `/psychologist/appointments`: assigned conversations and statuses.
 - `/psychologist/availability`: working days, time windows, breaks and leave requests.
-- `/psychologist/profile`: public professional profile fields.
+- `/psychologist/profile`: internal demo team profile.
 
 ## 8. Admin portal
 
-- `/admin/dashboard`: appointment counts, today's schedule, operational summary.
-- `/admin/appointments`: searchable/filterable appointment table.
-- `/admin/psychologists`: add/edit/deactivate professional profiles.
-- `/admin/patients`: minimum patient account details needed for operations.
-- `/admin/services`: service name, description, duration and fee display.
-- `/admin/availability`: clinic hours, psychologist availability and holidays.
+- `/admin/dashboard`: conversation counts, today's schedule, operational summary.
+- `/admin/appointments`: searchable/filterable conversation table.
+- `/admin/psychologists`: support-team records and activation.
+- `/admin/patients`: minimum client contact details needed for operations.
+- `/admin/services`: support-format name, description, duration and fee display.
+- `/admin/availability`: working hours, team availability and closures.
 - `/admin/reviews`: moderate submitted reviews; reviews are optional and require consent.
-- `/admin/settings`: clinic name, address, contact, timezone and booking policies.
+- `/admin/settings`: MindCare identity, contact, timezone and enquiry policies.
 
-## 9. Booking requirements
+## 9. Enquiry requirements
 
-- Patient selects a psychologist and a clinic service.
-- Patient selects a date and one available start time.
-- The UI displays the clinic's timezone and in-person location.
-- Patient provides only minimum contact details required to coordinate the visit.
-- Patient reviews all details before submitting.
-- Booking statuses: `requested`, `confirmed`, `completed`, `cancelled`, `no_show`.
-- The initial frontend may use clearly labelled mock data only.
-- Later backend must re-check availability atomically at submission time.
-- Never trust a slot merely because it appeared available in a browser.
+- Visitor provides a name, email, optional phone, preferred channel, optional availability and an
+  optional short note.
+- The UI explains that the service is online, non-clinical and not an emergency service.
+- The visitor reviews all details before submitting.
+- Demo statuses and terminology use conversation language: `requested`, `confirmed`,
+  `completed`, `cancelled`, `no_show`.
+- The initial frontend uses clearly labelled demo data only.
+- A later backend must re-check availability atomically at submission time and never trust a
+  slot merely because it appeared available in a browser.
 - Reschedule/cancel actions must respect configurable notice periods.
-- Do not allow overlapping appointments for the same psychologist.
-- A clinic may choose manual confirmation or automatic confirmation; make this a configurable policy. Initial demo can show request-submitted status.
+- Do not allow overlapping conversations for the same team member.
+- A future service may choose manual confirmation or automatic confirmation; the demo shows
+  request-submitted status.
 
 ## 10. UX states
 
@@ -123,15 +131,21 @@ Every data-driven page must handle:
 - Use calm, non-judgmental language.
 - Never promise a cure or guaranteed outcome.
 - Do not use manipulative urgency or fear-based copy.
-- Credentials shown in demo must be clearly fictional placeholders, not fabricated real-world claims.
-- Testimonials must be clearly marked as sample content until real, consented testimonials are provided.
+- Credentials, durations, prices and provider details must remain unpublished until confirmed.
+- Testimonials must be clearly marked as sample content until real, consented testimonials are
+  provided.
 - Include privacy, terms, cancellation policy and emergency disclaimer links.
+- Never display a WhatsApp number, email, meeting link or address that has not been supplied.
 
 ## 12. Success criteria
 
-- A visitor can reach a psychologist profile in no more than two navigation steps from the home page.
-- The booking flow clearly communicates service, clinician, date, time and location before submission.
+- A visitor can reach a support format, resource or enquiry page in no more than two navigation
+  steps from the home page.
+- The enquiry flow clearly communicates service, online format, contact channel and what happens
+  next before submission.
 - All key pages work at mobile, tablet and desktop widths.
 - Keyboard users can navigate all controls.
 - No private dashboard data is exposed on public pages.
 - All demo-only functionality is explicitly labelled.
+- No message delivery, meeting link, booking confirmation, credential or payment success is
+  fabricated.

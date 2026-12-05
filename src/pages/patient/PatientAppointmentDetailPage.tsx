@@ -36,19 +36,19 @@ export function PatientAppointmentDetailPage() {
   const [cancelOpen, setCancelOpen] = useState(false);
   const [rescheduleOpen, setRescheduleOpen] = useState(false);
 
-  useDocumentTitle(appointment ? `Appointment ${appointment.reference}` : 'Appointment details');
+  useDocumentTitle(appointment ? `Conversation ${appointment.reference}` : 'Conversation details');
   const timezone = clinicQuery.data?.timezone ?? 'Asia/Kolkata';
   const noticeHours = clinicQuery.data?.cancellationNoticeHours ?? 24;
 
   if (appointmentQuery.isPending) {
-    return <LoadingPanel label="Loading appointment" />;
+    return <LoadingPanel label="Loading conversation" />;
   }
 
   if (appointmentQuery.isError) {
     return (
       <ErrorState
-        title="Appointment could not be loaded"
-        description="The demo appointment store failed to load. Please retry."
+        title="Conversation could not be loaded"
+        description="The demo conversation store failed to load. Please retry."
         onRetry={() => void appointmentQuery.refetch()}
       />
     );
@@ -57,11 +57,11 @@ export function PatientAppointmentDetailPage() {
   if (!appointment) {
     return (
       <EmptyState
-        title="Appointment not found"
-        description="This appointment may have been removed from the demo store."
+        title="Conversation not found"
+        description="This conversation may have been removed from the demo store."
         action={
           <Link to="/patient/appointments" className={buttonClasses('primary', 'md')}>
-            Back to appointments
+            Back to conversations
           </Link>
         }
       />
@@ -73,13 +73,13 @@ export function PatientAppointmentDetailPage() {
     return (
       <Card padding="lg" className="mx-auto max-w-lg text-center">
         <ShieldAlert aria-hidden="true" className="mx-auto size-8 text-warning" />
-        <h1 className="mt-4 text-2xl">This appointment is not yours</h1>
+        <h1 className="mt-4 text-2xl">This conversation is not yours</h1>
         <p className="mt-2 text-sm leading-relaxed text-muted">
-          For privacy, a patient can only open their own appointment. This check exists in the
+          For privacy, a client can only open their own conversation. This check exists in the
           frontend demo; production must enforce it in the database with row-level security.
         </p>
         <Link to="/patient/appointments" className={buttonClasses('primary', 'md', 'mt-5')}>
-          Back to my appointments
+          Back to my conversations
         </Link>
       </Card>
     );
@@ -99,8 +99,8 @@ export function PatientAppointmentDetailPage() {
         onSuccess: () => {
           setCancelOpen(false);
           toast({
-            title: 'Demo appointment cancelled',
-            description: 'No real cancellation was sent to the clinic.',
+            title: 'Demo conversation cancelled',
+            description: 'No real cancellation was sent to MindCare.',
             tone: 'success',
           });
         },
@@ -112,9 +112,9 @@ export function PatientAppointmentDetailPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow={`Reference ${appointment.reference}`}
-        title="Appointment details"
-        description="Logistics for your in-person visit. No clinical notes are shown or stored here."
-        backTo={{ to: '/patient/appointments', label: 'All appointments' }}
+        title="Conversation details"
+        description="Details for your online conversation. No clinical notes are shown or stored here."
+        backTo={{ to: '/patient/appointments', label: 'All conversations' }}
         actions={<StatusBadge status={appointment.status} />}
         className="border-0 pb-0"
       />
@@ -122,7 +122,7 @@ export function PatientAppointmentDetailPage() {
       <div className="grid gap-5 lg:grid-cols-[1.5fr_0.5fr]">
         <div className="space-y-5">
           <Card padding="lg">
-            <h2 className="text-xl">Visit summary</h2>
+            <h2 className="text-xl">Conversation summary</h2>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
                 <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
@@ -157,19 +157,19 @@ export function PatientAppointmentDetailPage() {
                 <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Format</dt>
                 <dd className="mt-1 flex items-center gap-1.5 text-sm text-ink/85">
                   <MapPin aria-hidden="true" className="size-3.5 text-sage" />
-                  In person at the clinic
+                  Online — WhatsApp or Google Meet
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Fee</dt>
                 <dd className="mt-1 text-sm text-ink/85">
-                  {service ? formatInr(service.feeInr) : 'Confirmed by clinic'}
-                  <span className="block text-xs text-muted">Sample fee · paid at clinic</span>
+                  {service ? formatInr(service.feeInr) : 'Confirmed on enquiry'}
+                  <span className="block text-xs text-muted">No payment is collected in this prototype</span>
                 </dd>
               </div>
               <div>
                 <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
-                  Booked on
+                  Requested on
                 </dt>
                 <dd className="mt-1 text-sm text-ink/85">
                   {formatDateLong(new Date(appointment.createdAt), timezone)}
@@ -180,7 +180,7 @@ export function PatientAppointmentDetailPage() {
             {appointment.logisticsNote ? (
               <div className="mt-5 rounded-control bg-cream/80 p-3.5">
                 <p className="text-xs font-semibold tracking-wide text-muted uppercase">
-                  Your visit note
+                  Your note
                 </p>
                 <p className="mt-1 text-sm leading-relaxed text-ink/80">{appointment.logisticsNote}</p>
               </div>
@@ -188,8 +188,8 @@ export function PatientAppointmentDetailPage() {
 
             <div className="mt-5 flex items-start gap-2 rounded-control border border-border px-3.5 py-3 text-xs leading-relaxed text-muted">
               <MapPin aria-hidden="true" className="mt-0.5 size-3.5 shrink-0" />
-              Clinic address to be confirmed · {clinicQuery.data?.city} {clinicQuery.data?.postalCode}
-              . Directions will be shared with your confirmation once the clinic confirms the visit.
+              Meeting details are agreed before the conversation. Google Meet links are shared only
+              after a time is confirmed.
             </div>
           </Card>
 
@@ -197,7 +197,7 @@ export function PatientAppointmentDetailPage() {
             <h2 className="text-xl">Change or cancel</h2>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
               This demo allows changes while more than {noticeHours} hours remain. Inside that
-              window, please contact the clinic.
+              window, please contact MindCare.
             </p>
             <div className="mt-4 flex flex-wrap gap-3">
               <Button
@@ -241,15 +241,15 @@ export function PatientAppointmentDetailPage() {
           <Card padding="lg">
             <h2 className="text-lg">Payment</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              No payment is collected online or in this demo. Fee policy is confirmed by the clinic at
-              the visit.
+              No payment is collected online or in this demo. Any future fee policy will be confirmed
+              privately before a conversation is arranged.
             </p>
           </Card>
 
           <Card padding="lg">
             <h2 className="text-lg">Privacy</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Appointment logistics only. MindCare does not store clinical notes in this demo.
+              Conversation logistics only. MindCare does not store clinical notes in this demo.
             </p>
             <Link
               to="/policies/privacy"
@@ -273,8 +273,8 @@ export function PatientAppointmentDetailPage() {
         open={cancelOpen}
         onClose={() => setCancelOpen(false)}
         onConfirm={handleCancel}
-        title="Cancel this demo appointment?"
-        description={`This releases your ${formatDateLong(startsAt, timezone)} slot in the local demo store. No real cancellation is sent to the clinic.`}
+        title="Cancel this demo conversation?"
+        description={`This releases your ${formatDateLong(startsAt, timezone)} slot in the local demo store. No real cancellation is sent to MindCare.`}
         confirmLabel="Yes, cancel appointment"
         cancelLabel="Keep appointment"
         tone="danger"

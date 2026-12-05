@@ -39,7 +39,7 @@ export const psychologists: ReadonlyArray<Psychologist> = [
     specialties: ['Anxiety & stress', 'Workplace burnout', 'Life transitions'],
     languages: ['English', 'Hindi', 'Kannada'],
     yearsExperience: 9,
-    serviceIds: ['svc-initial', 'svc-individual', 'svc-followup'],
+    serviceIds: ['svc-intro', 'svc-ongoing', 'svc-reflection'],
     availability: [
       rule('av-ananya-1', 1, '10:00', '13:00'),
       rule('av-ananya-2', 1, '14:00', '17:30'),
@@ -77,7 +77,7 @@ export const psychologists: ReadonlyArray<Psychologist> = [
     specialties: ['Relationships', 'Grief & loss', 'Life transitions'],
     languages: ['English', 'Hindi', 'Marathi'],
     yearsExperience: 13,
-    serviceIds: ['svc-initial', 'svc-individual', 'svc-couples', 'svc-followup'],
+    serviceIds: ['svc-intro', 'svc-ongoing', 'svc-reflection', 'svc-selfcare'],
     availability: [
       rule('av-kiran-1', 2, '11:00', '14:00'),
       rule('av-kiran-2', 2, '15:00', '19:00'),
@@ -116,7 +116,7 @@ export const psychologists: ReadonlyArray<Psychologist> = [
     specialties: ['Adolescent wellbeing', 'Anxiety & stress', 'Sleep & routine'],
     languages: ['English', 'Malayalam', 'Tamil'],
     yearsExperience: 8,
-    serviceIds: ['svc-initial', 'svc-individual', 'svc-adolescent', 'svc-followup'],
+    serviceIds: ['svc-intro', 'svc-ongoing', 'svc-selfcare'],
     availability: [
       rule('av-rhea-1', 1, '15:00', '19:00'),
       rule('av-rhea-2', 3, '15:00', '19:00'),
@@ -148,7 +148,7 @@ export const psychologists: ReadonlyArray<Psychologist> = [
     specialties: ['Workplace burnout', 'Career & work concerns', 'Anxiety & stress'],
     languages: ['English', 'Hindi', 'Punjabi'],
     yearsExperience: 6,
-    serviceIds: ['svc-initial', 'svc-individual', 'svc-followup'],
+    serviceIds: ['svc-intro', 'svc-ongoing', 'svc-reflection'],
     availability: [
       rule('av-arjun-1', 2, '08:00', '11:00'),
       rule('av-arjun-2', 4, '08:00', '11:00'),

@@ -25,7 +25,7 @@ const schema = z.object({
     .string()
     .min(7, 'Please enter a valid phone number')
     .max(20, 'That phone number looks too long'),
-  communicationPreference: z.enum(['email', 'phone', 'sms']),
+  communicationPreference: z.enum(['email', 'whatsapp', 'google-meet', 'phone']),
   consent: z.boolean().refine((value) => value, {
     message: 'Please confirm you understand this is a demo preview',
   }),
@@ -59,7 +59,7 @@ export function RegisterPage() {
     setSubmitted(values);
     toast({
       title: 'Demo preview only',
-      description: 'No account was created and nothing was sent to the clinic.',
+      description: 'No account was created and nothing was sent to MindCare.',
       tone: 'info',
     });
     reset();
@@ -75,14 +75,14 @@ export function RegisterPage() {
 
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div>
-              <Badge tone="sage">Patient accounts</Badge>
+              <Badge tone="sage">Client accounts</Badge>
               <h1 className="mt-4 text-3xl leading-tight sm:text-4xl">
                 A short form, and nothing clinical.
               </h1>
               <p className="mt-4 text-sm leading-relaxed text-muted sm:text-base">
-                Registration will only ever ask for the details needed to coordinate a visit: your
-                name, how to reach you and how you prefer to be contacted. Symptoms, diagnoses and
-                history are discussed in person, not collected here.
+                Registration will only ever ask for the details needed to arrange an online
+                conversation: your name, how to reach you and how you prefer to be contacted.
+                Symptoms, diagnoses and history are never collected here.
               </p>
 
               <ul className="mt-6 space-y-3 text-sm">
@@ -90,7 +90,7 @@ export function RegisterPage() {
                   'Name and contact details only.',
                   'No symptoms, diagnoses or counselling notes.',
                   'Marketing consent is always separate and never pre-checked.',
-                  'You can book without creating an account.',
+                  'You can request a conversation without creating an account.',
                 ].map((item) => (
                   <li key={item} className="flex gap-2.5 text-ink/80">
                     <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-sage" />
@@ -115,7 +115,7 @@ export function RegisterPage() {
             </div>
 
             <Card padding="lg">
-              <h2 className="text-2xl">Create a patient account</h2>
+              <h2 className="text-2xl">Create a client account</h2>
               <p className="mt-1 text-sm text-muted">All fields marked * are required.</p>
 
               <form className="mt-6 space-y-4" onSubmit={handleSubmit(onSubmit)} noValidate>
@@ -133,7 +133,7 @@ export function RegisterPage() {
                   type="email"
                   autoComplete="email"
                   required
-                  hint="Used for appointment confirmations."
+                  hint="Used only to reply to your enquiry."
                   error={errors.email?.message}
                   {...register('email')}
                 />
@@ -143,7 +143,7 @@ export function RegisterPage() {
                   type="tel"
                   autoComplete="tel"
                   required
-                  hint="Only used to coordinate your visit."
+                  hint="Only used to arrange an online conversation."
                   error={errors.phone?.message}
                   {...register('phone')}
                 />
@@ -152,8 +152,9 @@ export function RegisterPage() {
                   label="Preferred contact method"
                   options={[
                     { value: 'email', label: 'Email' },
+                    { value: 'whatsapp', label: 'WhatsApp message' },
+                    { value: 'google-meet', label: 'Google Meet conversation' },
                     { value: 'phone', label: 'Phone call' },
-                    { value: 'sms', label: 'Text message' },
                   ]}
                   error={errors.communicationPreference?.message}
                   {...register('communicationPreference')}

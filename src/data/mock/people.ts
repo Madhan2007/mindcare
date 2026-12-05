@@ -15,7 +15,7 @@ export const patients: ReadonlyArray<PatientProfile> = [
     fullName: 'Rahul Deshpande',
     email: 'rahul.d@example.invalid',
     phone: '+91 90000 11002',
-    communicationPreference: 'sms',
+    communicationPreference: 'whatsapp',
     createdAt: '2026-01-18T11:10:00.000Z',
   },
   {

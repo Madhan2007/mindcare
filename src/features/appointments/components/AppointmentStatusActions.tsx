@@ -31,7 +31,7 @@ const CONFIRMATION_TONE: Record<AppointmentStatus, string> = {
   confirmed: 'This marks the demo appointment as confirmed. No email or message is sent.',
   completed: 'This closes the demo appointment as completed.',
   cancelled:
-    'This cancels the demo appointment and frees the slot. No real cancellation is sent to the clinic.',
+    'This cancels the demo conversation and frees the slot. No real cancellation is sent to MindCare.',
   no_show: 'This records the demo appointment as a no-show.',
 };
 

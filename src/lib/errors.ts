@@ -11,10 +11,10 @@ export type DomainErrorCode =
 
 const FALLBACK_MESSAGES: Record<DomainErrorCode, string> = {
   SLOT_UNAVAILABLE: 'That time is no longer available. Please choose another slot.',
-  OUTSIDE_WORKING_HOURS: 'That time is outside the clinic’s working hours.',
-  CLINIC_CLOSED: 'The clinic is closed on that day.',
+  OUTSIDE_WORKING_HOURS: 'That time is outside MindCare’s working hours.',
+  CLINIC_CLOSED: 'MindCare is closed on that day.',
   SERVICE_INACTIVE: 'That service is not currently offered.',
-  PSYCHOLOGIST_UNAVAILABLE: 'That psychologist is not available at the selected time.',
+  PSYCHOLOGIST_UNAVAILABLE: 'That team member is not available at the selected time.',
   UNAUTHORIZED: 'You do not have access to this area.',
   VALIDATION_ERROR: 'Please check the details and try again.',
   NOT_FOUND: 'We could not find what you were looking for.',

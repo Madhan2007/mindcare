@@ -45,11 +45,11 @@ export function PublicHeader() {
   const portalHome = user ? PORTAL_HOME[user.role] : null;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-cream/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-cream/88 backdrop-blur-md">
       <div className="mx-auto flex h-18 w-full max-w-[78rem] items-center justify-between gap-4 px-5 sm:px-7 lg:px-10">
         <Wordmark />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-0.5 lg:flex">
           {publicNav.map((item) => (
             <NavLink
               key={item.to}
@@ -57,10 +57,10 @@ export function PublicHeader() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'rounded-full px-3.5 py-2 text-sm font-medium transition-colors',
+                  'rounded-full px-3 py-2 text-sm font-medium transition-colors',
                   isActive
-                    ? 'bg-sage-light text-forest'
-                    : 'text-ink/75 hover:bg-sage-light/60 hover:text-forest',
+                    ? 'bg-sand-light/80 text-forest'
+                    : 'text-ink/75 hover:bg-sand-light/50 hover:text-forest',
                 )
               }
             >
@@ -73,7 +73,7 @@ export function PublicHeader() {
           {user && portalHome ? (
             <Link
               to={portalHome}
-              className="rounded-full px-3 py-2 text-sm font-medium text-forest hover:bg-sage-light/60"
+              className="rounded-full px-3 py-2 text-sm font-medium text-forest hover:bg-sand-light/60"
             >
               {ROLE_LABELS[user.role]} area
             </Link>
@@ -86,7 +86,7 @@ export function PublicHeader() {
             </Link>
           )}
           <Link to="/book" className={buttonClasses('primary', 'sm', 'px-4')}>
-            Book an appointment
+            Request a conversation
             <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
@@ -147,13 +147,20 @@ export function PublicHeader() {
                 onClick={() => setOpen(false)}
                 className={buttonClasses('primary', 'md', 'w-full')}
               >
-                Book an appointment
+                Request a conversation
+              </Link>
+              <Link
+                to="/contact"
+                onClick={() => setOpen(false)}
+                className={buttonClasses('secondary', 'md', 'w-full')}
+              >
+                Contact MindCare
               </Link>
               {user && portalHome ? (
                 <Link
                   to={portalHome}
                   onClick={() => setOpen(false)}
-                  className={buttonClasses('secondary', 'md', 'w-full')}
+                  className={buttonClasses('quiet', 'md', 'w-full')}
                 >
                   Go to {ROLE_LABELS[user.role]} area
                 </Link>
@@ -161,9 +168,9 @@ export function PublicHeader() {
                 <Link
                   to="/login"
                   onClick={() => setOpen(false)}
-                  className={buttonClasses('secondary', 'md', 'w-full')}
+                  className={buttonClasses('quiet', 'md', 'w-full')}
                 >
-                  Sign in
+                  Demo sign in
                 </Link>
               )}
             </div>

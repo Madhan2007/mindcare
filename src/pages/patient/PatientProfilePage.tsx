@@ -23,9 +23,9 @@ const profileSchema = z.object({
   email: z.string().min(1, 'Please enter your email').email('Enter a valid email address'),
   phone: z
     .string()
-    .min(7, 'Please enter a phone number the clinic can reach')
+    .min(7, 'Please enter a phone number MindCare can reach')
     .max(20, 'That phone number looks too long'),
-  communicationPreference: z.enum(['email', 'phone', 'sms'], {
+  communicationPreference: z.enum(['email', 'whatsapp', 'google-meet', 'phone'], {
     message: 'Choose how you prefer to be contacted',
   }),
 });
@@ -34,8 +34,9 @@ type ProfileValues = z.infer<typeof profileSchema>;
 
 const contactOptions = [
   { value: 'email', label: 'Email' },
+  { value: 'whatsapp', label: 'WhatsApp message' },
+  { value: 'google-meet', label: 'Google Meet conversation' },
   { value: 'phone', label: 'Phone call' },
-  { value: 'sms', label: 'Text message' },
 ] as const;
 
 export function PatientProfilePage() {
@@ -94,9 +95,9 @@ export function PatientProfilePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Patient portal"
+        eyebrow="Client portal"
         title="Your contact details"
-        description="We keep only the details needed to coordinate an in-person visit. Nothing clinical is stored here."
+        description="We keep only the details needed to arrange an online conversation. Nothing clinical is stored here."
         className="border-0 pb-0"
       />
 
@@ -111,7 +112,7 @@ export function PatientProfilePage() {
       ) : !patient ? (
         <ErrorState
           title="Profile not found"
-          description="This demo patient profile is missing. Reset the demo data from the admin settings page."
+          description="This demo client profile is missing. Reset the demo data from the admin settings page."
         />
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
@@ -137,7 +138,7 @@ export function PatientProfilePage() {
                   type="email"
                   autoComplete="email"
                   required
-                  hint="Used for appointment confirmations."
+                  hint="Used only to reply to your enquiries."
                   error={errors.email?.message}
                   {...register('email')}
                 />
@@ -147,7 +148,7 @@ export function PatientProfilePage() {
                   type="tel"
                   autoComplete="tel"
                   required
-                  hint="Only used to coordinate your visit."
+                  hint="Only used to arrange an online conversation."
                   error={errors.phone?.message}
                   {...register('phone')}
                 />
@@ -191,11 +192,11 @@ export function PatientProfilePage() {
               <ul className="mt-3 space-y-3 text-sm leading-relaxed text-ink/80">
                 <li className="flex gap-2.5">
                   <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-forest" />
-                  Update the contact details attached to your appointment requests.
+                  Update the contact details attached to your conversation requests.
                 </li>
                 <li className="flex gap-2.5">
                   <Phone aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-forest" />
-                  Choose whether the clinic should email, call or text you.
+                  Choose how MindCare should contact you.
                 </li>
                 <li className="flex gap-2.5">
                   <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-forest" />

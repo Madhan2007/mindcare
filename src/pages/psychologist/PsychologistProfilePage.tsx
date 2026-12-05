@@ -65,7 +65,7 @@ const splitList = (value: string): string[] =>
     .slice(0, 12);
 
 export function PsychologistProfilePage() {
-  useDocumentTitle('Public profile');
+  useDocumentTitle('Team profile');
   const { user } = useAuth();
   const profileQuery = usePsychologistById(user?.psychologistId);
   const updateMutation = useUpdatePsychologist();
@@ -138,9 +138,9 @@ export function PsychologistProfilePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Psychologist portal"
+        eyebrow="Support team portal"
         title="Public profile"
-        description="The professional profile visitors see in the directory. Name, title and verification are controlled by the clinic."
+        description="The internal support-team profile used by the demo workspace. Name, title and verification are controlled by MindCare."
         className="border-0 pb-0"
       />
 

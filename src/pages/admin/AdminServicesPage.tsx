@@ -144,7 +144,7 @@ function ServiceDialog({
       open={open}
       onClose={onClose}
       title={isEdit ? `Edit ${service?.name}` : 'Add a service'}
-      description="Durations and fees are sample values. Confirm real pricing with the clinic owner before launch."
+      description="Durations and fees are sample values. Confirm real pricing with the service owner before launch."
       size="lg"
       footer={
         <>
@@ -226,7 +226,7 @@ function ServiceDialog({
 }
 
 export function AdminServicesPage() {
-  useDocumentTitle('Services');
+  useDocumentTitle('Support formats');
   const servicesQuery = useServices({ includeInactive: true });
   const setActiveMutation = useSetServiceActive();
   const { toast } = useToast();
@@ -322,9 +322,9 @@ export function AdminServicesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Clinic admin"
-        title="Services"
-        description="The service catalogue patients see when booking. Fees are display-only in this milestone; no payment is taken online."
+        eyebrow="MindCare admin"
+        title="Support formats"
+        description="The support formats shown on the public site. Fees are display-only in this milestone; no payment is taken online."
         actions={
           <Button onClick={openCreate}>
             <Plus aria-hidden="true" className="size-4" />
@@ -346,7 +346,7 @@ export function AdminServicesPage() {
         <EmptyState
           icon={<ClipboardList aria-hidden="true" className="size-6" />}
           title="No services yet"
-          description="Add the clinic’s first service to make booking available."
+          description="Add the first support format to make it available publicly."
           action={
             <Button onClick={openCreate}>
               <Plus aria-hidden="true" className="size-4" />

@@ -22,20 +22,20 @@ const roles: ReadonlyArray<{
   {
     role: 'patient',
     icon: UserRound,
-    title: 'Patient',
-    description: 'See your next appointment, appointment history, profile and notifications.',
+    title: 'Client',
+    description: 'See your next demo conversation, history, profile and updates.',
   },
   {
     role: 'psychologist',
     icon: BriefcaseMedical,
-    title: 'Psychologist',
-    description: 'Review today’s schedule, assigned appointments and availability settings.',
+    title: 'Support team',
+    description: 'Review today’s schedule, assigned conversations and availability settings.',
   },
   {
     role: 'admin',
     icon: ShieldCheck,
-    title: 'Clinic admin',
-    description: 'Manage appointments, profiles, services, availability and clinic settings.',
+    title: 'MindCare admin',
+    description: 'Manage conversations, team profiles, support formats, availability and settings.',
   },
 ];
 
@@ -144,13 +144,13 @@ export function LoginPage() {
               </Link>
               <span className="mx-2 text-border">·</span>
               <Link to="/book" className="font-medium text-forest underline underline-offset-4">
-                Book without an account
+                Request a conversation without an account
               </Link>
             </div>
           </Card>
 
           <p className="mx-auto mt-6 max-w-xl text-center text-xs leading-relaxed text-muted">
-            In production, sign-in is handled by Supabase Auth. Patient, psychologist and admin
+            In production, sign-in is handled by Supabase Auth. Client, support-team and admin
             permissions are enforced in the database with row-level security, not by this page.
           </p>
         </div>

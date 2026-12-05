@@ -197,7 +197,7 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
 
         <div className="border-b border-sand/40 bg-sand/10 px-4 py-2 text-center text-xs text-ink/70 sm:px-6">
           Demo workspace — every record is fictional and stored only in this browser. Nothing is
-          sent to a clinic.
+          sent to MindCare or any third party.
         </div>
 
         <main id="main" className="flex-1 px-4 py-7 sm:px-6 lg:px-8 lg:py-9">

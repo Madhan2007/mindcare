@@ -25,7 +25,7 @@ Exit criteria:
 1. Add color, typography, spacing, radius and shadow tokens from `design.md`.
 2. Implement buttons, cards, badges, fields, dialogs, toasts, skeletons and empty states.
 3. Implement public header/footer and responsive mobile navigation.
-4. Implement patient, psychologist and admin shells.
+4. Implement client, support-team and admin shells.
 5. Add route-level loading and 404/unauthorized states.
 6. Verify mobile and desktop.
 
@@ -38,43 +38,45 @@ Exit criteria:
 ## Phase 2 — Public website
 
 Implement:
-- Home
+- Home with the ten client-approved sections
 - About
-- Services
-- Psychologist directory
-- Psychologist profile
+- Support formats (`/services`)
+- Resources listing, category filter and resource detail
+- FAQ
 - Contact
+- Enquiry presentation (`/book`)
 - Login/register presentation
 
 Use mock repository interfaces and fictional sample data. No real authentication yet.
 
 Exit criteria:
 - All public links work.
-- Directory search/filter works.
-- Profile CTAs enter the booking flow.
-- No invented real credentials or reviews.
+- Resource category filtering works.
+- Enquiry CTA enters the demo request flow.
+- No invented credentials, prices, statistics or reviews.
+- WhatsApp number stays a labelled placeholder until supplied.
 
-## Phase 3 — Booking flow (demo only)
+## Phase 3 — Enquiry flow (demo only)
 
-1. Service selection.
-2. Psychologist selection where applicable.
-3. Date selection.
-4. Available demo slot selection.
-5. Minimal patient details.
-6. Review summary.
-7. Demo-only confirmation state.
+1. Minimal contact details and preferred channel.
+2. Optional availability and optional short note.
+3. Demo acknowledgement and emergency boundary.
+4. Validation with inline errors.
+5. Demo-only confirmation state.
+
+Earlier `/book/:psychologistId` links redirect to `/book`.
 
 Exit criteria:
-- Invalid/inactive/unavailable selections are blocked.
 - Required fields validate.
-- Demo confirmation explicitly says no real request was sent.
+- Demo confirmation explicitly says nothing was sent and no meeting or appointment exists.
+- No symptoms, diagnoses or clinical history are requested.
 - No payment flow or fake payment success.
 
-## Phase 4 — Patient portal (demo)
+## Phase 4 — Client portal (demo)
 
 - Dashboard.
-- Appointment list.
-- Appointment details.
+- Conversation list.
+- Conversation details.
 - Profile.
 - Notifications.
 
@@ -82,28 +84,30 @@ Exit criteria:
 - Role-aware navigation.
 - Empty and populated states.
 - Demo-only data clearly identified.
+- No clinical notes or cross-client access.
 
-## Phase 5 — Psychologist portal (demo)
+## Phase 5 — Support-team portal (demo)
 
 - Dashboard.
 - Schedule.
-- Appointment list/details.
+- Assigned conversation list/details.
 - Availability editor.
-- Public profile editor.
+- Internal team profile editor.
 
 Exit criteria:
 - Schedule interactions work with mock data.
 - Demo data is clearly identified.
 - No clinical notes feature.
+- No invented public credentials.
 
 ## Phase 6 — Admin portal (demo)
 
 - Dashboard.
-- Appointment management.
-- Psychologist CRUD.
-- Patient directory.
-- Service CRUD.
-- Availability and clinic hours.
+- Conversation management.
+- Support-team CRUD.
+- Client directory.
+- Support-format CRUD.
+- Availability and working hours.
 - Review moderation UI.
 - Settings.
 
@@ -121,20 +125,20 @@ Do only after frontend flows are stable:
 4. Add Auth and role provisioning.
 5. Add RLS policies and tests.
 6. Implement repositories.
-7. Implement booking transaction/RPC.
+7. Implement enquiry/appointment transaction/RPC.
 8. Replace mock repositories with Supabase repositories.
 9. Add integration tests.
 
 Exit criteria:
 - RLS tests pass.
 - No service-role key in browser.
-- Booking concurrency is safe.
+- Conversation concurrency is safe.
 - Demo mode is removed or clearly separated from production.
 
 ## Phase 8 — Notifications and deployment
 
-- Email confirmation/reminder provider.
-- Discreet message templates.
+- Email/WhatsApp confirmation and reminder provider, only after consent and sender setup.
+- Discreet message templates that do not mention sensitive details.
 - Retry/idempotency.
 - Vercel deployment.
 - Production environment configuration.
@@ -143,7 +147,7 @@ Exit criteria:
 
 ## Phase 9 — Payments (explicitly deferred)
 
-Only implement after clinic policy is decided:
+Only implement after the service owner confirms payment policy:
 - Razorpay checkout.
 - Server-side order creation and signature verification.
 - Webhook verification and idempotency.

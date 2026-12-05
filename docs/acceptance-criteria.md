@@ -3,8 +3,8 @@
 Status legend: `[x]` verified in this milestone, `[~]` partially delivered or spot-checked,
 `[ ]` not delivered yet.
 
-Verified on 16 Nov 2026 against the demo frontend. See `docs/implementation-status.md` for
-commands, results and limitations.
+Verified on 5 Dec 2026 against the redesigned client-review frontend. See
+`docs/implementation-status.md` for commands, results and limitations.
 
 ## Global
 
@@ -21,56 +21,56 @@ commands, results and limitations.
 
 ## Public website
 
-- [x] Home page contains all planned sections.
-- [x] Services page lists available demo services.
-- [x] Psychologist directory supports search and filters.
-- [x] Psychologist profile pages show profile and booking CTA.
-- [x] Contact page shows clinic placeholder details without inventing real contact data.
-- [x] Footer includes privacy, terms and emergency notice.
+- [x] Home page contains all ten approved sections in order.
+- [x] About, support formats, resources, FAQ and contact pages are complete and linked.
+- [x] Resource listing supports category filtering via `?category=`.
+- [x] Resource detail pages include sample labels, boundaries and related resources.
+- [x] Contact page shows labelled WhatsApp/email placeholders without inventing real data.
+- [x] Footer includes privacy, terms, cancellation and emergency notices.
+- [x] WhatsApp CTA does not create a `wa.me` link until a verified number is configured.
 
-## Booking
+## Enquiry
 
-- [x] Booking flow can be completed using demo data.
-- [x] Service and psychologist selection are validated.
-- [x] Unavailable slots cannot be selected (past, booked and overlapping times are disabled with a
-      reason; the repository re-checks before writing).
-- [x] Patient contact form validates.
-- [x] Review step shows all appointment details.
-- [x] Confirmation says “Demo only — not sent to clinic”.
+- [x] Enquiry flow can be completed using demo data and saves to browser storage only.
+- [x] Required fields validate with inline errors.
+- [x] Demo acknowledgement and emergency boundary are required/visible.
+- [x] Confirmation says the request was saved in this browser only and nothing was sent.
+- [x] No symptoms, diagnoses or clinical history are requested.
 - [x] No online payment integration or fake payment confirmation exists.
+- [x] Older `/book/:psychologistId` links redirect to `/book`.
 
-## Patient portal
+## Client portal
 
-- [x] Dashboard shows next appointment or empty state.
-- [x] Appointment list supports status filters.
-- [x] Details page shows logistics only.
+- [x] Dashboard shows the next demo conversation or an empty state.
+- [x] Conversation list supports status filters.
+- [x] Details page shows logistics only and checks ownership.
 - [x] Profile form validates.
 - [x] Demo mode is visible.
 
-## Psychologist portal
+## Support-team portal
 
-- [x] Dashboard shows today's schedule.
+- [x] Dashboard shows today's online schedule.
 - [x] Schedule presents a grouped agenda over a selectable 7/14-day range (calendar grid view is
       not implemented in this milestone).
-- [x] Appointment statuses are visible.
+- [x] Conversation statuses are visible.
 - [x] Availability editor supports demo changes.
 - [x] No clinical notes are collected.
-- [x] Completion/no-show actions are only offered after the appointment start time.
+- [x] Completion/no-show actions are only offered after the conversation start time.
 
 ## Admin portal
 
 - [x] Dashboard demo metrics are labelled.
-- [x] Appointment table supports search/filter.
-- [x] Psychologist and service forms validate.
-- [x] Patient table exposes only minimum demo information.
+- [x] Conversation table supports search/filter.
+- [x] Support-team and support-format forms validate.
+- [x] Client table exposes only minimum demo information.
 - [x] Destructive actions require confirmation.
 - [x] Settings page has explicit placeholder values.
 
 ## Quality
 
 - [x] TypeScript strict check passes.
-- [x] Lint passes (0 errors; 14 warnings documented in `docs/implementation-status.md`).
+- [x] Lint passes (0 errors; 10 warnings documented in `docs/implementation-status.md`).
 - [x] Unit/component tests pass (4 files, 28 tests).
 - [x] Production build passes.
-- [ ] Critical booking flow has an end-to-end test when Playwright is configured (Playwright test
+- [ ] Critical enquiry flow has an end-to-end test when Playwright is configured (Playwright test
       suite not yet configured; the flow was exercised manually through browser automation).

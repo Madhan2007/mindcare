@@ -7,9 +7,9 @@ import type { ClinicProfile } from '@/types/domain';
  */
 export const clinicProfile: ClinicProfile = {
   name: 'MindCare',
-  descriptor: 'Psychology & Wellness Clinic',
-  tagline: 'A safe space to understand yourself.',
-  addressLines: ['Clinic address to be confirmed', '2nd floor, sample commercial building'],
+  descriptor: 'Emotional & Mental Wellness Support',
+  tagline: 'A safe space to feel heard.',
+  addressLines: ['Online service', 'No public walk-in address'],
   city: 'Bengaluru',
   postalCode: '560001',
   phone: '+91 00000 00000',
@@ -22,7 +22,7 @@ export const clinicProfile: ClinicProfile = {
   ],
   confirmationPolicy: 'manual',
   cancellationNoticeHours: 24,
-  paymentPolicy: 'Payment is arranged directly with the clinic. Online payment is not available yet.',
+  paymentPolicy: 'Any fee is confirmed privately before a conversation is arranged. Online payment is not available yet.',
   isPlaceholder: true,
 };
 

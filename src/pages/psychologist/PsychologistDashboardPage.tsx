@@ -54,9 +54,9 @@ export function PsychologistDashboardPage() {
   return (
     <div className="space-y-7">
       <PageHeader
-        eyebrow="Psychologist portal"
+        eyebrow="Support team portal"
         title={`${todayLabel}, ${user?.name.split(' ')[0] ?? 'there'}.`}
-        description="Your in-person schedule for today, plus requests waiting for a decision. Demo data lives in this browser only."
+        description="Your online conversation schedule for today, plus requests waiting for a decision. Demo data lives in this browser only."
         actions={
           <Link to="/psychologist/availability" className={buttonClasses('secondary', 'md')}>
             <Clock aria-hidden="true" className="size-4" />
@@ -71,7 +71,7 @@ export function PsychologistDashboardPage() {
       ) : appointmentsQuery.isError ? (
         <ErrorState
           title="Schedule could not be loaded"
-          description="The demo appointment store failed to load. Please retry."
+          description="The demo conversation store failed to load. Please retry."
           onRetry={() => void appointmentsQuery.refetch()}
         />
       ) : (
@@ -165,7 +165,7 @@ export function PsychologistDashboardPage() {
                 <h2 className="text-lg">Up next</h2>
                 {upcoming.length === 0 ? (
                   <p className="mt-2 text-sm leading-relaxed text-ink/75">
-                    No upcoming appointments yet. New demo requests appear here immediately.
+                    No upcoming conversations yet. New demo requests appear here immediately.
                   </p>
                 ) : (
                   <ul className="mt-3 space-y-3">
@@ -190,7 +190,7 @@ export function PsychologistDashboardPage() {
                   to="/psychologist/appointments"
                   className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-forest underline underline-offset-4"
                 >
-                  All appointments
+                  All conversations
                 </Link>
               </Card>
 
@@ -237,7 +237,7 @@ export function PsychologistDashboardPage() {
               </Card>
 
               <Card tone="cream" padding="lg">
-                <h2 className="text-lg">Patient details</h2>
+                <h2 className="text-lg">Client details</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
                   You see only the minimum contact details needed for visit logistics. This demo
                   does not store clinical notes, and neither should production without a reviewed
@@ -249,8 +249,8 @@ export function PsychologistDashboardPage() {
 
           {profileQuery.data?.isActive === false ? (
             <EmptyState
-              title="Your public profile is inactive"
-              description="New patients cannot request appointments with you while the profile is inactive. Ask a clinic admin to reactivate it."
+              title="Your support-team profile is inactive"
+              description="New enquiries cannot be assigned to you while the profile is inactive. Ask a MindCare admin to reactivate it."
               icon={<Info aria-hidden="true" className="size-6" />}
             />
           ) : null}

@@ -6,6 +6,7 @@ import {
   ClipboardList,
   Clock,
   LayoutDashboard,
+  MessageCircle,
   Settings,
   Star,
   Stethoscope,
@@ -32,8 +33,9 @@ export interface PublicNavItem {
 export const publicNav: ReadonlyArray<PublicNavItem> = [
   { label: 'Home', to: '/', end: true },
   { label: 'About', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Psychologists', to: '/psychologists' },
+  { label: 'Support', to: '/services' },
+  { label: 'Resources', to: '/resources' },
+  { label: 'FAQ', to: '/faq' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -42,13 +44,13 @@ export const patientNav: ReadonlyArray<NavItem> = [
     label: 'Overview',
     to: '/patient/dashboard',
     icon: LayoutDashboard,
-    description: 'Your next appointment and quick actions',
+    description: 'Your next conversation and quick actions',
   },
   {
-    label: 'Appointments',
+    label: 'Conversations',
     to: '/patient/appointments',
     icon: CalendarDays,
-    description: 'Upcoming and past appointments',
+    description: 'Upcoming and past demo conversations',
   },
   {
     label: 'Profile',
@@ -57,19 +59,19 @@ export const patientNav: ReadonlyArray<NavItem> = [
     description: 'Contact details and communication preference',
   },
   {
-    label: 'Notifications',
+    label: 'Updates',
     to: '/patient/notifications',
     icon: Bell,
-    description: 'Clinic and appointment updates',
+    description: 'Demo MindCare updates',
   },
 ];
 
 export const psychologistNav: ReadonlyArray<NavItem> = [
   {
-    label: "Today",
+    label: 'Today',
     to: '/psychologist/dashboard',
     icon: LayoutDashboard,
-    description: 'Today’s schedule and upcoming visits',
+    description: 'Today’s demo schedule and upcoming conversations',
   },
   {
     label: 'Schedule',
@@ -78,10 +80,10 @@ export const psychologistNav: ReadonlyArray<NavItem> = [
     description: 'Agenda view across the week',
   },
   {
-    label: 'Appointments',
+    label: 'Conversations',
     to: '/psychologist/appointments',
-    icon: ClipboardList,
-    description: 'Assigned appointments and statuses',
+    icon: MessageCircle,
+    description: 'Assigned demo conversations and statuses',
   },
   {
     label: 'Availability',
@@ -90,10 +92,10 @@ export const psychologistNav: ReadonlyArray<NavItem> = [
     description: 'Working hours, breaks and leave',
   },
   {
-    label: 'Public profile',
+    label: 'Team profile',
     to: '/psychologist/profile',
     icon: Stethoscope,
-    description: 'The professional profile visitors see',
+    description: 'The internal demo profile for this team member',
   },
 ];
 
@@ -105,34 +107,34 @@ export const adminNav: ReadonlyArray<NavItem> = [
     description: 'Operational summary',
   },
   {
-    label: 'Appointments',
+    label: 'Conversations',
     to: '/admin/appointments',
     icon: CalendarClock,
-    description: 'Search, filter and update appointments',
+    description: 'Search, filter and update demo requests',
   },
   {
-    label: 'Psychologists',
+    label: 'Support team',
     to: '/admin/psychologists',
     icon: Stethoscope,
-    description: 'Professional profiles and status',
+    description: 'Dashboard profiles and status',
   },
   {
-    label: 'Patients',
+    label: 'Clients',
     to: '/admin/patients',
     icon: Users,
     description: 'Minimum operational contact details',
   },
   {
-    label: 'Services',
+    label: 'Support formats',
     to: '/admin/services',
     icon: ClipboardList,
-    description: 'Service catalogue, duration and fees',
+    description: 'Conversation formats and enquiry display',
   },
   {
     label: 'Availability',
     to: '/admin/availability',
     icon: CalendarClock,
-    description: 'Clinic hours, leave and closures',
+    description: 'Working hours, leave and closures',
   },
   {
     label: 'Reviews',
@@ -144,11 +146,10 @@ export const adminNav: ReadonlyArray<NavItem> = [
     label: 'Settings',
     to: '/admin/settings',
     icon: Settings,
-    description: 'Clinic details and booking policy',
+    description: 'MindCare details and booking policy',
   },
 ];
 
-/** Aliased for readability on the psychologist schedule item. */
 export const portalNavByRole = {
   patient: patientNav,
   psychologist: psychologistNav,

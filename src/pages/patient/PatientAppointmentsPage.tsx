@@ -25,7 +25,7 @@ const filters: ReadonlyArray<{ id: Filter; label: string }> = [
 ];
 
 export function PatientAppointmentsPage() {
-  useDocumentTitle('Your appointments');
+  useDocumentTitle('Your conversations');
   const { user } = useAuth();
   const appointmentsQuery = usePatientAppointments(user?.id);
   const { psychologistById, serviceById } = useAppointmentLookups();
@@ -39,9 +39,9 @@ export function PatientAppointmentsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Patient portal"
-        title="Your appointments"
-        description="Upcoming and past in-person appointments. Demo statuses are shown as text, not colour alone."
+        eyebrow="Client portal"
+        title="Your conversations"
+        description="Upcoming and past online conversations. Demo statuses are shown as text, not colour alone."
         actions={
           <Link to="/book" className={buttonClasses('primary', 'md')}>
             <CalendarPlus aria-hidden="true" className="size-4" />
@@ -51,7 +51,7 @@ export function PatientAppointmentsPage() {
         className="border-0 pb-0"
       />
 
-      <div role="tablist" aria-label="Filter appointments" className="flex flex-wrap gap-2">
+      <div role="tablist" aria-label="Filter conversations" className="flex flex-wrap gap-2">
         {filters.map((item) => {
           const count =
             item.id === 'upcoming' ? upcoming.length : item.id === 'past' ? past.length : upcoming.length + past.length;
@@ -80,11 +80,11 @@ export function PatientAppointmentsPage() {
       </div>
 
       {appointmentsQuery.isPending ? (
-        <LoadingPanel label="Loading appointments" />
+        <LoadingPanel label="Loading conversations" />
       ) : appointmentsQuery.isError ? (
         <ErrorState
-          title="Appointments could not be loaded"
-          description="The demo appointment store failed to load. Please retry."
+          title="Conversations could not be loaded"
+          description="The demo conversation store failed to load. Please retry."
           onRetry={() => void appointmentsQuery.refetch()}
         />
       ) : visible.length === 0 ? (
@@ -92,19 +92,19 @@ export function PatientAppointmentsPage() {
           icon={<CalendarDays aria-hidden="true" className="size-6" />}
           title={
             filter === 'upcoming'
-              ? 'No upcoming appointments'
+              ? 'No upcoming conversations'
               : filter === 'past'
-                ? 'No past appointments yet'
-                : 'No appointments yet'
+                ? 'No past conversations yet'
+                : 'No conversations yet'
           }
           description={
             filter === 'upcoming'
-              ? 'Book a visit and it will appear here once the demo request is saved.'
-              : 'Completed, cancelled and no-show demo appointments will be listed here.'
+              ? 'Request a conversation and it will appear here once the demo record is saved.'
+              : 'Completed, cancelled and missed demo conversations will be listed here.'
           }
           action={
             <Link to="/book" className={buttonClasses('primary', 'md')}>
-              Book an appointment
+              Request a conversation
             </Link>
           }
         />
@@ -141,8 +141,8 @@ export function PatientAppointmentsPage() {
       )}
 
       <p className="rounded-control border border-border bg-paper px-4 py-3 text-xs leading-relaxed text-muted">
-        Cancelling or rescheduling is handled on the appointment details page and follows the demo
-        24-hour notice rule. In production, the clinic’s confirmed policy replaces this placeholder.
+        Cancelling or rescheduling is handled on the conversation details page and follows the demo
+        24-hour notice rule. In production, MindCare’s confirmed policy replaces this placeholder.
       </p>
     </div>
   );

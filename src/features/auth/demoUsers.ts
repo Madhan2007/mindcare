@@ -22,7 +22,7 @@ export const DEMO_USERS: Record<Role, AuthUser> = {
   },
   admin: {
     id: 'admin-demo',
-    name: 'Clinic Admin',
+    name: 'MindCare Admin',
     email: 'admin@example.invalid',
     role: 'admin',
     isDemo: true,
@@ -30,9 +30,9 @@ export const DEMO_USERS: Record<Role, AuthUser> = {
 };
 
 export const ROLE_LABELS: Record<Role, string> = {
-  patient: 'Patient',
-  psychologist: 'Psychologist',
-  admin: 'Clinic admin',
+  patient: 'Client',
+  psychologist: 'Support team',
+  admin: 'MindCare admin',
 };
 
 export function isRole(value: unknown): value is Role {

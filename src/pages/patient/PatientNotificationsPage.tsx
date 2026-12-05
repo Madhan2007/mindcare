@@ -24,8 +24,8 @@ import type { NotificationItem } from '@/types/domain';
 import { cn } from '@/lib/cn';
 
 const kindLabels: Record<NotificationItem['kind'], string> = {
-  appointment: 'Appointment',
-  clinic: 'Clinic notice',
+  appointment: 'Conversation',
+  clinic: 'MindCare notice',
 };
 
 export function PatientNotificationsPage() {
@@ -55,9 +55,9 @@ export function PatientNotificationsPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Patient portal"
+        eyebrow="Client portal"
         title="Notifications"
-        description="Demo appointment and clinic updates. No real emails, text messages or reminders are sent."
+        description="Demo conversation and MindCare updates. No real emails, text messages or reminders are sent."
         actions={
           <Button
             variant="secondary"
@@ -93,7 +93,7 @@ export function PatientNotificationsPage() {
         <EmptyState
           icon={<Bell aria-hidden="true" className="size-6" />}
           title="No notifications yet"
-          description="Booking updates and clinic notices will appear here in the demo."
+          description="Conversation updates and MindCare notices will appear here in the demo."
         />
       ) : (
         <ul className="space-y-3">

@@ -233,9 +233,9 @@ export function PsychologistAvailabilityPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Psychologist portal"
+        eyebrow="Support team portal"
         title="Availability"
-        description="Working windows, breaks and leave requests. Clinic-wide closures are managed by the clinic admin."
+        description="Working windows, breaks and leave requests. Service-wide closures are managed by the MindCare admin."
         className="border-0 pb-0"
       />
 

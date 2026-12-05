@@ -19,12 +19,13 @@ import { cn } from '@/lib/cn';
 
 const preferenceLabels: Record<PatientProfile['communicationPreference'], string> = {
   email: 'Email',
+  whatsapp: 'WhatsApp',
+  'google-meet': 'Google Meet',
   phone: 'Phone call',
-  sms: 'Text message',
 };
 
 export function AdminPatientsPage() {
-  useDocumentTitle('Patients');
+  useDocumentTitle('Clients');
   const patientsQuery = usePatients();
   const appointmentsQuery = useAllAppointments();
   const clinicQuery = useClinic();
@@ -87,9 +88,9 @@ export function AdminPatientsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Clinic admin"
-        title="Patients"
-        description="The minimum contact information needed for clinic operations. No symptoms, history or clinical notes are stored in this demo."
+        eyebrow="MindCare admin"
+        title="Clients"
+        description="The minimum contact information needed for MindCare operations. No symptoms, history or clinical notes are stored in this demo."
         className="border-0 pb-0"
       />
 
@@ -120,18 +121,18 @@ export function AdminPatientsPage() {
       </Card>
 
       {patientsQuery.isPending ? (
-        <LoadingPanel label="Loading patients" />
+        <LoadingPanel label="Loading clients" />
       ) : patientsQuery.isError ? (
         <ErrorState
-          title="Patients could not be loaded"
-          description="The demo patient store failed to load. Please retry."
+          title="Clients could not be loaded"
+          description="The demo client store failed to load. Please retry."
           onRetry={() => void patientsQuery.refetch()}
         />
       ) : filtered.length === 0 ? (
         <EmptyState
           icon={<Users aria-hidden="true" className="size-6" />}
-          title="No patients match"
-          description="Demo patients are created when someone submits a booking request in this browser."
+          title="No clients match"
+          description="Demo clients are created when someone submits a request in this browser."
           action={
             query ? (
               <button

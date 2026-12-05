@@ -30,19 +30,16 @@ function lazyPage(loader: () => Promise<Record<string, ComponentType>>, exportNa
 const HomePage = lazyPage(() => import('@/pages/public/HomePage'), 'HomePage');
 const AboutPage = lazyPage(() => import('@/pages/public/AboutPage'), 'AboutPage');
 const ServicesPage = lazyPage(() => import('@/pages/public/ServicesPage'), 'ServicesPage');
-const PsychologistsPage = lazyPage(
-  () => import('@/pages/public/PsychologistsPage'),
-  'PsychologistsPage',
+const ResourcesPage = lazyPage(() => import('@/pages/public/ResourcesPage'), 'ResourcesPage');
+const ResourceDetailPage = lazyPage(
+  () => import('@/pages/public/ResourceDetailPage'),
+  'ResourceDetailPage',
 );
-const PsychologistProfilePage = lazyPage(
-  () => import('@/pages/public/PsychologistProfilePage'),
-  'PsychologistProfilePage',
+const FaqPage = lazyPage(() => import('@/pages/public/FaqPage'), 'FaqPage');
+const RequestConversationPage = lazyPage(
+  () => import('@/pages/public/RequestConversationPage'),
+  'RequestConversationPage',
 );
-const BookingStartPage = lazyPage(
-  () => import('@/pages/public/BookingStartPage'),
-  'BookingStartPage',
-);
-const BookingPage = lazyPage(() => import('@/pages/public/BookingPage'), 'BookingPage');
 const ContactPage = lazyPage(() => import('@/pages/public/ContactPage'), 'ContactPage');
 const LoginPage = lazyPage(() => import('@/pages/public/LoginPage'), 'LoginPage');
 const RegisterPage = lazyPage(() => import('@/pages/public/RegisterPage'), 'RegisterPage');
@@ -134,10 +131,11 @@ export const router = createBrowserRouter([
           { index: true, element: <HomePage /> },
           { path: 'about', element: <AboutPage /> },
           { path: 'services', element: <ServicesPage /> },
-          { path: 'psychologists', element: <PsychologistsPage /> },
-          { path: 'psychologists/:slug', element: <PsychologistProfilePage /> },
-          { path: 'book', element: <BookingStartPage /> },
-          { path: 'book/:psychologistId', element: <BookingPage /> },
+          { path: 'resources', element: <ResourcesPage /> },
+          { path: 'resources/:slug', element: <ResourceDetailPage /> },
+          { path: 'faq', element: <FaqPage /> },
+          { path: 'book', element: <RequestConversationPage /> },
+          { path: 'book/:psychologistId', element: <Navigate to="/book" replace /> },
           { path: 'contact', element: <ContactPage /> },
           { path: 'login', element: <LoginPage /> },
           { path: 'register', element: <RegisterPage /> },

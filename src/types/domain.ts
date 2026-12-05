@@ -97,7 +97,7 @@ export interface PatientProfile {
   fullName: string;
   email: string;
   phone: string;
-  communicationPreference: 'email' | 'phone' | 'sms';
+  communicationPreference: 'email' | 'whatsapp' | 'google-meet' | 'phone';
   createdAt: string;
 }
 

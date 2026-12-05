@@ -34,7 +34,7 @@ import {
 } from '@/lib/datetime';
 
 export function AdminDashboardPage() {
-  useDocumentTitle('Clinic overview');
+  useDocumentTitle('MindCare overview');
   const appointmentsQuery = useAllAppointments();
   const patientsQuery = usePatients();
   const psychologistsQuery = usePsychologists({ includeInactive: true });
@@ -57,24 +57,24 @@ export function AdminDashboardPage() {
   return (
     <div className="space-y-7">
       <PageHeader
-        eyebrow="Clinic admin"
+        eyebrow="MindCare admin"
         title="Operational overview"
-        description="A compact summary of demo appointments, people and the service catalogue. Metrics are seeded sample data, not live clinic performance."
+        description="A compact summary of demo conversations, people and support formats. Metrics are seeded sample data, not live performance."
         actions={
           <Link to="/admin/appointments" className={buttonClasses('primary', 'md')}>
             <CalendarClock aria-hidden="true" className="size-4" />
-            Manage appointments
+            Manage conversations
           </Link>
         }
         className="border-0 pb-0"
       />
 
       {appointmentsQuery.isPending ? (
-        <LoadingPanel label="Loading clinic overview" />
+        <LoadingPanel label="Loading overview" />
       ) : appointmentsQuery.isError ? (
         <ErrorState
           title="Overview could not be loaded"
-          description="The demo appointment store failed to load. Please retry."
+          description="The demo conversation store failed to load. Please retry."
           onRetry={() => void appointmentsQuery.refetch()}
         />
       ) : (
@@ -92,7 +92,7 @@ export function AdminDashboardPage() {
               tone={pendingRequests.length > 0 ? 'sage' : 'paper'}
             />
             <MetricCard
-              label="Patients"
+              label="Clients"
               value={patientsQuery.data?.length ?? 0}
               hint="Demo contact records only"
             />
@@ -107,22 +107,22 @@ export function AdminDashboardPage() {
             <Card padding="lg">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-xl">Today at the clinic</h2>
+                  <h2 className="text-xl">Today at MindCare</h2>
                   <p className="mt-1 text-sm text-muted">
-                    In-person visits scheduled for the clinic date. Times shown in {timezone}.
+                    Online conversations scheduled for today. Times shown in {timezone}.
                   </p>
                 </div>
                 <Link
                   to="/admin/appointments"
                   className="text-sm font-medium text-forest underline underline-offset-4"
                 >
-                  All appointments
+                  All conversations
                 </Link>
               </div>
 
               {todays.length === 0 ? (
                 <p className="mt-4 rounded-control border border-dashed border-border px-4 py-8 text-center text-sm text-muted">
-                  No visits scheduled today.
+                  No conversations scheduled today.
                 </p>
               ) : (
                 <ul className="mt-4 divide-y divide-border/70">
@@ -194,8 +194,8 @@ export function AdminDashboardPage() {
                   {[
                     { to: '/admin/psychologists', label: 'Psychologist profiles', icon: Stethoscope },
                     { to: '/admin/services', label: 'Service catalogue', icon: ClipboardList },
-                    { to: '/admin/availability', label: 'Clinic hours and closures', icon: Clock },
-                    { to: '/admin/patients', label: 'Patient contact records', icon: Users },
+                    { to: '/admin/availability', label: 'Working hours and closures', icon: Clock },
+                    { to: '/admin/patients', label: 'Client contact records', icon: Users },
                   ].map((item) => (
                     <li key={item.to}>
                       <Link
@@ -225,7 +225,7 @@ export function AdminDashboardPage() {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold tracking-[0.16em] text-sage-light uppercase">
-                    Clinic date
+                    MindCare date
                   </p>
                   <p className="mt-1 text-lg text-paper">
                     {formatDateLong(clinicWallTimeToUtc(todayKey, '12:00', timezone), timezone)} ·{' '}
@@ -241,14 +241,14 @@ export function AdminDashboardPage() {
                   )}
                 >
                   <CalendarCheck2 aria-hidden="true" className="size-4" />
-                  Clinic settings
+                  MindCare settings
                 </Link>
               </div>
             </Card>
           ) : (
             <EmptyState
               title="A quiet day"
-              description="No in-person visits are scheduled for today. You can still review requests and update the catalogue."
+              description="No online conversations are scheduled for today. You can still review requests and update the support catalogue."
               icon={<CalendarCheck2 aria-hidden="true" className="size-6" />}
             />
           )}

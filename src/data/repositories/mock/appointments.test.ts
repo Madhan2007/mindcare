@@ -11,7 +11,7 @@ import { mutateDemoState } from '@/data/demoStore';
 import type { AppointmentRequestInput } from '@/types/domain';
 
 const PSYCHOLOGIST = 'psy-ananya-rao';
-const SERVICE = 'svc-individual';
+const SERVICE = 'svc-ongoing';
 
 async function findAvailableSlot(fromDateKey: string): Promise<{ start: string; dateKey: string }> {
   const dateKey = await availabilityRepository.nextAvailableDate(

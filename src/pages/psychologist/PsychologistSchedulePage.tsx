@@ -63,9 +63,9 @@ export function PsychologistSchedulePage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Psychologist portal"
+        eyebrow="Support team portal"
         title="Schedule"
-        description="An agenda across the coming days. Cancelled visits are hidden; clinic closures and leave are shown as notes."
+        description="An agenda across the coming days. Cancelled conversations are hidden; closures and leave are shown as notes."
         actions={
           <div
             role="group"
@@ -103,14 +103,14 @@ export function PsychologistSchedulePage() {
       ) : appointmentsQuery.isError ? (
         <ErrorState
           title="Schedule could not be loaded"
-          description="The demo appointment store failed to load. Please retry."
+          description="The demo conversation store failed to load. Please retry."
           onRetry={() => void appointmentsQuery.refetch()}
         />
       ) : groups.length === 0 ? (
         <EmptyState
           icon={<CalendarDays aria-hidden="true" className="size-6" />}
           title="Nothing scheduled in this window"
-          description="Confirmed and requested demo appointments appear here. You can extend the range or check your availability."
+          description="Confirmed and requested demo conversations appear here. You can extend the range or check your availability."
         />
       ) : (
         <div className="space-y-6">

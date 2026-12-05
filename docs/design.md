@@ -1,198 +1,214 @@
 # MindCare Design System
 
-**Status:** Source of truth for visual design and UI implementation  
-**Product:** Single psychology counselling clinic, in-person appointments only  
+**Status:** Source of truth for visual design and client-review UI  
+**Product:** Non-clinical online emotional and mental wellness support (WhatsApp and Google Meet)  
 **Brand personality:** Calm, warm, credible, modern, human and discreet
 
 ## 1. Design direction
 
-Create a premium, contemporary wellness experience. It should feel like a thoughtful private clinic, not a hospital portal, meditation app or generic SaaS admin template.
+Create a premium, contemporary wellness experience. It should feel like a thoughtful private
+practice, not a hospital portal, meditation app or generic SaaS admin template.
 
 The design should communicate:
+
 - Safety without looking clinical or cold.
-- Professional expertise without intimidating language.
-- Calm through whitespace, typography and restrained color.
-- Clarity in appointment actions and service information.
-- Privacy and trust through discreet visual choices.
+- Warmth and approachability without over-promising.
+- Calm through whitespace, serif headings and restrained colour.
+- Clarity in the first step: start with a simple hello.
+- Privacy and discretion through minimal data collection and honest boundaries.
 
 Avoid:
-- Bright neon colors.
-- Excessive gradients and glassmorphism.
+
+- Bright neon colours or high-contrast clinical blue.
+- Excessive gradients, glassmorphism or heavy shadows.
 - Overly rounded “toy-like” cards.
-- Generic medical crosses and hospital stock imagery.
+- Generic medical crosses, brain icons or hospital stock imagery.
 - Dense dashboards and tiny text.
-- Unverified claims, fake ratings or fabricated credentials.
+- Unverified claims, ratings, statistics, credentials or testimonials.
+- Imagery of distressed people that stigmatises mental health support.
 
 ## 2. Brand identity
 
 **Name:** MindCare  
-**Descriptor:** Psychology & Wellness Clinic  
-**Tagline:** A safe space to understand yourself.
+**Descriptor:** Emotional & Mental Wellness Support  
+**Tagline:** A safe space to feel heard.
 
-Use the wordmark `MindCare` with a simple abstract mark inspired by a leaf, open circle or gentle conversation shape. Do not use a brain icon as the primary logo.
+Use the `MindCare` wordmark with a leaf/conversation mark. Do not use a brain icon as the
+primary logo. The full descriptor may appear in the header, footer and metadata; the compact
+mark is used in the footer and dense layouts.
 
-## 3. Color tokens
+## 3. Colour tokens
 
-Use CSS variables/design tokens so colors can be changed centrally.
+All colours are defined once in `src/styles/index.css` with Tailwind v4 `@theme` tokens.
 
 | Token | Hex | Usage |
 |---|---|---|
-| `--color-forest` | `#24483F` | Primary brand, strong headings, primary buttons |
-| `--color-forest-deep` | `#18372F` | Hover/active, dark footer |
-| `--color-sage` | `#779486` | Secondary accents, subtle highlights |
-| `--color-sage-light` | `#E5EDE7` | Soft surfaces, selected states |
-| `--color-cream` | `#F5F1E8` | Warm page background |
-| `--color-paper` | `#FFFEFA` | Cards and main content |
-| `--color-sand` | `#D9BFA6` | Small decorative accents |
-| `--color-ink` | `#202A26` | Main body text |
-| `--color-muted` | `#68736D` | Secondary text |
-| `--color-border` | `#E4E7E2` | Borders and dividers |
-| `--color-success` | `#39765A` | Success feedback |
-| `--color-warning` | `#A66A24` | Warning feedback |
-| `--color-danger` | `#B64B48` | Errors and destructive actions |
+| `--color-forest` | `#30483B` | Primary brand, strong headings, primary buttons |
+| `--color-forest-deep` | `#24372D` | Hover/active, dark footer |
+| `--color-sage` | `#718675` | Secondary accents, subtle highlights |
+| `--color-sage-deep` | `#4F6557` | Accessible sage text on light surfaces |
+| `--color-sage-light` | `#E9EEE7` | Soft surfaces, selected states |
+| `--color-cream` | `#F4EBDD` | Warm page background |
+| `--color-cream-deep` | `#EDE1CF` | Alternate warm surface |
+| `--color-paper` | `#FFFCF6` | Cards and main content |
+| `--color-sand` | `#D8BFA7` | Small decorative accents |
+| `--color-sand-light` | `#F0E4D5` | Notice panels, soft highlights |
+| `--color-ink` | `#493F35` | Main body text |
+| `--color-muted` | `#6B675F` | Secondary text |
+| `--color-border` | `#E4D9C8` | Borders and dividers |
+| `--color-success` | `#3F7A5B` | Success feedback |
+| `--color-warning` | `#96631F` | Warning feedback |
+| `--color-danger` | `#A9453F` | Errors and destructive actions |
 
-Maintain WCAG AA contrast for text and interactive controls. If a token fails contrast at a given size, use a darker/lighter accessible variant rather than lowering legibility.
+Maintain WCAG AA contrast for text and interactive controls. If a token fails contrast at a
+given size, use a darker or lighter accessible variant rather than lowering legibility.
+`--color-muted` is intentionally darker than the sage accent so metadata remains readable.
 
 ## 4. Typography
 
-- Display/headings: `DM Serif Display` or `Playfair Display`.
-- Body/UI: `Inter` or `Manrope`.
-- Prefer locally bundled fonts or a reliable font loading strategy; include system fallbacks.
-- Body text: 16px base, line-height 1.55–1.7.
-- Small metadata: minimum 12px; do not use tiny text for essential booking information.
-- H1 desktop: clamp approximately 2.8rem–4.5rem; mobile: 2.3rem–3rem.
-- Headings should use sentence case, not all caps.
+- Display/headings: **DM Serif Display** (fallbacks: Playfair Display, Georgia, serif).
+- Body/UI: **Inter** (fallbacks: system UI, sans-serif).
+- Body text: 16px base, line-height 1.65.
+- Small metadata: minimum 12px; never use tiny text for essential enquiry details.
+- H1 desktop: approximately 3.5–4.4rem; mobile: 2.4–3rem.
+- Headings use sentence case, not all caps. Eyebrows may use uppercase with wide tracking.
+- Long-form reading is capped at roughly 42rem with comfortable line height.
 
 ## 5. Layout and spacing
 
-- Max content width: approximately 1200–1280px.
-- Main desktop gutters: 48–64px; tablet: 28–36px; mobile: 18–22px.
+- Max content width: approximately 78rem (dashboards up to 92rem).
+- Desktop gutters: 40px; tablet: 28px; mobile: 20px.
 - Use an 8px spacing rhythm.
-- Section spacing: generous, typically 80–112px desktop and 56–72px mobile.
-- Cards: 16–24px internal padding.
-- Border radius: 10–14px for controls, 16–22px for cards, 24–32px for feature panels.
+- Section spacing: typically 64–96px desktop and 48–64px mobile.
+- Cards: 20–32px internal padding.
+- Border radius: 12px controls, 20px cards, 28px feature panels; the hero uses a soft arch.
 - Use subtle borders and soft shadows sparingly.
-- Avoid full-width text paragraphs; constrain long-form text for readability.
+- Constrain long-form paragraphs; do not run text edge to edge.
 
 ## 6. Buttons and controls
 
 ### Primary button
-- Forest background, white text.
+
+- Forest background, paper text.
 - Medium/semibold type.
-- Height 48–52px.
-- Radius 10–12px.
+- Height 48–52px; radius 12px.
 - Clear hover, active, disabled and focus-visible states.
 
 ### Secondary button
-- Paper/transparent background with forest border or text.
-- Must remain visually distinct from primary CTA.
+
+- Paper/transparent background with a forest border or forest text.
+- Must remain visually distinct from the primary call to action.
 
 ### Text links
+
 - Underline on hover/focus.
-- Never rely on color alone to indicate interactivity.
+- Never rely on colour alone to indicate interactivity.
 
 ### Form controls
+
 - Minimum height 48px.
 - Persistent labels; placeholders are not labels.
 - Inline validation near the relevant field.
-- Clear required/optional labels.
-- Keyboard and screen-reader accessible.
+- Clear required/optional labels without duplicating “(optional)”.
+- Keyboard and screen-reader accessible; errors announced and associated with fields.
 
 ## 7. Imagery and illustration
 
-- Use authentic, calm clinic/interior and professional portrait imagery.
-- Prefer natural light, warm neutral interiors and diverse adult subjects.
-- Do not depict identifiable real clinicians as MindCare staff unless supplied and approved.
-- Use clearly fictional demo portraits or neutral placeholders for seed profiles.
-- Avoid stereotyped “sad person holding head” mental-health imagery.
+- Prefer abstract editorial artwork, natural textures and warm neutral interiors.
+- Do not use identifiable people as MindCare staff unless supplied and approved.
+- The hero and resource covers use CSS/SVG artwork: arches, leaves, conversation shapes and
+  warm light. They avoid stock photography and clinical imagery.
 - Provide descriptive alt text for meaningful images; decorative images use empty alt text.
+- Resource covers are decorative and hidden from assistive technology.
 
 ## 8. Navigation
 
 ### Public header
+
 - Left: MindCare wordmark.
-- Center/right: Home, About, Services, Psychologists, Contact.
-- CTA: Book an appointment.
-- Mobile: accessible menu drawer with focus management.
+- Centre/right: Home, About, Support, Resources, FAQ, Contact.
+- CTA: Request a conversation.
+- Signed-in demo users also see a link into their demo area.
+- Mobile: accessible menu drawer with Escape handling, body scroll lock and focus return.
 
 ### Authenticated shells
-- Patient: compact top navigation or responsive side navigation.
-- Psychologist/admin: desktop sidebar with mobile drawer, top bar with page title and profile menu.
-- Clearly show current role and active navigation item.
-- Never show admin navigation to patient users.
+
+- Client: desktop sidebar with a mobile drawer.
+- Support team and admin: desktop sidebar with a mobile drawer, page title and profile menu.
+- Clearly show the current area and active navigation item.
+- Never show admin navigation to client users. Client-side guards remain UX only.
 
 ## 9. Homepage composition
 
-1. Header.
-2. Hero: concise headline, supporting text, primary booking CTA, secondary “Meet our psychologists” link and warm editorial image.
-3. Trust strip: factual clinic standards only; avoid invented statistics.
-4. Services preview: 3–4 service cards.
-5. Meet the psychologists: 2–3 profile cards.
-6. “Your first visit” 3-step explanation.
-7. Clinic environment/location section.
-8. FAQs.
-9. Final booking CTA.
-10. Footer with contact, hours, privacy, terms and emergency notice.
+The homepage contains the requested client sections in this order:
 
-Suggested hero copy:
-- Eyebrow: `PSYCHOLOGY & WELLNESS CLINIC`
-- Heading: `A little support can make room for a lot of change.`
-- Body: `Thoughtful, professional counselling in a welcoming space. Find a psychologist and book an in-person visit at a time that works for you.`
-- CTA: `Book an appointment`
-- Secondary: `Meet our psychologists`
+1. Hero: “A space where you can feel heard.” with Get in Touch and Explore Our Support.
+2. Introduction: “Your feelings deserve a space.”
+3. Why consider emotional wellness support: seven reasons.
+4. Our purpose: a full-width forest section with the client’s statement.
+5. Our promises: seven commitments.
+6. What we offer / what we do not offer: two balanced cards plus emergency notice.
+7. Self-care resources preview: four categories and three featured resources.
+8. FAQ preview: six honest answers and links to the full FAQ.
+9. Final CTA: “You don’t have to figure everything out alone.”
+10. Footer: contact channels, explore links, policies, emergency notice and demo label.
 
-Copy is a starting point; keep claims factual and non-guaranteeing.
+Copy is calm and factual. Do not add invented statistics, ratings, guarantees or urgency.
 
-## 10. Psychologist directory and cards
+## 10. Resources
 
-Each card may show:
-- Fictional/demo portrait or approved headshot.
-- Name and professional title.
-- Verified qualifications only when supplied.
-- Specialization tags.
-- Languages.
-- Years of experience only when verified.
-- “View profile” and “Book visit” actions.
+Four categories: Articles, Self-care tips, Activities, Guides & worksheets.
 
-Filters:
-- Specialization
-- Language
-- Day/time availability (when real availability exists)
+- Listing page supports category filtering via `?category=`.
+- Resource cards show category, reading time, summary and abstract cover art.
+- Detail pages include an in-page section list, a gentle reminder, a clinical-boundary notice
+  and related resources.
+- All resources are labelled sample educational content and must not read as clinical advice.
+- Do not add a newsletter signup, account requirement or gated download in this phase.
 
-Do not invent star ratings or review counts. If no verified review data exists, omit rating UI.
+## 11. Enquiry flow
 
-## 11. Booking flow
+The public action is **Request a conversation**, not a live booking.
 
-Use a clear stepper:
-1. Choose service.
-2. Choose psychologist (if not already selected).
-3. Choose date and time.
-4. Your details.
-5. Review and request appointment.
+1. The visitor opens `/book` (all older `/book/:psychologistId` links redirect there).
+2. They provide a name, email, optional phone, preferred channel, optional availability and an
+   optional short note.
+3. They confirm they understand this is a demo request and that MindCare is not an emergency
+   service.
+4. The page validates the form and stores a demo record in `localStorage`.
+5. The confirmation panel states clearly that nothing was sent and no meeting, appointment or
+   payment exists.
 
-At every step show a compact appointment summary. Make unavailable slots visibly disabled and explain why when useful. Show clinic address and in-person mode before final submission.
+Rules:
 
-The final state must say “Appointment request received” only when a real request is persisted. In demo mode, label it “Demo request — not sent to the clinic”.
-
-No online payment UI in the first milestone. Explain that payment is handled at the clinic or that online payment will be added later, according to the clinic's actual policy.
+- Never collect symptoms, diagnoses, trauma history, medication or clinical history.
+- Never claim a message, WhatsApp notification, email, meeting or booking was sent.
+- Make unavailable or unconfirmed details explicit: “Contact us to enquire”.
+- Google Meet links are shared only after a time is agreed; the site never creates one.
+- No payment UI until the client confirms a payment process.
 
 ## 12. Dashboards
 
-### Patient
+### Client portal
+
 - Warm, simple, reassuring.
-- Prioritize next appointment and clear actions.
-- Avoid exposing clinical details.
+- Prioritise the next demo conversation and a clear request action.
+- Use conversation, online and MindCare language rather than clinic/visit language.
+- Do not expose clinical details or another client’s information.
 
-### Psychologist
-- Efficient schedule-first layout.
+### Support-team portal
+
+- Schedule-first layout.
 - Clear status badges and appointment times.
-- Only minimum patient information required for visit logistics.
+- Only the minimum client information needed for conversation logistics.
+- Internal profile editing is labelled as an internal demo workspace.
 
-### Admin
+### Admin portal
+
 - Operational, compact, table-first.
-- Use cards for key counts, not decorative analytics.
+- Cards for key counts, not decorative analytics.
 - Filters, search, pagination and empty states.
-- No fake live metrics; label seeded demo metrics.
+- Seeded demo metrics are labelled and must not look like live performance.
 
 ## 13. Status styles
 
@@ -201,56 +217,59 @@ No online payment UI in the first milestone. Explain that payment is handled at 
 - Completed: muted/neutral.
 - Cancelled: red or muted destructive.
 - No-show: warning.
-- Status must include text; do not rely on color alone.
+- Always include a text label; never rely on colour alone.
 
 ## 14. Motion
 
-- Use restrained 150–220ms transitions.
+- Restrained 150–220ms transitions.
 - Respect `prefers-reduced-motion`.
 - No scroll-jacking, parallax-heavy hero or distracting looping animation.
-- Motion should clarify state changes, not decorate every component.
+- Motion clarifies state changes (drawer, accordion, confirmation) rather than decorating.
 
-## 15. Responsive behavior
+## 15. Responsive behaviour
 
-- Mobile-first, tested at 360px, 390px, 768px, 1024px and 1440px.
-- Directory grid: 1 column mobile, 2 tablet, 3 desktop.
-- Admin tables: horizontal scroll only when unavoidable; prefer responsive row cards on narrow screens.
-- Booking stepper collapses to compact progress indicator on mobile.
-- CTAs must remain easy to tap (target around 44px minimum).
+- Mobile-first; test at 360px, 390px, 768px, 1024px and 1440px.
+- Resource grid: 1 column mobile, 2 tablet, 3 desktop.
+- Portal tables and calendars degrade to stacked cards where practical.
+- The homepage keeps generous spacing without horizontal overflow.
+- Touch targets should be approximately 44px minimum.
 
 ## 16. Accessibility
 
 Target WCAG 2.2 AA:
+
 - Semantic landmarks and heading hierarchy.
-- Keyboard access to menus, dialogs, tabs and forms.
+- Keyboard access to menus, dialogs, disclosure widgets and forms.
 - Visible focus indicators.
 - Accessible names for icon-only controls.
 - Sufficient contrast.
 - Form errors announced and associated with fields.
 - Dialog focus trapping and return focus.
 - Reduced-motion support.
-- Do not communicate status by color alone.
+- Do not communicate status by colour alone.
 
 ## 17. Component inventory
 
-Build reusable components:
-- `Container`, `SectionHeading`, `PageHeader`
-- `PublicHeader`, `PublicFooter`
-- `Button`, `IconButton`, `Badge`, `Avatar`
-- `Card`, `StatCard`, `EmptyState`, `ErrorState`, `Skeleton`
-- `FormField`, `Input`, `Select`, `Textarea`
-- `PsychologistCard`, `ServiceCard`, `AppointmentCard`
-- `StatusBadge`, `DatePicker`, `TimeSlotGrid`
-- `ConfirmDialog`, `Toast`, `Breadcrumbs`
-- `PatientLayout`, `PsychologistLayout`, `AdminLayout`
+Core components:
+
+- `Container`, `Section`, `SectionHeading`, `PageHeader`
+- `PublicHeader`, `PublicFooter`, `Wordmark`
+- `Button`, `Badge`, `Avatar`, `Card`
+- `TextField`, `TextareaField`, `SelectField`, `CheckboxField`, `FieldShell`
+- `EmptyState`, `ErrorState`, `LoadingPanel`, `Skeleton`, `Dialog`, `ConfirmDialog`, `Toast`
+- `MetricCard`, `DataTable`, `StatusBadge`
+- `FaqList`, `HeroArtwork`, `ResourceCover`, `ResourceCard`
+- `PatientLayout`, `PsychologistLayout`, `AdminLayout` via `DashboardShell`
 
 ## 18. Definition of visual completion
 
-The frontend is not complete until:
-- All routes have finished layouts and responsive behavior.
+The frontend is complete for client review when:
+
+- All public routes have finished layouts and responsive behaviour.
 - Shared components are used consistently.
 - No page is a blank placeholder.
-- Loading, empty, error and form validation states exist where relevant.
-- The booking flow is clickable end-to-end in demo mode.
-- No fake payment success or fake live backend behavior is shown.
-- Accessibility and responsive checks have been performed.
+- Loading, empty, error and validation states exist where relevant.
+- The enquiry flow is clickable end-to-end in demo mode.
+- Resources and FAQs are reachable from navigation, the homepage and the footer.
+- No fake message delivery, meeting link, confirmation, credential or payment success is shown.
+- Responsive and accessibility checks have been performed.

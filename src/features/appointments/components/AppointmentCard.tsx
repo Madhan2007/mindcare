@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Clock, MapPin, StickyNote } from 'lucide-react';
+import { Clock, StickyNote, Video } from 'lucide-react';
 import type { Appointment, Psychologist, Service } from '@/types/domain';
 import { Avatar, Card, StatusBadge } from '@/components/ui';
 import {
@@ -37,12 +37,12 @@ export function AppointmentCard({
   const title =
     perspective === 'psychologist' || perspective === 'admin'
       ? appointment.patientSnapshot.fullName
-      : (psychologist?.name ?? 'Psychologist');
+      : (psychologist?.name ?? 'Support team');
 
   const subtitle =
     perspective === 'psychologist' || perspective === 'admin'
-      ? (service?.name ?? 'Service')
-      : (service?.name ?? 'Service');
+      ? (service?.name ?? 'Support format')
+      : (service?.name ?? 'Support format');
 
   return (
     <Card
@@ -98,8 +98,8 @@ export function AppointmentCard({
               {formatDateLong(startsAt, timezone)}
             </span>
             <span className="inline-flex items-center gap-1.5 text-xs text-muted">
-              <MapPin aria-hidden="true" className="size-3.5 text-sage" />
-              In person
+              <Video aria-hidden="true" className="size-3.5 text-sage" />
+              Online
             </span>
           </div>
 

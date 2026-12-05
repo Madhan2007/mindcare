@@ -19,15 +19,15 @@ export function NotFoundPage() {
       <h1 className="mt-2 text-3xl">We could not find that page</h1>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
         The link may be out of date, or the page may have moved. You can start again from the home
-        page or browse our psychologists.
+        page or explore the support we offer.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link to="/" className={buttonClasses('primary', 'md')}>
           Back to home
         </Link>
-        <Link to="/psychologists" className={buttonClasses('secondary', 'md')}>
+        <Link to="/services" className={buttonClasses('secondary', 'md')}>
           <Compass aria-hidden="true" className="size-4" />
-          Browse psychologists
+          Explore support
         </Link>
       </div>
     </Container>

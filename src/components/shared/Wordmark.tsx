@@ -51,11 +51,11 @@ export function Wordmark({
         {compact ? null : (
           <span
             className={cn(
-              'mt-1.5 text-[0.58rem] font-semibold tracking-[0.2em] uppercase',
+              'mt-1.5 text-[0.56rem] font-semibold tracking-[0.19em] uppercase',
               tone === 'light' ? 'text-muted' : 'text-paper/60',
             )}
           >
-            Psychology &amp; Wellness
+            Emotional Wellness
           </span>
         )}
       </span>

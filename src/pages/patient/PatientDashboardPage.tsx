@@ -19,7 +19,7 @@ import { useClinic } from '@/features/admin/hooks';
 import { formatDateLong, formatTime } from '@/lib/datetime';
 
 export function PatientDashboardPage() {
-  useDocumentTitle('Patient overview');
+  useDocumentTitle('Client overview');
   const { user } = useAuth();
   const appointmentsQuery = usePatientAppointments(user?.id);
   const notificationsQuery = useNotifications(user?.id);
@@ -35,24 +35,24 @@ export function PatientDashboardPage() {
   return (
     <div className="space-y-7">
       <PageHeader
-        eyebrow="Patient portal"
+        eyebrow="Client portal"
         title={`Hello, ${firstName}.`}
-        description="Your in-person appointments, contact details and clinic updates. Everything here is demo data stored in this browser."
+        description="Your online conversations, contact details and MindCare updates. Everything here is demo data stored in this browser."
         actions={
           <Link to="/book" className={buttonClasses('primary', 'md')}>
             <CalendarPlus aria-hidden="true" className="size-4" />
-            Book an appointment
+            Request a conversation
           </Link>
         }
         className="border-0 pb-0"
       />
 
       {appointmentsQuery.isPending ? (
-        <LoadingPanel label="Loading your appointments" />
+        <LoadingPanel label="Loading your conversations" />
       ) : appointmentsQuery.isError ? (
         <ErrorState
-          title="Appointments could not be loaded"
-          description="The demo appointment store failed to load. Please retry."
+          title="Conversations could not be loaded"
+          description="The demo conversation store failed to load. Please retry."
           onRetry={() => void appointmentsQuery.refetch()}
         />
       ) : (
@@ -62,13 +62,13 @@ export function PatientDashboardPage() {
               <div className="flex flex-wrap items-start justify-between gap-4">
                 <div>
                   <p className="text-xs font-semibold tracking-[0.16em] text-sage-light uppercase">
-                    Next appointment
+                    Next conversation
                   </p>
                   <h2 className="mt-2 text-2xl text-paper sm:text-3xl">
-                    {psychologistById.get(nextAppointment.psychologistId)?.name ?? 'Your psychologist'}
+                    {psychologistById.get(nextAppointment.psychologistId)?.name ?? 'Your support team member'}
                   </h2>
                   <p className="mt-1 text-sm text-paper/70">
-                    {serviceById.get(nextAppointment.serviceId)?.name ?? 'Appointment'} ·{' '}
+                    {serviceById.get(nextAppointment.serviceId)?.name ?? 'Conversation'} ·{' '}
                     {formatDateLong(new Date(nextAppointment.startsAt), timezone)} at{' '}
                     {formatTime(new Date(nextAppointment.startsAt), timezone)}
                   </p>
@@ -76,8 +76,8 @@ export function PatientDashboardPage() {
                 <Badge tone="sage">{nextAppointment.status === 'confirmed' ? 'Confirmed' : 'Requested'}</Badge>
               </div>
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/70">
-                In person at the MindCare clinic. Arrive a few minutes early; the waiting area is
-                private. Exact address is still a placeholder in this demo.
+                Online, through WhatsApp or Google Meet. The channel and time are agreed together,
+                and meeting details are shared only after a time is confirmed.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
@@ -95,18 +95,18 @@ export function PatientDashboardPage() {
                     'border border-paper/25 text-paper hover:bg-paper/10',
                   )}
                 >
-                  All appointments
+                  All conversations
                 </Link>
               </div>
             </Card>
           ) : (
             <EmptyState
-              title="No upcoming appointments"
-              description="When you request a visit it will appear here. You can book with any of our psychologists."
+              title="No upcoming conversations"
+              description="When you request a conversation it will appear here. You can reach out at any time."
               icon={<CalendarDays aria-hidden="true" className="size-6" />}
               action={
                 <Link to="/book" className={buttonClasses('primary', 'md')}>
-                  Book an appointment
+                  Request a conversation
                 </Link>
               }
             />
@@ -147,7 +147,7 @@ export function PatientDashboardPage() {
                 ))}
                 {upcoming.length === 0 ? (
                   <p className="rounded-control border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
-                    Nothing scheduled yet.
+                    Nothing arranged yet.
                   </p>
                 ) : null}
               </div>
@@ -163,7 +163,7 @@ export function PatientDashboardPage() {
                       className="flex items-center gap-2.5 rounded-control px-2 py-2 text-sm text-forest hover:bg-sage-light/60"
                     >
                       <CalendarPlus aria-hidden="true" className="size-4 text-sage" />
-                      Request another appointment
+                      Request another conversation
                     </Link>
                   </li>
                   <li>
@@ -181,7 +181,7 @@ export function PatientDashboardPage() {
                       className="flex items-center gap-2.5 rounded-control px-2 py-2 text-sm text-forest hover:bg-sage-light/60"
                     >
                       <Bell aria-hidden="true" className="size-4 text-sage" />
-                      Read clinic updates
+                      Read MindCare updates
                     </Link>
                   </li>
                 </ul>

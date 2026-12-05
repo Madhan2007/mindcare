@@ -22,7 +22,7 @@ import { cn } from '@/lib/cn';
 type StatusFilter = AppointmentStatus | 'all';
 
 export function PsychologistAppointmentsPage() {
-  useDocumentTitle('Assigned appointments');
+  useDocumentTitle('Assigned conversations');
   const { user } = useAuth();
   const appointmentsQuery = usePsychologistAppointments(user?.psychologistId);
   const clinicQuery = useClinic();
@@ -53,9 +53,9 @@ export function PsychologistAppointmentsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Psychologist portal"
-        title="Assigned appointments"
-        description="Requests and confirmed visits assigned to you. Only the minimum patient contact details are shown."
+        eyebrow="Support team portal"
+        title="Assigned conversations"
+        description="Requests and confirmed conversations assigned to you. Only the minimum client contact details are shown."
         className="border-0 pb-0"
       />
 
@@ -108,11 +108,11 @@ export function PsychologistAppointmentsPage() {
       </div>
 
       {appointmentsQuery.isPending ? (
-        <LoadingPanel label="Loading appointments" />
+        <LoadingPanel label="Loading conversations" />
       ) : appointmentsQuery.isError ? (
         <ErrorState
-          title="Appointments could not be loaded"
-          description="The demo appointment store failed to load. Please retry."
+          title="Conversations could not be loaded"
+          description="The demo conversation store failed to load. Please retry."
           onRetry={() => void appointmentsQuery.refetch()}
         />
       ) : visible.length === 0 ? (

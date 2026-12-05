@@ -79,7 +79,7 @@ export function AdminReviewsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Clinic admin"
+        eyebrow="MindCare admin"
         title="Reviews"
         description="Optional sample reviews for moderation. Every row here is clearly marked sample content; no real patient testimonial exists."
         className="border-0 pb-0"
