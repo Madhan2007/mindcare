@@ -132,19 +132,15 @@ export function ResourcesPage() {
       {activeCategory === 'all' ? (
         <Section tone="paper">
           <Container>
-            <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
-              <div>
-                <SectionHeading
-                  eyebrow="Featured"
-                  title="Start with something small."
-                  description="These three resources are a gentle place to begin. There is no right order and no requirement to finish."
-                />
-              </div>
-              <div className="grid gap-5 sm:grid-cols-2">
-                {featuredResources.map((resource) => (
-                  <ResourceCard key={resource.slug} resource={resource} />
-                ))}
-              </div>
+            <SectionHeading
+              eyebrow="Featured"
+              title="Start with something small."
+              description="These three resources are a gentle place to begin. There is no right order and no requirement to finish."
+            />
+            <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {featuredResources.map((resource) => (
+                <ResourceCard key={resource.slug} resource={resource} />
+              ))}
             </div>
           </Container>
         </Section>

@@ -20,7 +20,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
         <p className="mt-2 text-sm leading-relaxed text-muted">{resource.summary}</p>
         <Link
           to={`/resources/${resource.slug}`}
-          className="mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-forest"
+          className="mt-auto inline-flex w-fit items-center gap-1.5 pt-5 text-sm font-medium text-forest underline-offset-4 hover:underline"
         >
           Read resource
         </Link>

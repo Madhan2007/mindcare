@@ -142,7 +142,7 @@ export function ResourceDetailPage() {
         <Container>
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-[0.18em] text-sage-deep uppercase">
+              <p className="text-sm font-medium text-sage-deep">
                 Keep exploring
               </p>
               <h2 className="mt-2 text-2xl sm:text-3xl">Other resources you may like</h2>

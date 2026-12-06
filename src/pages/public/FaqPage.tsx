@@ -34,21 +34,35 @@ export function FaqPage() {
       </section>
 
       <Section tone="cream">
-        <Container size="prose">
-          <div className="space-y-10">
-            {faqGroups.map((group) => (
-              <div key={group.title}>
-                <div className="mb-4 flex items-center gap-3">
-                  <h2 className="text-2xl">{group.title}</h2>
-                  <Badge tone="sand">{group.items.length}</Badge>
-                </div>
-                <FaqList items={group.items} />
-              </div>
-            ))}
-          </div>
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <p className="text-sm font-medium text-sage-deep">Common questions</p>
+              <h2 className="mt-3 text-3xl leading-[1.1] sm:text-4xl">
+                If it is not here, just ask.
+              </h2>
+              <p className="mt-3 max-w-sm text-base leading-relaxed text-muted">
+                Short, honest answers about what MindCare is, how conversations work and where our
+                boundaries sit.
+              </p>
+              <Link to="/contact" className={buttonClasses('secondary', 'md', 'mt-6')}>
+                Contact MindCare
+              </Link>
+            </div>
 
-          <div className="mt-10">
-            <EmergencyNotice />
+            <div className="space-y-10">
+              {faqGroups.map((group) => (
+                <div key={group.title}>
+                  <div className="mb-4 flex items-center gap-3">
+                    <h2 className="text-2xl">{group.title}</h2>
+                    <Badge tone="sand">{group.items.length}</Badge>
+                  </div>
+                  <FaqList items={group.items} />
+                </div>
+              ))}
+
+              <EmergencyNotice />
+            </div>
           </div>
         </Container>
       </Section>

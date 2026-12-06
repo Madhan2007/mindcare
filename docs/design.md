@@ -16,6 +16,17 @@ For UI, copy, people, mobile layout, code comments, or a pixel clone from a refe
 **Design Read:** non-clinical wellness service for first-time visitors, in a warm editorial style.  
 **Dials:** ENERGY 1 / RHYTHM 2 / MOTION 1.
 
+### Decisions and reasons
+
+- **Palette:** forest and sage carry calm, grounded trust; cream and paper keep the surface warm and non-clinical rather than white and hospital-like.
+- **Washes:** the two radial washes suggest soft room light and separate the hero from the page body; they are limited to hero and page-header surfaces.
+- **Typography:** DM Serif Display gives headings an editorial, human voice; Inter keeps forms, metadata and dashboards legible at small sizes.
+- **Radius:** 12px controls, 20px cards and 28px feature panels create a three-step hierarchy so pills stay reserved for status and filters.
+- **Shadow:** elevation marks floating layers only (dialogs, drawers, hero artwork); flat cards use borders so the page does not look like it is hovering.
+- **Motion:** 150–220ms fades and rises clarify state changes (drawer, confirmation, accordion); there is no decorative looping motion.
+- **Theme:** a single light theme is deliberate: the calm daylight palette is part of the brand, and no dark mode is planned for this phase.
+- **Composition:** sections alternate between two-column prose, a full-bleed forest statement, bordered lists and card grids so the page has rhythm without repeating one template.
+
 ## 1. Design direction
 
 Create a premium, contemporary wellness experience. It should feel like a thoughtful private

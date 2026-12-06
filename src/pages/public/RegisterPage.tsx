@@ -14,7 +14,6 @@ import {
   TextField,
   buttonClasses,
 } from '@/components/ui';
-import { Wordmark } from '@/components/shared/Wordmark';
 import { useDocumentTitle } from '@/features/appointments/utils';
 import { useToast } from '@/components/ui/Toast';
 
@@ -69,10 +68,6 @@ export function RegisterPage() {
     <div className="surface-wash py-12 sm:py-16">
       <Container>
         <div className="mx-auto w-full max-w-4xl">
-          <div className="mb-8 flex justify-center">
-            <Wordmark />
-          </div>
-
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div>
               <Badge tone="sage">Client accounts</Badge>

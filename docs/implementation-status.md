@@ -134,26 +134,28 @@ the visible UI uses client, support team, conversation and MindCare language.
 
 ## Verification
 
-Last verified: 5 Dec 2026
+Last verified: 6 Dec 2026
 
 | Command | Result |
 |---|---|
 | `npm run typecheck` | Pass (exit 0, no diagnostics) |
-| `npm run lint` | Pass (exit 0, 0 errors, 10 warnings) |
+| `npm run lint` | Pass (exit 0, 0 errors, 9 warnings) |
 | `npm run test` | Pass (4 files, 28 tests) |
-| `npm run build` | Pass (exit 0, 386 ms) |
+| `npm run build` | Pass (exit 0, 288 ms) |
 
-Build output: main bundle `dist/assets/index-*.js` 404.91 kB (125.25 kB gzip); CSS is split into
+Build output: main bundle `dist/assets/index-*.js` 404.89 kB (125.05 kB gzip); CSS is split into
 the main stylesheet and route chunks. Each route is a separate lazy chunk.
 
 Manual browser checks (Playwright against the Vite dev server):
 
 - All public routes render with a single `h1`, zero console errors and zero console warnings.
 - `/book` enquiry completed end-to-end; the confirmation panel appeared and the record was saved
-  to `localStorage`.
+  to `localStorage`. An empty submit showed validation messages.
 - Demo login → client dashboard renders online conversation language with no clinic/in-person copy.
-- Mobile (390px) and desktop (1280px) screenshots reviewed for the home, about, support, resources,
-  FAQ, contact and enquiry pages; no horizontal overflow observed.
+- FAQ disclosure opens and shows its answer; resource filters update `?category=` and the card
+  count; the mobile menu opens and closes with Escape.
+- Mobile (360px and 390px), tablet (768px), laptop (1024px) and desktop (1440px) checked for
+  horizontal overflow: none observed.
 - Public routes return HTTP 200 through the Vite dev server.
 
 ## Known limitations and warnings
@@ -164,7 +166,7 @@ Manual browser checks (Playwright against the Vite dev server):
 - WhatsApp number, email and opening hours are placeholders flagged in the UI.
 - Support-team qualifications, experience, durations, pricing and reviews are unconfirmed, so the
   public site does not publish them. Dashboard records remain fictional demo content.
-- Lint reports 10 warnings and no errors: Fast Refresh export-shape advisories, drawer focus
+- Lint reports 9 warnings and no errors: Fast Refresh export-shape advisories, drawer focus
   ref-cleanup advisories and React Hook Form `watch` advisories.
 - `npm audit` reports advisories in dev-only tooling; not addressed in this milestone.
 - Automated axe checks and Playwright end-to-end specs are not configured. Browser checks were

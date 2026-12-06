@@ -135,16 +135,14 @@ export function AboutPage() {
             title="Six commitments we try to keep visible."
             align="center"
           />
-          <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
             {values.map((value) => (
-              <li key={value.title}>
-                <Card padding="lg" className="h-full">
-                  <span className="flex size-11 items-center justify-center rounded-full bg-sage-light text-forest">
-                    <value.icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <h3 className="mt-4 text-lg leading-snug">{value.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{value.body}</p>
-                </Card>
+              <li key={value.title} className="flex gap-4 border-t border-border/80 py-5">
+                <value.icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-sage-deep" />
+                <div>
+                  <h3 className="text-lg leading-snug">{value.title}</h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted">{value.body}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -169,7 +167,7 @@ export function AboutPage() {
                   Ask about the team
                 </Link>
                 <Link to="/services" className={buttonClasses('secondary', 'md')}>
-                  Explore support
+                  See how support works
                 </Link>
               </div>
             </div>

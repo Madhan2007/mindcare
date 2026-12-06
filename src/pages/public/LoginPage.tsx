@@ -1,7 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { ArrowRight, BriefcaseMedical, ShieldCheck, UserRound } from 'lucide-react';
+import { BriefcaseMedical, ShieldCheck, UserRound } from 'lucide-react';
 import { Badge, Card, Container, buttonClasses } from '@/components/ui';
-import { Wordmark } from '@/components/shared/Wordmark';
 import { useAuth } from '@/features/auth/context';
 import { ROLE_LABELS } from '@/features/auth/demoUsers';
 import { useDocumentTitle } from '@/features/appointments/utils';
@@ -17,24 +16,28 @@ const roles: ReadonlyArray<{
   role: Role;
   icon: typeof UserRound;
   title: string;
+  cta: string;
   description: string;
 }> = [
   {
     role: 'patient',
     icon: UserRound,
     title: 'Client',
+    cta: 'Continue as client',
     description: 'See your next demo conversation, history, profile and updates.',
   },
   {
     role: 'psychologist',
     icon: BriefcaseMedical,
     title: 'Support team',
+    cta: 'Continue as support team',
     description: 'Review today’s schedule, assigned conversations and availability settings.',
   },
   {
     role: 'admin',
     icon: ShieldCheck,
     title: 'MindCare admin',
+    cta: 'Continue as MindCare admin',
     description: 'Manage conversations, team profiles, support formats, availability and settings.',
   },
 ];
@@ -61,10 +64,6 @@ export function LoginPage() {
     <div className="surface-wash flex min-h-[calc(100dvh-4.5rem)] items-center py-12 sm:py-16">
       <Container>
         <div className="mx-auto w-full max-w-3xl">
-          <div className="mb-8 flex justify-center">
-            <Wordmark />
-          </div>
-
           <Card padding="lg" className="sm:p-10">
             <div className="text-center">
               <Badge tone="sage">Demo access</Badge>
@@ -91,23 +90,19 @@ export function LoginPage() {
                   key={entry.role}
                   type="button"
                   onClick={() => handleSignIn(entry.role)}
-                  className="group flex h-full flex-col rounded-card border border-border bg-paper p-5 text-left transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-lift"
+                  className="group flex h-full flex-col rounded-card border border-border bg-paper p-5 text-left transition-colors duration-200 hover:border-sage"
                 >
                   <span className="flex size-10 items-center justify-center rounded-full bg-sage-light text-forest transition-colors group-hover:bg-forest group-hover:text-paper">
                     <entry.icon aria-hidden="true" className="size-5" />
                   </span>
                   <span className="mt-3 text-base font-semibold text-forest">
-                    Continue as {ROLE_LABELS[entry.role].toLowerCase()}
+                    {entry.cta}
                   </span>
                   <span className="mt-1.5 text-xs leading-relaxed text-muted">
                     {entry.description}
                   </span>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-forest">
-                    Open portal
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="size-3.5 transition-transform group-hover:translate-x-0.5"
-                    />
+                  <span className="mt-4 text-xs font-medium text-sage-deep">
+                    {entry.title} portal
                   </span>
                 </button>
               ))}

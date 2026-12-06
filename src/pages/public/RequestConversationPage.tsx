@@ -5,7 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import {
   AlertTriangle,
-  ArrowRight,
   CheckCircle2,
   Clock,
   MessageCircle,
@@ -201,11 +200,11 @@ export function RequestConversationPage() {
 
               <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
                 <div>
-                  <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Name</dt>
+                  <dt className="text-xs font-medium text-muted">Name</dt>
                   <dd className="mt-0.5 text-ink/85">{form.getValues('name') || 'Visitor'}</dd>
                 </div>
                 <div>
-                  <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
+                  <dt className="text-xs font-medium text-muted">
                     Preferred contact
                   </dt>
                   <dd className="mt-0.5 text-ink/85">
@@ -214,7 +213,7 @@ export function RequestConversationPage() {
                 </div>
                 {requestedOn ? (
                   <div className="sm:col-span-2">
-                    <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
+                    <dt className="text-xs font-medium text-muted">
                       Saved at (IST)
                     </dt>
                     <dd className="mt-0.5 text-ink/85">{requestedOn}</dd>
@@ -349,7 +348,6 @@ export function RequestConversationPage() {
 
                 <Button type="submit" size="lg" className="w-full sm:w-auto" isLoading={isSubmitting}>
                   Save demo request
-                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Button>
               </form>
             </Card>
@@ -386,59 +384,66 @@ export function RequestConversationPage() {
               </Card>
 
               <Card padding="lg">
-                <div className="flex items-center gap-2">
-                  <MessageCircle aria-hidden="true" className="size-4 text-sage-deep" />
-                  <h2 className="text-lg">Prefer WhatsApp?</h2>
-                </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Keep a first message simple. Please do not share symptoms, diagnoses or other
-                  sensitive details.
-                </p>
-                {whatsappLink ? (
-                  <a
-                    href={whatsappLink}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={buttonClasses('primary', 'sm', 'mt-4')}
-                  >
-                    Message on WhatsApp
-                  </a>
-                ) : (
-                  <p className="mt-3 rounded-control bg-cream/80 px-3 py-2 text-xs leading-relaxed text-muted">
-                    No verified WhatsApp number has been configured yet. The number{' '}
-                    <span className="font-medium text-ink">{contactConfig.whatsappPlaceholder}</span>{' '}
-                    is a placeholder, so no link is created.
+                <h2 className="text-lg">Ways to talk</h2>
+
+                <div className="mt-4">
+                  <div className="flex items-center gap-2">
+                    <MessageCircle aria-hidden="true" className="size-4 text-sage-deep" />
+                    <h3 className="text-sm font-medium text-forest">WhatsApp</h3>
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    Keep a first message simple. Please do not share symptoms, diagnoses or other
+                    sensitive details.
                   </p>
-                )}
-              </Card>
-
-              <Card padding="lg">
-                <div className="flex items-center gap-2">
-                  <Video aria-hidden="true" className="size-4 text-sage-deep" />
-                  <h2 className="text-lg">Google Meet</h2>
+                  {whatsappLink ? (
+                    <a
+                      href={whatsappLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={buttonClasses('primary', 'sm', 'mt-3')}
+                    >
+                      Message on WhatsApp
+                    </a>
+                  ) : (
+                    <p className="mt-3 rounded-control bg-cream/80 px-3 py-2 text-xs leading-relaxed text-muted">
+                      No verified WhatsApp number has been configured yet. The number{' '}
+                      <span className="font-medium text-ink">{contactConfig.whatsappPlaceholder}</span>{' '}
+                      is a placeholder, so no link is created.
+                    </p>
+                  )}
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{contactConfig.meetPolicy}</p>
-              </Card>
 
-              <Card padding="lg">
-                <div className="flex items-center gap-2">
-                  <Clock aria-hidden="true" className="size-4 text-sage-deep" />
-                  <h2 className="text-lg">Reply times</h2>
+                <div className="mt-5 border-t border-border/80 pt-4">
+                  <div className="flex items-center gap-2">
+                    <Video aria-hidden="true" className="size-4 text-sage-deep" />
+                    <h3 className="text-sm font-medium text-forest">Google Meet</h3>
+                  </div>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                    {contactConfig.meetPolicy}
+                  </p>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  Reply times are not guaranteed in this prototype. MindCare is not a live chat or
-                  crisis line.
-                </p>
               </Card>
 
-              <Card padding="lg" className="flex gap-3">
-                <ShieldCheck aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-sage-deep" />
-                <p className="text-sm leading-relaxed text-muted">
-                  Data minimisation: we ask only for contact details and a short optional note.{' '}
-                  <Link to="/policies/privacy" className="font-medium text-forest underline underline-offset-4">
-                    Privacy notice
-                  </Link>
-                </p>
+              <Card padding="lg" className="space-y-4">
+                <div className="flex gap-3">
+                  <Clock aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sage-deep" />
+                  <p className="text-sm leading-relaxed text-muted">
+                    Reply times are not guaranteed in this prototype. MindCare is not a live chat or
+                    crisis line.
+                  </p>
+                </div>
+                <div className="flex gap-3 border-t border-border/80 pt-4">
+                  <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sage-deep" />
+                  <p className="text-sm leading-relaxed text-muted">
+                    We ask only for contact details and a short optional note.{' '}
+                    <Link
+                      to="/policies/privacy"
+                      className="font-medium text-forest underline underline-offset-4"
+                    >
+                      Privacy notice
+                    </Link>
+                  </p>
+                </div>
               </Card>
             </aside>
           </div>

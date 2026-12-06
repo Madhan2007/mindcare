@@ -33,7 +33,7 @@ Sections, in order:
 4. **Our purpose**: full-width forest section with the client statement.
 5. **Our promises**: seven commitments.
 6. **What we offer / what we do not offer**: two balanced cards plus emergency notice.
-7. **Self-care resources preview**: four categories and three featured sample resources.
+7. **Self-care resources preview**: four category links and three featured sample resources.
 8. **FAQ preview**: six honest answers and a link to the full FAQ.
 9. **Final CTA**: “You don’t have to figure everything out alone.”
 10. **Footer**: contact channels, explore links, policies, emergency notice and demo label.
@@ -66,13 +66,13 @@ Do not display invented duration, audience or pricing as confirmed fact.
   Guides & worksheets.
 - Category filtering via `?category=`.
 - Responsive grid: 1 column mobile, 2 tablet, 3 desktop.
-- Cards show category, reading time, summary and abstract decorative cover art.
+- Cards show category, summary and abstract decorative cover art.
 - Every resource is labelled sample educational content.
 - Empty state when a category has no resources.
 
 ## Resource detail `/resources/:slug`
 
-- Title, category, reading time and summary.
+- Title, category and summary.
 - In-page section list.
 - Body content written as gentle education, not clinical advice.
 - Clinical-boundary notice and emergency notice.

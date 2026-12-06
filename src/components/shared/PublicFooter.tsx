@@ -77,7 +77,7 @@ export function PublicFooter() {
                 <MessageCircle aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sage" />
                 <span>
                   WhatsApp
-                  <span className="mt-0.5 block text-xs text-paper/55">
+                  <span className="mt-0.5 block text-xs text-paper/70">
                     {contactConfig.whatsappNumber
                       ? contactConfig.whatsappNumber
                       : `${contactConfig.whatsappPlaceholder}: number to be confirmed`}
@@ -88,7 +88,7 @@ export function PublicFooter() {
                 <Video aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sage" />
                 <span>
                   Google Meet
-                  <span className="mt-0.5 block text-xs text-paper/55">
+                  <span className="mt-0.5 block text-xs text-paper/70">
                     Link shared after a time is agreed
                   </span>
                 </span>
@@ -97,7 +97,7 @@ export function PublicFooter() {
                 <Mail aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-sage" />
                 <span className="break-all">
                   {contactConfig.email}
-                  <span className="mt-0.5 block text-xs text-paper/55">Example address only</span>
+                  <span className="mt-0.5 block text-xs text-paper/70">Example address only</span>
                 </span>
               </li>
             </ul>
@@ -117,7 +117,7 @@ export function PublicFooter() {
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col gap-3 border-t border-paper/12 pt-6 text-xs text-paper/50 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-8 flex flex-col gap-3 border-t border-paper/12 pt-6 text-xs text-paper/65 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} MindCare. Sample review prototype.</p>
           <p>
             No real messages, meeting links, appointments or payments are created by this prototype.
