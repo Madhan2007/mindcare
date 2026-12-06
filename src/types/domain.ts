@@ -56,7 +56,7 @@ export interface Psychologist {
   availability: ReadonlyArray<AvailabilityRule>;
   isActive: boolean;
   verificationStatus: 'demo' | 'verified';
-  /** Neutral initials avatar — no invented portraits. */
+  /** Neutral initials avatar: no invented portraits. */
   avatarTone: 'sage' | 'sand' | 'forest' | 'clay';
 }
 

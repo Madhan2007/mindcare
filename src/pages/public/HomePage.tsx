@@ -45,9 +45,9 @@ export function HomePage() {
       <section className="surface-wash relative overflow-hidden">
         <Container className="relative grid gap-12 py-14 sm:py-16 lg:grid-cols-[1.02fr_0.98fr] lg:items-center lg:gap-16 lg:py-24">
           <div className="animate-fade">
-            <p className="inline-flex items-center gap-2.5 text-[0.7rem] font-semibold tracking-[0.22em] text-sage-deep uppercase">
+            <p className="inline-flex items-center gap-2.5 text-sm font-medium text-sage-deep">
               <span aria-hidden="true" className="h-px w-7 bg-sage/70" />
-              Emotional &amp; mental wellness support
+              Emotional and mental wellness support
             </p>
             <h1 className="mt-6 text-[2.75rem] leading-[1.02] sm:text-[3.7rem] lg:text-[4.35rem]">
               A space where you can feel&nbsp;heard.
@@ -59,10 +59,9 @@ export function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
               <Link to="/contact" className={buttonClasses('primary', 'lg')}>
                 Get in Touch
-                <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link to="/services" className={buttonClasses('secondary', 'lg')}>
-                Explore Our Support
+                See how support works
               </Link>
             </div>
             <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-3 border-t border-forest/10 pt-6">
@@ -77,18 +76,18 @@ export function HomePage() {
 
           <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-sand/15 blur-2xl" />
-            <div className="hero-arch overflow-hidden border border-border/70 bg-paper/50 shadow-lift">
+            <div className="hero-arch overflow-hidden border border-border/70 bg-paper/50">
               <HeroArtwork className="h-auto w-full" />
             </div>
-            <div className="absolute -bottom-5 left-3 right-3 rounded-card border border-border bg-paper/95 p-4 shadow-lift backdrop-blur sm:left-6 sm:right-auto sm:max-w-[15.5rem]">
-              <p className="text-[0.62rem] font-semibold tracking-[0.18em] text-muted uppercase">
+            <div className="absolute -bottom-5 left-3 right-3 rounded-card border border-border bg-paper/95 p-4 backdrop-blur sm:left-6 sm:right-auto sm:max-w-[15.5rem]">
+              <p className="text-[0.62rem] font-semibold tracking-[0.18em] text-sage-deep uppercase">
                 A gentle place to start
               </p>
               <p className="mt-1.5 text-sm leading-snug text-ink/80">
                 No diagnosis. No pressure. Just a conversation, at your pace.
               </p>
             </div>
-            <div className="absolute top-6 -right-2 hidden rounded-full border border-border bg-paper/95 px-3.5 py-2 text-xs font-medium text-forest shadow-soft sm:block">
+            <div className="absolute top-6 -right-2 hidden rounded-full border border-border bg-paper/95 px-3.5 py-2 text-xs font-medium text-forest sm:block">
               Online · at your pace
             </div>
           </div>
@@ -100,7 +99,7 @@ export function HomePage() {
         <Container>
           <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-sage-deep uppercase">
+              <p className="text-sm font-medium text-sage-deep">
                 You are welcome here
               </p>
               <h2 className="mt-4 text-3xl leading-[1.1] sm:text-4xl lg:text-[2.9rem]">
@@ -108,8 +107,8 @@ export function HomePage() {
               </h2>
               <div className="mt-7 border-l-2 border-sand pl-5">
                 <p className="font-display text-xl leading-relaxed text-forest sm:text-2xl">
-                  “Not everyone who reaches out is looking for a diagnosis. Sometimes, we simply
-                  need someone who listens.”
+                  At MindCare, we believe that not everyone who reaches out is looking for a
+                  diagnosis. Sometimes, we simply need someone who listens.
                 </p>
               </div>
             </div>
@@ -142,7 +141,7 @@ export function HomePage() {
               <SectionHeading
                 eyebrow="Why it can help"
                 title="Why consider emotional wellness support?"
-                description="There is no single reason to reach out. These are some of the things people hope to find — and what we try to make room for."
+                description="There is no single reason to reach out. These are some of the things people hope to find: and what we try to make room for."
               />
               <div className="mt-7 rounded-card border border-sand/60 bg-sand-light/45 p-5">
                 <p className="text-sm leading-relaxed text-ink/80">
@@ -207,10 +206,10 @@ export function HomePage() {
         <Container className="relative">
           <div className="grid gap-10 lg:grid-cols-[0.55fr_1.45fr] lg:gap-16">
             <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-sand uppercase">
+              <p className="text-sm font-medium text-sand">
                 Our purpose
               </p>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/60">
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-paper/70">
                 The reason MindCare exists, in the client’s own words.
               </p>
             </div>
@@ -315,7 +314,7 @@ export function HomePage() {
               </ul>
               <p className="mt-6 rounded-control border border-sand/60 bg-sand-light/40 px-4 py-3 text-xs leading-relaxed text-ink/75">
                 Non-clinical emotional wellness support is not a substitute for professional mental
-                healthcare. If you are unsure what kind of support you need, please ask us — we will
+                healthcare. If you are unsure what kind of support you need, please ask us: we will
                 be honest.
               </p>
             </Card>

@@ -1,4 +1,4 @@
-# UI Page Specification — MindCare
+# UI Page Specification: MindCare
 
 This document translates the design system into implementation-ready page requirements for the
 client-review prototype. The service is **non-clinical online emotional and mental wellness
@@ -26,17 +26,17 @@ Footer:
 
 Sections, in order:
 
-1. **Hero** — “A space where you can feel heard.” with **Get in Touch** and
-   **Explore Our Support** CTAs. Abstract CSS/SVG artwork, no stock photography.
-2. **Introduction** — “Your feelings deserve a space.”
-3. **Why consider emotional wellness support** — seven calm, non-clinical reasons.
-4. **Our purpose** — full-width forest section with the client statement.
-5. **Our promises** — seven commitments.
-6. **What we offer / what we do not offer** — two balanced cards plus emergency notice.
-7. **Self-care resources preview** — four categories and three featured sample resources.
-8. **FAQ preview** — six honest answers and a link to the full FAQ.
-9. **Final CTA** — “You don’t have to figure everything out alone.”
-10. **Footer** — contact channels, explore links, policies, emergency notice and demo label.
+1. **Hero**: “A space where you can feel heard.” with **Get in Touch** and
+   **See how support works** CTAs. Abstract CSS/SVG artwork, no stock photography.
+2. **Introduction**: “Your feelings deserve a space.”
+3. **Why consider emotional wellness support**: seven calm, non-clinical reasons.
+4. **Our purpose**: full-width forest section with the client statement.
+5. **Our promises**: seven commitments.
+6. **What we offer / what we do not offer**: two balanced cards plus emergency notice.
+7. **Self-care resources preview**: four categories and three featured sample resources.
+8. **FAQ preview**: six honest answers and a link to the full FAQ.
+9. **Final CTA**: “You don’t have to figure everything out alone.”
+10. **Footer**: contact channels, explore links, policies, emergency notice and demo label.
 
 Rules: no invented statistics, ratings, guarantees, urgency or social proof.
 

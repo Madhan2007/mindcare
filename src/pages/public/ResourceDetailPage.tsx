@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Info } from 'lucide-react';
+import { ArrowLeft, Info } from 'lucide-react';
 import {
   Badge,
   Container,
@@ -58,7 +58,6 @@ export function ResourceDetailPage() {
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone="sage">{category?.label ?? 'Resource'}</Badge>
-                <span className="text-xs text-muted">{resource.readingMinutes} min read</span>
               </div>
               <h1 className="mt-4 max-w-2xl text-[2.35rem] leading-[1.05] sm:text-5xl">
                 {resource.title}
@@ -105,7 +104,6 @@ export function ResourceDetailPage() {
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link to="/contact" className={buttonClasses('primary', 'md', 'justify-center')}>
                   Talk to MindCare
-                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link to="/resources" className={buttonClasses('secondary', 'md', 'justify-center')}>
                   Browse more resources

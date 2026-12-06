@@ -8,7 +8,7 @@ const tones: Record<Resource['tone'], { base: string; shape: string; accent: str
   cream: { base: 'bg-cream-deep', shape: 'bg-forest/8', accent: 'bg-sand/40' },
 };
 
-/** Abstract editorial cover art — no stock photography or clinical imagery. */
+/** Abstract editorial cover art: no stock photography or clinical imagery. */
 export function ResourceCover({
   resource,
   className,

@@ -1,4 +1,4 @@
-# MindCare — OpenCode Project Instructions
+# MindCare: OpenCode Project Instructions
 
 You are working on MindCare, a modern in-person psychology counselling clinic booking website.
 
@@ -15,7 +15,7 @@ You are working on MindCare, a modern in-person psychology counselling clinic bo
 3. If a codebase already exists, adapt it rather than replacing it.
 4. Maintain a concise implementation checklist and update `docs/implementation-status.md`.
 
-## Product truths — do not change without asking
+## Product truths: do not change without asking
 
 - Product: MindCare, a single psychology counselling clinic.
 - Consultation mode: in-person/offline only.

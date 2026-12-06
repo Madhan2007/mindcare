@@ -8,7 +8,7 @@ import { AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
 export const controlClasses =
-  'w-full rounded-control border border-border bg-paper px-3.5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] placeholder:text-muted/70 transition-colors duration-200 hover:border-sage/60 focus:border-forest focus:outline-none disabled:cursor-not-allowed disabled:bg-cream disabled:text-muted aria-[invalid=true]:border-danger';
+  'w-full rounded-control border border-border bg-paper px-3.5 text-ink shadow-[inset_0_1px_0_rgb(255_255_255/0.6)] placeholder:text-muted transition-colors duration-200 hover:border-sage/60 focus:border-forest focus:outline-none disabled:cursor-not-allowed disabled:bg-cream disabled:text-muted aria-[invalid=true]:border-danger';
 
 function describedBy(id: string, hint?: string, error?: string): string | undefined {
   const ids = [hint ? `${id}-hint` : null, error ? `${id}-error` : null].filter(Boolean);

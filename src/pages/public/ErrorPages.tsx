@@ -1,5 +1,5 @@
 import { Link, useLocation, isRouteErrorResponse, useRouteError } from 'react-router-dom';
-import { AlertTriangle, Compass, LockKeyhole } from 'lucide-react';
+import { AlertTriangle, LockKeyhole } from 'lucide-react';
 import { Container, buttonClasses } from '@/components/ui';
 import { useAuth } from '@/features/auth/context';
 import { ROLE_LABELS } from '@/features/auth/demoUsers';
@@ -19,15 +19,14 @@ export function NotFoundPage() {
       <h1 className="mt-2 text-3xl">We could not find that page</h1>
       <p className="mt-3 max-w-md text-sm leading-relaxed text-muted">
         The link may be out of date, or the page may have moved. You can start again from the home
-        page or explore the support we offer.
+        page or see how support works.
       </p>
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link to="/" className={buttonClasses('primary', 'md')}>
           Back to home
         </Link>
         <Link to="/services" className={buttonClasses('secondary', 'md')}>
-          <Compass aria-hidden="true" className="size-4" />
-          Explore support
+          View support formats
         </Link>
       </div>
     </Container>
@@ -90,7 +89,7 @@ export function RouteErrorPage() {
   useDocumentTitle('Something went wrong');
 
   const heading = isRouteErrorResponse(error)
-    ? `${error.status} — ${error.statusText || 'Request failed'}`
+    ? `${error.status}: ${error.statusText || 'Request failed'}`
     : 'Something unexpected happened';
 
   return (

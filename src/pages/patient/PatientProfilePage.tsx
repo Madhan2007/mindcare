@@ -200,7 +200,7 @@ export function PatientProfilePage() {
                 </li>
                 <li className="flex gap-2.5">
                   <ShieldCheck aria-hidden="true" className="mt-0.5 size-4 shrink-0 text-forest" />
-                  You cannot see or edit any clinical notes here — none are collected.
+                  You cannot see or edit any clinical notes here: none are collected.
                 </li>
               </ul>
             </Card>

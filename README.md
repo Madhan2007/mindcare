@@ -1,4 +1,4 @@
-# MindCare — Emotional & Mental Wellness Support (Client Review Prototype)
+# MindCare: Emotional & Mental Wellness Support (Client Review Prototype)
 
 A responsive frontend prototype for MindCare, a non-clinical emotional and mental wellness
 support service delivered online through WhatsApp and Google Meet.

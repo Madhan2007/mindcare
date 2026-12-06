@@ -1,4 +1,4 @@
-# Product Requirements — MindCare
+# Product Requirements: MindCare
 
 ## 1. Product summary
 

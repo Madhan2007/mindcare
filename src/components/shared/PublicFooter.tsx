@@ -33,7 +33,7 @@ export function PublicFooter() {
             </p>
             <div className="mt-6">
               <DemoDataNotice>
-                Review prototype — sample content, placeholder contact details and demo data only.
+                Review prototype: sample content, placeholder contact details and demo data only.
               </DemoDataNotice>
             </div>
           </div>
@@ -80,7 +80,7 @@ export function PublicFooter() {
                   <span className="mt-0.5 block text-xs text-paper/55">
                     {contactConfig.whatsappNumber
                       ? contactConfig.whatsappNumber
-                      : `${contactConfig.whatsappPlaceholder} — number to be confirmed`}
+                      : `${contactConfig.whatsappPlaceholder}: number to be confirmed`}
                   </span>
                 </span>
               </li>

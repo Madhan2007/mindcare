@@ -173,7 +173,7 @@ export function RegisterPage() {
 
               {submitted ? (
                 <div role="status" className="mt-5 rounded-control border border-sage/40 bg-sage-light/70 p-4">
-                  <p className="text-sm font-semibold text-forest">Demo only — no account created</p>
+                  <p className="text-sm font-semibold text-forest">Demo only: no account created</p>
                   <p className="mt-1 text-sm leading-relaxed text-ink/80">
                     We validated the form for {submitted.fullName}, but nothing was saved and no
                     email was sent. Continue in the patient portal with the demo profile.

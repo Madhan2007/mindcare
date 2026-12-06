@@ -32,7 +32,7 @@ export function PageHeader({
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           {eyebrow ? (
-            <p className="mb-2.5 text-xs font-semibold tracking-[0.18em] text-sage uppercase">
+            <p className="mb-2 text-sm font-medium text-sage-deep">
               {eyebrow}
             </p>
           ) : null}

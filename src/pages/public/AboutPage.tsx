@@ -1,12 +1,11 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   Compass,
   HeartHandshake,
   Leaf,
   MessageCircle,
+  NotebookPen,
   ShieldCheck,
-  Sparkles,
   Users,
 } from 'lucide-react';
 import {
@@ -43,7 +42,7 @@ const values = [
     body: 'We ask only for what is needed to arrange a conversation and keep it limited.',
   },
   {
-    icon: Sparkles,
+    icon: NotebookPen,
     title: 'Self-awareness',
     body: 'We encourage gentle reflection, not self-judgement or quick fixes.',
   },
@@ -51,21 +50,6 @@ const values = [
     icon: Compass,
     title: 'Accessible support',
     body: 'Online conversations reduce travel and make it easier to fit support around life.',
-  },
-] as const;
-
-const approach = [
-  {
-    title: 'A conversation, not an assessment',
-    body: 'We start by listening. There is no intake questionnaire, no symptom scoring and no diagnosis in this service.',
-  },
-  {
-    title: 'Online, at a pace that works',
-    body: 'Conversations may happen through WhatsApp or Google Meet. We agree the channel and time together before anything is arranged.',
-  },
-  {
-    title: 'Clear next steps',
-    body: 'If clinical or emergency support is more appropriate, we will say so and encourage you to contact a qualified professional or local service.',
   },
 ] as const;
 
@@ -84,7 +68,7 @@ export function AboutPage() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Badge tone="sage">Online support</Badge>
             <Badge tone="sand">Non-clinical</Badge>
-            <Badge tone="neutral">WhatsApp &amp; Google Meet</Badge>
+            <Badge tone="neutral">WhatsApp and Google Meet</Badge>
           </div>
         </Container>
       </section>
@@ -122,21 +106,24 @@ export function AboutPage() {
 
       <Section tone="cream">
         <Container>
-          <SectionHeading
-            eyebrow="Our approach"
-            title="Three things you can expect."
-            description="No surprises, no pressure and no clinical claims."
-          />
-          <div className="mt-9 grid gap-5 lg:grid-cols-3">
-            {approach.map((item, index) => (
-              <Card key={item.title} padding="lg" className="h-full">
-                <span className="flex size-9 items-center justify-center rounded-full bg-sage-light font-display text-base text-forest">
-                  {index + 1}
-                </span>
-                <h3 className="mt-4 text-xl leading-snug">{item.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted">{item.body}</p>
-              </Card>
-            ))}
+          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+            <SectionHeading
+              eyebrow="Our approach"
+              title="What you can expect."
+              description="No surprises, no pressure and no clinical claims. MindCare was created around a simple sequence of steps to make starting a conversation as easy as possible."
+            />
+            <div className="prose-mindcare space-y-4 text-base leading-relaxed text-ink/80">
+              <p>
+                We start by listening. There is no intake questionnaire, no symptom scoring and no
+                diagnosis in this service. Instead, we agree the channel and time together before
+                anything is arranged.
+              </p>
+              <p>
+                Conversations may happen through WhatsApp or Google Meet. If clinical or emergency
+                support is more appropriate, we will say so and encourage you to contact a
+                qualified professional or local service.
+              </p>
+            </div>
           </div>
         </Container>
       </Section>
@@ -180,7 +167,6 @@ export function AboutPage() {
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link to="/contact" className={buttonClasses('primary', 'md')}>
                   Ask about the team
-                  <ArrowRight aria-hidden="true" className="size-4" />
                 </Link>
                 <Link to="/services" className={buttonClasses('secondary', 'md')}>
                   Explore support
@@ -201,7 +187,6 @@ export function AboutPage() {
                 className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-paper underline underline-offset-4"
               >
                 Read our terms
-                <ArrowRight aria-hidden="true" className="size-3.5" />
               </Link>
             </Card>
           </div>

@@ -18,7 +18,6 @@ export interface Resource {
   category: ResourceCategoryId;
   summary: string;
   intro: string;
-  readingMinutes: number;
   tone: 'sage' | 'sand' | 'forest' | 'cream';
   sections: ReadonlyArray<ResourceSection>;
 }
@@ -55,7 +54,6 @@ export const resources: ReadonlyArray<Resource> = [
       'A gentle introduction to noticing what you feel, without judging the feeling or rushing to fix it.',
     intro:
       'Emotions are not problems to solve. They are information, weather and part of being human. This short read offers a simple way to notice an emotion without turning it into a verdict about yourself.',
-    readingMinutes: 5,
     tone: 'sage',
     sections: [
       {
@@ -95,7 +93,6 @@ export const resources: ReadonlyArray<Resource> = [
       'Some gentle signs that it may be time to talk to a qualified professional, and how to take the first step.',
     intro:
       'Emotional wellness support can be helpful, but it is not the same as clinical care. This guide explains some signs that professional support may be worth exploring.',
-    readingMinutes: 4,
     tone: 'sand',
     sections: [
       {
@@ -135,7 +132,6 @@ export const resources: ReadonlyArray<Resource> = [
     summary: 'A realistic approach to self-care that starts small and does not become another task.',
     intro:
       'Self-care is often described as bubble baths and big changes. In everyday life, it is usually smaller and more ordinary: food, rest, movement, connection and a little kindness toward yourself.',
-    readingMinutes: 4,
     tone: 'cream',
     sections: [
       {
@@ -173,7 +169,6 @@ export const resources: ReadonlyArray<Resource> = [
     summary: 'Three simple ways to settle your attention when your mind feels busy or scattered.',
     intro:
       'Grounding is a general wellness practice that can help you bring attention back to the present moment. It is not a treatment for trauma or anxiety, and you can stop at any point.',
-    readingMinutes: 3,
     tone: 'sage',
     sections: [
       {
@@ -185,7 +180,7 @@ export const resources: ReadonlyArray<Resource> = [
       {
         heading: 'A longer exhale',
         paragraphs: [
-          'Breathe in for a comfortable count of four and out for six. Repeat three to five times. Keep the breath gentle — never force it. If you feel dizzy, return to your normal breathing.',
+          'Breathe in for a comfortable count of four and out for six. Repeat three to five times. Keep the breath gentle: never force it. If you feel dizzy, return to your normal breathing.',
         ],
       },
       {
@@ -209,7 +204,6 @@ export const resources: ReadonlyArray<Resource> = [
     summary: 'A low-pressure journaling activity with three prompts you can use in ten minutes.',
     intro:
       'Journaling does not need to be polished or daily. It can be a private place to put down what is circling in your mind, so you can look at it with a little more distance.',
-    readingMinutes: 4,
     tone: 'sand',
     sections: [
       {
@@ -247,7 +241,6 @@ export const resources: ReadonlyArray<Resource> = [
     summary: 'A short reflective activity for moments when you are being hard on yourself.',
     intro:
       'Self-criticism can feel automatic. This activity offers a small pause between the thought and the next action. It is a general wellness exercise, not a clinical intervention.',
-    readingMinutes: 3,
     tone: 'cream',
     sections: [
       {
@@ -283,7 +276,6 @@ export const resources: ReadonlyArray<Resource> = [
     summary: 'Seven quiet questions for a ten-minute weekly check-in with yourself.',
     intro:
       'This worksheet is designed as a gentle weekly pause. Copy the questions into a notebook or use them as a conversation starter with someone you trust.',
-    readingMinutes: 3,
     tone: 'forest',
     sections: [
       {
@@ -319,7 +311,6 @@ export const resources: ReadonlyArray<Resource> = [
     summary: 'A simple checklist for what to expect and what you may want to bring to an initial chat.',
     intro:
       'A first conversation can feel unfamiliar. This short guide explains what a non-clinical introductory chat may involve and how to prepare without over-preparing.',
-    readingMinutes: 4,
     tone: 'sage',
     sections: [
       {

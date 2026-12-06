@@ -32,7 +32,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       window.localStorage.setItem(SESSION_KEY, JSON.stringify({ role, demo: true }));
     } catch {
-      // Ignore storage failures — the in-memory session still works.
+      // Ignore storage failures: the in-memory session still works.
     }
     return nextUser;
   }, []);

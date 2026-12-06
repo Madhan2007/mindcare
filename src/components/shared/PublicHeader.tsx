@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { ArrowRight, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
 import { buttonClasses } from '@/components/ui/Button';
 import { useAuth } from '@/features/auth/context';
@@ -23,6 +23,7 @@ export function PublicHeader() {
   useEffect(() => {
     if (!open) return;
     const previousOverflow = document.body.style.overflow;
+    const trigger = triggerRef.current;
     document.body.style.overflow = 'hidden';
 
     const focusTarget = panelRef.current?.querySelector<HTMLElement>('a, button');
@@ -38,7 +39,7 @@ export function PublicHeader() {
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       document.body.style.overflow = previousOverflow;
-      triggerRef.current?.focus();
+      trigger?.focus();
     };
   }, [open]);
 
@@ -57,7 +58,7 @@ export function PublicHeader() {
               end={item.end}
               className={({ isActive }) =>
                 cn(
-                  'rounded-full px-3 py-2 text-sm font-medium transition-colors',
+                  'rounded-control px-3 py-2 text-sm font-medium transition-colors',
                   isActive
                     ? 'bg-sand-light/80 text-forest'
                     : 'text-ink/75 hover:bg-sand-light/50 hover:text-forest',
@@ -73,21 +74,20 @@ export function PublicHeader() {
           {user && portalHome ? (
             <Link
               to={portalHome}
-              className="rounded-full px-3 py-2 text-sm font-medium text-forest hover:bg-sand-light/60"
+              className="rounded-control px-3 py-2 text-sm font-medium text-forest hover:bg-sand-light/60"
             >
               {ROLE_LABELS[user.role]} area
             </Link>
           ) : (
             <Link
               to="/login"
-              className="rounded-full px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-forest"
+              className="rounded-control px-3 py-2 text-sm font-medium text-muted transition-colors hover:text-forest"
             >
               Sign in
             </Link>
           )}
           <Link to="/book" className={buttonClasses('primary', 'sm', 'px-4')}>
             Request a conversation
-            <ArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>
 
@@ -137,7 +137,6 @@ export function PublicHeader() {
                   }
                 >
                   {item.label}
-                  <ArrowRight aria-hidden="true" className="size-4 text-sage" />
                 </NavLink>
               ))}
             </nav>
@@ -157,26 +156,26 @@ export function PublicHeader() {
                 Contact MindCare
               </Link>
               {user && portalHome ? (
-                <Link
-                  to={portalHome}
-                  onClick={() => setOpen(false)}
-                  className={buttonClasses('quiet', 'md', 'w-full')}
-                >
-                  Go to {ROLE_LABELS[user.role]} area
-                </Link>
-              ) : (
-                <Link
-                  to="/login"
-                  onClick={() => setOpen(false)}
-                  className={buttonClasses('quiet', 'md', 'w-full')}
-                >
-                  Demo sign in
-                </Link>
-              )}
-            </div>
+              <Link
+                to={portalHome}
+                onClick={() => setOpen(false)}
+                className={buttonClasses('quiet', 'md', 'w-full')}
+              >
+                Go to {ROLE_LABELS[user.role]} area
+              </Link>
+            ) : (
+              <Link
+                to="/login"
+                onClick={() => setOpen(false)}
+                className={buttonClasses('quiet', 'md', 'w-full')}
+              >
+                Demo sign in
+              </Link>
+            )}
           </div>
         </div>
-      ) : null}
-    </header>
-  );
+      </div>
+    ) : null}
+  </header>
+);
 }

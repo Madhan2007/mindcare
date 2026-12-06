@@ -1,4 +1,4 @@
-# Acceptance Criteria — MindCare
+# Acceptance Criteria: MindCare
 
 Status legend: `[x]` verified in this milestone, `[~]` partially delivered or spot-checked,
 `[ ]` not delivered yet.

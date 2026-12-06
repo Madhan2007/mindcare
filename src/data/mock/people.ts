@@ -1,6 +1,6 @@
 import type { PatientProfile, Review } from '@/types/domain';
 
-/** Fictional demo patients. Minimum operational details only — no clinical information. */
+/** Fictional demo patients. Minimum operational details only: no clinical information. */
 export const patients: ReadonlyArray<PatientProfile> = [
   {
     id: 'pat-meera-iyer',
@@ -46,7 +46,7 @@ export const patients: ReadonlyArray<PatientProfile> = [
 
 export const patientById = new Map(patients.map((patient) => [patient.id, patient]));
 
-/** Sample reviews — clearly labelled as sample content in the UI. */
+/** Sample reviews: clearly labelled as sample content in the UI. */
 export const reviews: ReadonlyArray<Review> = [
   {
     id: 'rev-demo-1',

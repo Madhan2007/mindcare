@@ -132,7 +132,7 @@ export function generateDayAvailability(context: SlotContext): DayAvailability {
         unavailableReason =
           start.getTime() < now.getTime()
             ? 'This time has already passed.'
-            : `Too soon to request — please choose a time at least ${Math.round(minimumNoticeMinutes / 60)} hours from now.`;
+            : `Too soon to request: please choose a time at least ${Math.round(minimumNoticeMinutes / 60)} hours from now.`;
       }
 
       if (!unavailableReason) {

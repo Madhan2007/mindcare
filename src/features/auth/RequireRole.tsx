@@ -9,7 +9,7 @@ interface RequireRoleProps {
 }
 
 /**
- * Client route guard. This is a UX boundary only — never a security boundary.
+ * Client route guard. This is a UX boundary only: never a security boundary.
  * Production access control must be enforced by database RLS and trusted server functions.
  */
 export function RequireRole({ allow, children }: RequireRoleProps) {

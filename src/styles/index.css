@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
-  MindCare design tokens — source of truth: docs/design.md
+  MindCare design tokens: source of truth: docs/design.md
   Warm beige, cream, sage and forest palette for a calm, non-clinical
   emotional wellness service. Tailwind v4 CSS-first theme: every token
   below becomes a utility (e.g. --color-forest -> bg-forest / text-forest).
@@ -76,6 +76,19 @@
     outline: 2px solid var(--color-forest);
     outline-offset: 2px;
     border-radius: 4px;
+  }
+
+  /* Interaction affordances: Finding 5 */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  select:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+
+  [disabled],
+  [aria-disabled='true'] {
+    cursor: not-allowed;
   }
 
   ::selection {

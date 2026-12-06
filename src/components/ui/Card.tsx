@@ -34,7 +34,7 @@ export function Card({
   return (
     <Tag
       className={cn(
-        'rounded-card border shadow-soft',
+        'rounded-card border',
         tones[tone],
         paddings[padding],
         tone === 'forest' && '[&_h2]:text-paper [&_h3]:text-paper',

@@ -22,7 +22,7 @@ export function Badge({ tone = 'neutral', className, children, ...rest }: BadgeP
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium leading-none',
+        'inline-flex items-center gap-1.5 rounded-control border px-2.5 py-1 text-[0.7rem] font-medium leading-none',
         tones[tone],
         className,
       )}
@@ -65,7 +65,7 @@ export function statusLabel(status: string): string {
 
 export function StatusBadge({ status, className }: { status: string; className?: string }) {
   return (
-    <Badge tone={statusTones[status] ?? 'neutral'} className={className}>
+    <Badge tone={statusTones[status] ?? 'neutral'} className={cn('rounded-full', className)}>
       <span aria-hidden="true" className="size-1.5 rounded-full bg-current" />
       {statusLabel(status)}
     </Badge>

@@ -203,7 +203,7 @@ export function PoliciesPage() {
           </Link>
           <PageHeader eyebrow={doc.eyebrow} title={doc.title} description={doc.intro} />
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Badge tone="warning">Demo template — requires clinic and legal review</Badge>
+            <Badge tone="warning">Demo template: requires clinic and legal review</Badge>
             <span className="text-xs text-muted">Last updated: not yet published</span>
           </div>
         </Container>

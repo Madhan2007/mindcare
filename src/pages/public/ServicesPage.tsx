@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   CheckCircle2,
   Info,
   MessageCircle,
@@ -23,21 +22,6 @@ import { ServiceCard } from '@/features/services/components/ServiceCard';
 import { useServices } from '@/features/services/hooks';
 import { useDocumentTitle } from '@/features/appointments/utils';
 import { contactConfig, whatsappHref, whatsappIsAvailable } from '@/config/contact';
-
-const steps = [
-  {
-    title: 'Say hello',
-    body: 'Send a short message through the contact page or request form. You do not need to explain everything.',
-  },
-  {
-    title: 'Choose a way to talk',
-    body: 'We agree whether WhatsApp or Google Meet feels comfortable, and find a time that works.',
-  },
-  {
-    title: 'Have the conversation',
-    body: 'A warm, non-clinical conversation at your pace. You decide what you would like to share.',
-  },
-] as const;
 
 const boundaries = [
   'We do not diagnose mental health conditions.',
@@ -64,7 +48,6 @@ export function ServicesPage() {
             actions={
               <Link to="/book" className={buttonClasses('primary', 'md')}>
                 Request an introductory conversation
-                <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             }
           />
@@ -84,22 +67,26 @@ export function ServicesPage() {
 
       <Section tone="cream">
         <Container>
-          <SectionHeading
-            eyebrow="How it works"
-            title="Three gentle steps."
-            description="There is no form asking for symptoms or clinical history. We only need enough information to arrange a conversation."
-          />
-          <ol className="mt-9 grid gap-4 md:grid-cols-3">
-            {steps.map((step, index) => (
-              <li key={step.title} className="rounded-card border border-border bg-paper p-5">
-                <span className="flex size-9 items-center justify-center rounded-full bg-sage-light font-display text-base text-forest">
-                  {index + 1}
-                </span>
-                <h3 className="mt-4 text-xl leading-snug">{step.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.body}</p>
-              </li>
-            ))}
-          </ol>
+          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <SectionHeading
+                eyebrow="How it works"
+                title="A gentle start."
+                description="There is no form asking for symptoms or clinical history. We only need enough information to arrange a conversation."
+              />
+            </div>
+            <div className="prose-mindcare space-y-4 text-base leading-relaxed text-ink/80">
+              <p>
+                Starting a conversation is simple. Send a short message through the contact page or
+                request form: you do not need to explain everything.
+              </p>
+              <p>
+                We agree whether WhatsApp or Google Meet feels comfortable, and find a time that
+                works. From there, we have a warm, non-clinical conversation at your pace. You
+                decide what you would like to share.
+              </p>
+            </div>
+          </div>
         </Container>
       </Section>
 
@@ -213,7 +200,7 @@ export function ServicesPage() {
                 {contactConfig.whatsappNumber ?? contactConfig.whatsappPlaceholder}
                 {!whatsappIsAvailable ? (
                   <span className="mt-1 block text-xs font-normal text-muted">
-                    Configuration placeholder — no WhatsApp link is created.
+                    Configuration placeholder: no WhatsApp link is created.
                   </span>
                 ) : null}
               </p>
@@ -225,7 +212,6 @@ export function ServicesPage() {
                   className={buttonClasses('primary', 'sm', 'mt-4')}
                 >
                   Message on WhatsApp
-                  <ArrowRight aria-hidden="true" className="size-3.5" />
                 </a>
               ) : (
                 <Link to="/contact" className={buttonClasses('secondary', 'sm', 'mt-4')}>
@@ -275,7 +261,6 @@ export function ServicesPage() {
             <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
               <Link to="/contact" className={buttonClasses('secondary', 'lg', 'justify-center bg-paper')}>
                 Talk to us
-                <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link
                 to="/resources"

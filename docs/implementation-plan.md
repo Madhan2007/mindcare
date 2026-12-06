@@ -1,10 +1,10 @@
-# Implementation Plan — MindCare
+# Implementation Plan: MindCare
 
 ## Guiding rule
 
 Build in vertical slices. Finish and verify each phase before moving to the next. Do not build all pages as disconnected static mockups.
 
-## Phase 0 — Repository inspection and scaffold
+## Phase 0: Repository inspection and scaffold
 
 1. Inspect existing files, package manager, Node version and git status.
 2. If empty, scaffold React + Vite + TypeScript.
@@ -20,7 +20,7 @@ Exit criteria:
 - Build and lint scripts work.
 - No secrets committed.
 
-## Phase 1 — Design system and shared shell
+## Phase 1: Design system and shared shell
 
 1. Add color, typography, spacing, radius and shadow tokens from `design.md`.
 2. Implement buttons, cards, badges, fields, dialogs, toasts, skeletons and empty states.
@@ -35,7 +35,7 @@ Exit criteria:
 - Layout is responsive.
 - Visual tokens are centralized.
 
-## Phase 2 — Public website
+## Phase 2: Public website
 
 Implement:
 - Home with the ten client-approved sections
@@ -56,7 +56,7 @@ Exit criteria:
 - No invented credentials, prices, statistics or reviews.
 - WhatsApp number stays a labelled placeholder until supplied.
 
-## Phase 3 — Enquiry flow (demo only)
+## Phase 3: Enquiry flow (demo only)
 
 1. Minimal contact details and preferred channel.
 2. Optional availability and optional short note.
@@ -72,7 +72,7 @@ Exit criteria:
 - No symptoms, diagnoses or clinical history are requested.
 - No payment flow or fake payment success.
 
-## Phase 4 — Client portal (demo)
+## Phase 4: Client portal (demo)
 
 - Dashboard.
 - Conversation list.
@@ -86,7 +86,7 @@ Exit criteria:
 - Demo-only data clearly identified.
 - No clinical notes or cross-client access.
 
-## Phase 5 — Support-team portal (demo)
+## Phase 5: Support-team portal (demo)
 
 - Dashboard.
 - Schedule.
@@ -100,7 +100,7 @@ Exit criteria:
 - No clinical notes feature.
 - No invented public credentials.
 
-## Phase 6 — Admin portal (demo)
+## Phase 6: Admin portal (demo)
 
 - Dashboard.
 - Conversation management.
@@ -116,7 +116,7 @@ Exit criteria:
 - Forms validate.
 - Destructive actions require confirmation.
 
-## Phase 7 — Supabase integration
+## Phase 7: Supabase integration
 
 Do only after frontend flows are stable:
 1. Create Supabase project.
@@ -135,7 +135,7 @@ Exit criteria:
 - Conversation concurrency is safe.
 - Demo mode is removed or clearly separated from production.
 
-## Phase 8 — Notifications and deployment
+## Phase 8: Notifications and deployment
 
 - Email/WhatsApp confirmation and reminder provider, only after consent and sender setup.
 - Discreet message templates that do not mention sensitive details.
@@ -145,7 +145,7 @@ Exit criteria:
 - Domain, privacy and terms review.
 - Monitoring and backup checks.
 
-## Phase 9 — Payments (explicitly deferred)
+## Phase 9: Payments (explicitly deferred)
 
 Only implement after the service owner confirms payment policy:
 - Razorpay checkout.

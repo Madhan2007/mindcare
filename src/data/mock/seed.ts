@@ -50,7 +50,7 @@ interface SeedAppointment {
 }
 
 const seedAppointments: ReadonlyArray<SeedAppointment> = [
-  // Today — Kiran Mehta works Saturdays in the demo availability.
+  // Today: Kiran Mehta works Saturdays in the demo availability.
   {
     reference: 'MC-240101',
     patientId: 'pat-rahul-deshpande',

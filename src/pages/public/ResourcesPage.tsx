@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, Sparkles } from 'lucide-react';
+import { MessageCircle } from 'lucide-react';
 import {
   Container,
   EmptyState,
@@ -8,8 +8,6 @@ import {
   SectionHeading,
   buttonClasses,
 } from '@/components/ui';
-import { PageHeader } from '@/components/ui/PageHeader';
-import { ResourceCard } from '@/components/shared/ResourceCard';
 import { DemoDataNotice } from '@/components/shared/Notices';
 import { useDocumentTitle } from '@/features/appointments/utils';
 import {
@@ -19,6 +17,8 @@ import {
   type ResourceCategoryId,
 } from '@/data/content/resources';
 import { cn } from '@/lib/cn';
+import { PageHeader } from '@/components/ui/PageHeader';
+import { ResourceCard } from '@/components/shared/ResourceCard';
 
 function isCategory(value: string): value is ResourceCategoryId {
   return resourceCategories.some((category) => category.id === value);
@@ -47,7 +47,7 @@ export function ResourcesPage() {
           <PageHeader
             eyebrow="Self-care resources"
             title="A little space for self-care."
-            description="Gentle reads, everyday tips, activities and reflection guides. Explore at your own pace — no sign-up, no assessment and no clinical claims."
+            description="Gentle reads, everyday tips, activities and reflection guides. Explore at your own pace: no sign-up, no assessment and no clinical claims."
           />
           <div className="mt-6">
             <DemoDataNotice>
@@ -76,7 +76,7 @@ export function ResourcesPage() {
                 onClick={() => setSearchParams({}, { replace: true })}
                 aria-pressed={activeCategory === 'all'}
                 className={cn(
-                  'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
+                  'rounded-control border px-4 py-2 text-sm font-medium transition-colors',
                   activeCategory === 'all'
                     ? 'border-forest bg-forest text-paper'
                     : 'border-border bg-paper text-forest hover:border-sage',
@@ -91,7 +91,7 @@ export function ResourcesPage() {
                   onClick={() => setSearchParams({ category: category.id }, { replace: true })}
                   aria-pressed={activeCategory === category.id}
                   className={cn(
-                    'rounded-full border px-4 py-2 text-sm font-medium transition-colors',
+                    'rounded-control border px-4 py-2 text-sm font-medium transition-colors',
                     activeCategory === category.id
                       ? 'border-forest bg-forest text-paper'
                       : 'border-border bg-paper text-forest hover:border-sage',
@@ -139,10 +139,6 @@ export function ResourcesPage() {
                   title="Start with something small."
                   description="These three resources are a gentle place to begin. There is no right order and no requirement to finish."
                 />
-                <div className="mt-6 flex items-center gap-2 text-xs text-muted">
-                  <BookOpen aria-hidden="true" className="size-4 text-sage-deep" />
-                  Each resource takes 3–5 minutes.
-                </div>
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 {featuredResources.map((resource) => (
@@ -159,7 +155,7 @@ export function ResourcesPage() {
           <div className="flex flex-col items-start justify-between gap-6 rounded-panel border border-sage/30 bg-paper/60 p-6 sm:p-9 lg:flex-row lg:items-center">
             <div className="flex gap-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-forest text-paper">
-                <Sparkles aria-hidden="true" className="size-5" />
+                <MessageCircle aria-hidden="true" className="size-5" />
               </span>
               <div>
                 <h2 className="text-2xl">Prefer to talk it through?</h2>
@@ -172,10 +168,9 @@ export function ResourcesPage() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link to="/contact" className={buttonClasses('primary', 'md', 'justify-center')}>
                 Talk to us
-                <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
               <Link to="/services" className={buttonClasses('secondary', 'md', 'justify-center')}>
-                Explore support
+                View support formats
               </Link>
             </div>
           </div>

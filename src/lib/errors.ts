@@ -1,4 +1,4 @@
-/** Typed domain error codes — mirrors docs/architecture.md §10. */
+/** Typed domain error codes: mirrors docs/architecture.md §10. */
 export type DomainErrorCode =
   | 'SLOT_UNAVAILABLE'
   | 'OUTSIDE_WORKING_HOURS'

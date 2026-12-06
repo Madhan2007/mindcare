@@ -51,8 +51,8 @@ export function Wordmark({
         {compact ? null : (
           <span
             className={cn(
-              'mt-1.5 text-[0.56rem] font-semibold tracking-[0.19em] uppercase',
-              tone === 'light' ? 'text-muted' : 'text-paper/60',
+              'mt-1.5 text-[0.75rem] font-medium',
+              tone === 'light' ? 'text-sage-deep' : 'text-paper/60',
             )}
           >
             Emotional Wellness

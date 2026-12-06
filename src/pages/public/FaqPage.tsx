@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, MessageCircleQuestion } from 'lucide-react';
+import { MessageCircleQuestion } from 'lucide-react';
 import {
   Badge,
   Container,
@@ -27,7 +27,6 @@ export function FaqPage() {
             actions={
               <Link to="/contact" className={buttonClasses('primary', 'md')}>
                 Ask a question
-                <ArrowRight aria-hidden="true" className="size-4" />
               </Link>
             }
           />

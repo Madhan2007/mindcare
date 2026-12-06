@@ -1,4 +1,4 @@
-# Security, Privacy and Safety — MindCare
+# Security, Privacy and Safety: MindCare
 
 ## 1. Data minimization
 

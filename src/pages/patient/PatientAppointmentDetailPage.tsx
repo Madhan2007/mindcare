@@ -157,7 +157,7 @@ export function PatientAppointmentDetailPage() {
                 <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Format</dt>
                 <dd className="mt-1 flex items-center gap-1.5 text-sm text-ink/85">
                   <MapPin aria-hidden="true" className="size-3.5 text-sage" />
-                  Online — WhatsApp or Google Meet
+                  Online: WhatsApp or Google Meet
                 </dd>
               </div>
               <div>

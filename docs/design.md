@@ -4,6 +4,18 @@
 **Product:** Non-clinical online emotional and mental wellness support (WhatsApp and Google Meet)  
 **Brand personality:** Calm, warm, credible, modern, human and discreet
 
+## antislop
+
+For UI, copy, people, mobile layout, code comments, or a pixel clone from a reference, read these installed skill files directly (use these paths even if a same-named global skill exists):
+- Core filter, UI, copy, or code comments: `antislop`: `.opencode/skills/antislop/SKILL.md`
+- UI / visual: `antislop-ui`: `.opencode/skills/antislop-ui/SKILL.md`
+- Copy & text: `antislop-copywriting`: `.opencode/skills/antislop-copywriting/SKILL.md`
+- People: `antislop-human`: `.opencode/skills/antislop-human/SKILL.md`
+- Mobile / responsive: `antislop-layoutmobile`: `.opencode/skills/antislop-layoutmobile/SKILL.md`
+
+**Design Read:** non-clinical wellness service for first-time visitors, in a warm editorial style.  
+**Dials:** ENERGY 1 / RHYTHM 2 / MOTION 1.
+
 ## 1. Design direction
 
 Create a premium, contemporary wellness experience. It should feel like a thoughtful private
@@ -81,8 +93,9 @@ given size, use a darker or lighter accessible variant rather than lowering legi
 - Use an 8px spacing rhythm.
 - Section spacing: typically 64–96px desktop and 48–64px mobile.
 - Cards: 20–32px internal padding.
-- Border radius: 12px controls, 20px cards, 28px feature panels; the hero uses a soft arch.
+- Border radius: 12px controls (including nav and filters), 20px cards, 28px feature panels; the hero uses a soft arch.
 - Use subtle borders and soft shadows sparingly.
+- Reserve shadows for dialogs, drawers and the hero artwork.
 - Constrain long-form paragraphs; do not run text edge to edge.
 
 ## 6. Buttons and controls

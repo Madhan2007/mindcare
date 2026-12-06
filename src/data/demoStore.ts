@@ -42,7 +42,7 @@ function persist(state: DemoState): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch {
-    // Quota or privacy mode — the demo keeps working in memory.
+    // Quota or privacy mode: the demo keeps working in memory.
   }
 }
 

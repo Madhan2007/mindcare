@@ -1,4 +1,4 @@
-# Technical Architecture — MindCare
+# Technical Architecture: MindCare
 
 ## 1. Architecture principles
 

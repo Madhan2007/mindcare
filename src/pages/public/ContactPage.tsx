@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight,
   Clock,
   Mail,
   MessageCircle,
@@ -48,7 +47,7 @@ export function ContactPage() {
           <PageHeader
             eyebrow="Contact"
             title="You can start with a simple hello."
-            description="Reach out through WhatsApp, email or the request form. We will talk about what you are looking for and how MindCare can help — no diagnosis, no pressure."
+            description="Reach out through WhatsApp, email or the request form. We will talk about what you are looking for and how MindCare can help: no diagnosis, no pressure."
           />
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <Badge tone="sage">Online support</Badge>
@@ -77,7 +76,7 @@ export function ContactPage() {
                     <p className="mt-1 text-xs leading-relaxed text-muted">
                       {whatsappIsAvailable
                         ? 'Confirmed MindCare WhatsApp number.'
-                        : 'Configuration placeholder — the client has not supplied a verified WhatsApp number yet. No WhatsApp link is created in this prototype.'}
+                        : 'Configuration placeholder: the client has not supplied a verified WhatsApp number yet. No WhatsApp link is created in this prototype.'}
                     </p>
                     {whatsappLink ? (
                       <a
@@ -87,7 +86,6 @@ export function ContactPage() {
                         className={buttonClasses('primary', 'sm', 'mt-4')}
                       >
                         Message on WhatsApp
-                        <ArrowRight aria-hidden="true" className="size-3.5" />
                       </a>
                     ) : (
                       <Link to="/book" className={buttonClasses('secondary', 'sm', 'mt-4')}>
@@ -193,7 +191,6 @@ export function ContactPage() {
                   className={buttonClasses('secondary', 'sm', 'mt-4 bg-paper')}
                 >
                   Request a conversation
-                  <ArrowRight aria-hidden="true" className="size-3.5" />
                 </Link>
               </Card>
             </div>

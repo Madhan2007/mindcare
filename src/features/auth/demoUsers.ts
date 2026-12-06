@@ -1,7 +1,7 @@
 import type { AuthUser, Role } from '@/types/domain';
 
 /**
- * Demo identities. Clerk-managed? No — these are hard-coded demo personas so the role-based
+ * Demo identities. Clerk-managed? No: these are hard-coded demo personas so the role-based
  * shells can be reviewed without a backend. Real authentication arrives with Supabase Auth.
  */
 export const DEMO_USERS: Record<Role, AuthUser> = {

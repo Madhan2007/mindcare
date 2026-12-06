@@ -62,7 +62,7 @@ export function AppointmentStatusActions({
         <p className="text-xs text-muted">
           {waitingOnStart
             ? 'Completion and no-show can be recorded once the appointment has started.'
-            : `${statusLabel(appointment.status)} — no further demo actions.`}
+            : `${statusLabel(appointment.status)}: no further demo actions.`}
         </p>
       </div>
     );

@@ -3,10 +3,8 @@ import {
   Compass,
   Ear,
   HeartHandshake,
-  Lightbulb,
   MessageCircleHeart,
   ShieldCheck,
-  Sparkles,
   Sprout,
   Sun,
 } from 'lucide-react';
@@ -36,9 +34,9 @@ export const whySupport: ReadonlyArray<SupportReason> = [
     body: 'Gently notice what you are feeling, what may be underneath it, and what you need next.',
   },
   {
-    icon: Lightbulb,
+    icon: BookOpen,
     title: 'Practical everyday coping strategies',
-    body: 'Small, realistic ideas for everyday moments — not clinical treatment plans.',
+    body: 'Small, realistic ideas for everyday moments (not clinical treatment plans).',
   },
   {
     icon: Sprout,
@@ -89,7 +87,7 @@ export const offers: ReadonlyArray<{ title: string; body: string; icon: LucideIc
     body: 'Plain-language, sample educational content about emotions, routines and self-care.',
   },
   {
-    icon: Sparkles,
+    icon: HeartHandshake,
     title: 'Reflection and encouragement',
     body: 'A compassionate space to think aloud and notice what may be helping or getting in the way.',
   },

@@ -145,7 +145,7 @@ export function AdminAppointmentsPage() {
       <PageHeader
         eyebrow="MindCare admin"
         title="Conversations"
-        description="Search and filter demo conversation requests. Only operational details are shown — no clinical content exists in this dataset."
+        description="Search and filter demo conversation requests. Only operational details are shown: no clinical content exists in this dataset."
         className="border-0 pb-0"
       />
 

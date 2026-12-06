@@ -4,7 +4,7 @@ This file is maintained by the implementation agent.
 
 ## Current milestone
 
-**Client-review frontend prototype** for MindCare — non-clinical emotional and mental wellness
+**Client-review frontend prototype** for MindCare: non-clinical emotional and mental wellness
 support delivered online through WhatsApp and Google Meet. There is no backend, authentication
 provider, payment provider or notification delivery in this build. Every record is fictional and
 stored in the browser.
@@ -15,16 +15,16 @@ the visible UI uses client, support team, conversation and MindCare language.
 
 ## Phase checklist
 
-- [x] Phase 0 — Repository inspection and scaffold
-- [x] Phase 1 — Design system and shared shell
-- [x] Phase 2 — Public website (including resources and FAQ)
-- [x] Phase 3 — Demo enquiry flow
-- [x] Phase 4 — Client portal
-- [x] Phase 5 — Support-team portal
-- [x] Phase 6 — Admin portal
-- [ ] Phase 7 — Supabase integration (not started)
-- [ ] Phase 8 — Notifications and deployment (not started)
-- [ ] Phase 9 — Payments (deferred by product decision)
+- [x] Phase 0: Repository inspection and scaffold
+- [x] Phase 1: Design system and shared shell
+- [x] Phase 2: Public website (including resources and FAQ)
+- [x] Phase 3: Demo enquiry flow
+- [x] Phase 4: Client portal
+- [x] Phase 5: Support-team portal
+- [x] Phase 6: Admin portal
+- [ ] Phase 7: Supabase integration (not started)
+- [ ] Phase 8: Notifications and deployment (not started)
+- [ ] Phase 9: Payments (deferred by product decision)
 
 ## What is implemented
 

@@ -1,4 +1,4 @@
-# Data Model — MindCare
+# Data Model: MindCare
 
 **Status:** Proposed for the Supabase phase. The first UI milestone uses typed mock repositories.
 
@@ -23,7 +23,7 @@ client, support team, conversation and MindCare.
 - `slug text unique not null`
 - `professional_title text`
 - `biography text`
-- `qualifications jsonb` — verified entries only
+- `qualifications jsonb`: verified entries only
 - `specialties text[]`
 - `languages text[]`
 - `years_experience integer`
@@ -59,11 +59,11 @@ client, support team, conversation and MindCare.
 
 ### `availability_exceptions`
 - `id uuid primary key`
-- `psychologist_id uuid null` — null can represent a service-wide closure
+- `psychologist_id uuid null`: null can represent a service-wide closure
 - `starts_at timestamptz`
 - `ends_at timestamptz`
-- `exception_type text check in ('leave','break','clinic_closed','extra_hours')` — `clinic_closed` internally means a service-wide closure
-- `reason text null` — operational reason only, not clinical notes
+- `exception_type text check in ('leave','break','clinic_closed','extra_hours')`: `clinic_closed` internally means a service-wide closure
+- `reason text null`: operational reason only, not clinical notes
 
 ### `appointments`
 - `id uuid primary key`
@@ -74,8 +74,8 @@ client, support team, conversation and MindCare.
 - `ends_at timestamptz`
 - `status text check in ('requested','confirmed','completed','cancelled','no_show')`
 - `patient_timezone text`
-- `channel text check in ('whatsapp','google_meet','email','phone')` — agreed conversation channel
-- `booking_reference text unique` — conversation reference
+- `channel text check in ('whatsapp','google_meet','email','phone')`: agreed conversation channel
+- `booking_reference text unique`: conversation reference
 - `created_at timestamptz`
 - `updated_at timestamptz`
 - `cancelled_at timestamptz null`
@@ -91,7 +91,7 @@ client, support team, conversation and MindCare.
 - `created_at timestamptz`
 - Do not store clinical narrative in event metadata.
 
-### `payments` — deferred
+### `payments`: deferred
 - `id uuid primary key`
 - `appointment_id uuid`
 - `provider text`
@@ -102,7 +102,7 @@ client, support team, conversation and MindCare.
 - timestamps
 - Never store card number, CVV or banking credentials.
 
-### `reviews` — optional later
+### `reviews`: optional later
 - `id uuid primary key`
 - `patient_id uuid`
 - `psychologist_id uuid`

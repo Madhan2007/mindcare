@@ -27,7 +27,7 @@ export function DemoDataNotice({ children }: { children?: ReactNode }) {
   return (
     <p className="inline-flex items-start gap-2 rounded-full border border-sand/60 bg-sand-light/60 px-3 py-1.5 text-xs font-medium text-ink">
       <span aria-hidden="true" className="mt-1 size-1.5 shrink-0 rounded-full bg-sage" />
-      {children ?? 'Review prototype — sample content and fictional demo data.'}
+      {children ?? 'Review prototype: sample content and fictional demo data.'}
     </p>
   );
 }

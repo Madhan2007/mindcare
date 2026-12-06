@@ -24,6 +24,7 @@ import {
   TextareaField,
   buttonClasses,
 } from '@/components/ui';
+import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { EmergencyNotice } from '@/components/shared/Notices';
 import { useDocumentTitle } from '@/features/appointments/utils';
@@ -69,14 +70,13 @@ const defaults: EnquiryInput = {
   acknowledgement: false,
 };
 
-interface SavedEnquiry {
-  reference: string;
-  name: string;
-  contactMethod: EnquiryValues['contactMethod'];
-  savedAt: string;
+interface StorageResult {
+  success: boolean;
+  reference?: string;
+  savedAt?: string;
 }
 
-function saveDemoEnquiry(values: EnquiryValues): SavedEnquiry {
+function saveDemoEnquiry(values: EnquiryValues): StorageResult {
   const reference = `DEMO-${Date.now().toString(36).toUpperCase().slice(-6)}`;
   const savedAt = new Date().toISOString();
   const record = { ...values, reference, savedAt };
@@ -86,11 +86,10 @@ function saveDemoEnquiry(values: EnquiryValues): SavedEnquiry {
     const parsed: unknown = raw ? JSON.parse(raw) : [];
     const existing = Array.isArray(parsed) ? parsed : [];
     window.localStorage.setItem(DEMO_ENQUIRY_KEY, JSON.stringify([record, ...existing].slice(0, 20)));
+    return { success: true, reference, savedAt };
   } catch {
-    // A blocked or full localStorage must not pretend the request was stored anywhere.
+    return { success: false };
   }
-
-  return { reference, name: values.name, contactMethod: values.contactMethod, savedAt };
 }
 
 const contactMethodLabels: Record<EnquiryValues['contactMethod'], string> = {
@@ -102,7 +101,7 @@ const contactMethodLabels: Record<EnquiryValues['contactMethod'], string> = {
 export function RequestConversationPage() {
   useDocumentTitle('Request an introductory conversation');
   const { user } = useAuth();
-  const [saved, setSaved] = useState<SavedEnquiry | null>(null);
+  const [saved, setSaved] = useState<StorageResult | null>(null);
   const whatsappLink = whatsappHref(
     'Hello MindCare, I would like to ask about an online conversation.',
   );
@@ -131,59 +130,96 @@ export function RequestConversationPage() {
   };
 
   if (saved) {
-    const requestedOn = new Date(saved.savedAt).toLocaleString('en-IN', {
-      dateStyle: 'medium',
-      timeStyle: 'short',
-      timeZone: 'Asia/Kolkata',
-    });
+    const requestedOn =
+      saved.success && saved.savedAt
+        ? new Date(saved.savedAt).toLocaleString('en-IN', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+            timeZone: 'Asia/Kolkata',
+          })
+        : null;
 
     return (
       <div className="surface-wash min-h-[70vh]">
         <Container className="py-12 sm:py-16">
-          <div className="mx-auto max-w-3xl">
-            <div className="animate-rise rounded-panel border border-warning/35 bg-warning/10 p-5 sm:p-6">
-              <div className="flex items-start gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-warning/15 text-warning">
-                  <AlertTriangle aria-hidden="true" className="size-5" />
-                </span>
-                <div>
-                  <h1 className="text-2xl leading-snug text-forest sm:text-3xl">
-                    Demo request saved in this browser only
-                  </h1>
-                  <p className="mt-2 text-sm leading-relaxed text-ink/80">
-                    Nothing was sent to MindCare. No message, email, WhatsApp notification, meeting
-                    link or appointment exists, and no member of the team can see this request.
-                  </p>
+          <div className="mx-auto max-w-3xl" tabIndex={-1} autoFocus>
+            {!saved.success ? (
+              <div className="animate-rise rounded-panel border border-danger/35 bg-danger/10 p-5 sm:p-6">
+                <div className="flex items-start gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-danger/15 text-danger">
+                    <AlertTriangle aria-hidden="true" className="size-5" />
+                  </span>
+                  <div>
+                    <h1 className="text-2xl font-display leading-snug text-forest sm:text-3xl">
+                      Request could not be saved
+                    </h1>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                      We validated your details, but they could not be stored in your browser (local
+                      storage may be disabled or full). In a live service, this would be sent to our
+                      secure server.
+                    </p>
+                  </div>
                 </div>
               </div>
-            </div>
+            ) : (
+              <div className="animate-rise rounded-panel border border-warning/35 bg-warning/10 p-5 sm:p-6">
+                <div className="flex items-start gap-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-warning/15 text-warning">
+                    <AlertTriangle aria-hidden="true" className="size-5" />
+                  </span>
+                  <div>
+                    <h1 className="text-2xl font-display leading-snug text-forest sm:text-3xl">
+                      Demo request saved in this browser only
+                    </h1>
+                    <p className="mt-2 text-sm leading-relaxed text-ink/80">
+                      Nothing was sent to MindCare. No message, email, WhatsApp notification,
+                      meeting link or appointment exists, and no member of the team can see this
+                      request.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
 
             <Card padding="lg" className="mt-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 aria-hidden="true" className="size-5 text-success" />
-                  <p className="text-sm font-semibold text-forest">Stored locally for review</p>
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className={cn('size-5', saved.success ? 'text-success' : 'text-muted')}
+                  />
+                  <p className="text-sm font-semibold text-forest">
+                    {saved.success ? 'Stored locally for review' : 'Validation successful'}
+                  </p>
                 </div>
-                <Badge tone="sage">Reference {saved.reference}</Badge>
+                {saved.reference ? (
+                  <Badge tone="sage">Reference {saved.reference}</Badge>
+                ) : (
+                  <Badge tone="neutral">No reference generated</Badge>
+                )}
               </div>
 
               <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Name</dt>
-                  <dd className="mt-0.5 text-ink/85">{saved.name}</dd>
+                  <dd className="mt-0.5 text-ink/85">{form.getValues('name') || 'Visitor'}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
                     Preferred contact
                   </dt>
-                  <dd className="mt-0.5 text-ink/85">{contactMethodLabels[saved.contactMethod]}</dd>
+                  <dd className="mt-0.5 text-ink/85">
+                    {contactMethodLabels[form.getValues('contactMethod') as EnquiryValues['contactMethod']] || 'Not specified'}
+                  </dd>
                 </div>
-                <div className="sm:col-span-2">
-                  <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
-                    Saved at (IST)
-                  </dt>
-                  <dd className="mt-0.5 text-ink/85">{requestedOn}</dd>
-                </div>
+                {requestedOn ? (
+                  <div className="sm:col-span-2">
+                    <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
+                      Saved at (IST)
+                    </dt>
+                    <dd className="mt-0.5 text-ink/85">{requestedOn}</dd>
+                  </div>
+                ) : null}
               </dl>
 
               <p className="mt-5 rounded-control border border-sand/60 bg-sand-light/40 px-4 py-3 text-xs leading-relaxed text-ink/75">
@@ -224,7 +260,7 @@ export function RequestConversationPage() {
             description="Share a few basic details and we will show you a clearly labelled demo request. No message is sent, and you do not need to explain your whole story."
           />
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Badge tone="warning">Demo request — not sent</Badge>
+            <Badge tone="warning">Demo request: not sent</Badge>
             <Badge tone="sage">Online only</Badge>
           </div>
         </Container>
