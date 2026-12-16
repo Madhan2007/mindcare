@@ -4,7 +4,6 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { ClipboardList, Pencil, Plus } from 'lucide-react';
 import {
-  Badge,
   Button,
   CheckboxField,
   ConfirmDialog,
@@ -285,12 +284,6 @@ export function AdminServicesPage() {
       key: 'fee',
       header: 'Fee',
       render: (service) => <span className="text-sm">{formatInr(service.feeInr)}</span>,
-    },
-    {
-      key: 'demo',
-      header: 'Content',
-      render: (service) =>
-        service.isDemo ? <Badge tone="sand">Demo</Badge> : <Badge tone="neutral">Clinic</Badge>,
     },
     {
       key: 'status',

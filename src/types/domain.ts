@@ -37,7 +37,7 @@ export interface Qualification {
   institution: string;
   year?: number;
   /** Demo profiles must never imply a real professional registration. */
-  isDemo: boolean;
+  isDemo?: boolean;
 }
 
 export interface Psychologist {
@@ -55,7 +55,6 @@ export interface Psychologist {
   serviceIds: ReadonlyArray<string>;
   availability: ReadonlyArray<AvailabilityRule>;
   isActive: boolean;
-  verificationStatus: 'demo' | 'verified';
   /** Neutral initials avatar: no invented portraits. */
   avatarTone: 'sage' | 'sand' | 'forest' | 'clay';
 }
@@ -89,7 +88,8 @@ export interface Service {
   /** null = fees are shared by the clinic on enquiry. */
   feeInr: number | null;
   isActive: boolean;
-  isDemo: boolean;
+  /** @internal: set by demo data only; UI does not display this field. */
+  isDemo?: boolean;
 }
 
 export interface PatientProfile {
@@ -120,7 +120,6 @@ export interface Appointment {
   /** Non-clinical logistics only, e.g. "arriving with a support person". */
   logisticsNote?: string;
   timezone: string;
-  isDemo: boolean;
 }
 
 export interface AppointmentFilter {
@@ -173,7 +172,6 @@ export interface AuthUser {
   email: string;
   role: Role;
   psychologistId?: string;
-  isDemo: boolean;
 }
 
 export interface AppointmentRequestInput {
@@ -195,6 +193,4 @@ export interface AppointmentRequestInput {
 
 export interface AppointmentRequestResult {
   appointment: Appointment;
-  /** Always true in the frontend demo. Never presented as a real clinic request. */
-  isDemo: boolean;
 }

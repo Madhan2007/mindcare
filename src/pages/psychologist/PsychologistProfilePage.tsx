@@ -170,7 +170,7 @@ export function PsychologistProfilePage() {
                   {profile.name} · {profile.professionalTitle}
                 </p>
                 <p className="mt-0.5 text-xs text-muted">
-                  Verification status: {profile.verificationStatus} · demo profile
+                  Demo profile
                 </p>
               </div>
 

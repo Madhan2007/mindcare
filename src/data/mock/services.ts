@@ -21,7 +21,6 @@ export const services: ReadonlyArray<Service> = [
     durationMinutes: 30,
     feeInr: null,
     isActive: true,
-    isDemo: true,
   },
   {
     id: 'svc-ongoing',
@@ -36,7 +35,6 @@ export const services: ReadonlyArray<Service> = [
     durationMinutes: 45,
     feeInr: null,
     isActive: true,
-    isDemo: true,
   },
   {
     id: 'svc-reflection',
@@ -51,7 +49,6 @@ export const services: ReadonlyArray<Service> = [
     durationMinutes: 30,
     feeInr: null,
     isActive: true,
-    isDemo: true,
   },
   {
     id: 'svc-selfcare',
@@ -66,7 +63,6 @@ export const services: ReadonlyArray<Service> = [
     durationMinutes: 30,
     feeInr: null,
     isActive: true,
-    isDemo: true,
   },
 ];
 

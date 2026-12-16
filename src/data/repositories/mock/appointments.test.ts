@@ -50,10 +50,8 @@ describe('demo appointment repository', () => {
     const { start } = await findAvailableSlot(addDaysToDateKey(clinicToday(), 2));
     const result = await appointmentRepository.request(buildInput(start));
 
-    expect(result.isDemo).toBe(true);
     expect(result.appointment.status).toBe('requested');
     expect(result.appointment.reference).toMatch(/^MC-\d{6}$/);
-    expect(result.appointment.isDemo).toBe(true);
 
     const forPatient = await appointmentRepository.listForPatient(result.appointment.patientId);
     expect(forPatient.map((appointment) => appointment.id)).toContain(result.appointment.id);

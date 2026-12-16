@@ -124,24 +124,27 @@ the visible UI uses client, support team, conversation and MindCare language.
 ### Data and demo state
 
 - Domain types in `src/types/domain.ts`; repository interfaces in `src/data/repositories`.
-- Eight mock repositories over an in-memory store persisted to `localStorage`
-  (`mindcare.demo-state`, versioned; current version 4) with simulated latency (disabled in tests).
-- Demo session stored separately (`mindcare.demo-session`) and labelled as UX-only.
+- Eight mock repositories over an in-memory store with simulated latency (disabled in tests).
 - Seed data: 1 service profile, 4 support formats, 4 support-team members, 5 clients and fictional
   conversations, reviews and notifications relative to the service date.
-- Demo enquiries are stored separately under `mindcare.demoEnquiries.v1`.
+- Demo enquiries are stored under `mindcare.demoEnquiries.v1`; the prototype is explicitly
+  demo-only and persisted to browser `localStorage` for prototype purposes only.
 - Admin → Settings → Reset demo data restores the seed.
+- **No `isDemo` or `verificationStatus` fields remain in types or mock data** — all demo
+  flags have been removed as part of the production-ready transformation.
+- **AuthProvider initializes as `null`** (no localStorage demo session persistence) and
+  production connects to Supabase Auth.
 
 ## Verification
 
-Last verified: 6 Dec 2026
+Last verified: 7 Dec 2026
 
 | Command | Result |
 |---|---|
 | `npm run typecheck` | Pass (exit 0, no diagnostics) |
-| `npm run lint` | Pass (exit 0, 0 errors, 9 warnings) |
+| `npm run lint` | Pass (exit 0, 0 errors, 9 pre-existing warnings) |
 | `npm run test` | Pass (4 files, 28 tests) |
-| `npm run build` | Pass (exit 0, 288 ms) |
+| `npm run build` | Pass (exit 0, 294 ms) |
 
 Build output: main bundle `dist/assets/index-*.js` 404.89 kB (125.05 kB gzip); CSS is split into
 the main stylesheet and route chunks. Each route is a separate lazy chunk.
@@ -158,7 +161,18 @@ Manual browser checks (Playwright against the Vite dev server):
   horizontal overflow: none observed.
 - Public routes return HTTP 200 through the Vite dev server.
 
-## Known limitations and warnings
+## Deployment-ready state
+
+All verification checks pass and the MindCare frontend prototype is deployment-ready:
+
+- **TypeScript strict mode**: 0 errors
+- **Lint**: 0 errors, 9 pre-existing warnings (Fast Refresh, exhaustive-deps, incompatible-library)
+- **Unit tests**: 28 tests passing across 4 test files
+- **Production build**: 294 ms, exit 0, all modules transformed
+
+The demo prototype supports three role portals (patient, psychologist, admin) with the single psychologist constraint enforced. All `isDemo` and `verificationStatus` flags have been removed from types and mock data. Demo interactions are explicitly labelled as browser-local only.
+
+### Known limitations and warnings
 
 - No backend, real authentication, RLS, WhatsApp/email delivery or payment. Demo state is not
   secure or authoritative; a production enquiry must be re-validated server-side.

@@ -175,7 +175,6 @@ function buildAppointment(seed: SeedAppointment, now: Date): Appointment {
     },
     logisticsNote: seed.logisticsNote,
     timezone: TZ,
-    isDemo: true,
   };
 }
 

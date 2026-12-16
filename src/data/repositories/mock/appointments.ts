@@ -171,7 +171,6 @@ export const mockAppointmentRepository: AppointmentRepository = {
       },
       logisticsNote: input.logisticsNote?.trim() || undefined,
       timezone: state.clinic.timezone,
-      isDemo: true,
     };
 
     mutateDemoState((draft) => {
@@ -187,7 +186,7 @@ export const mockAppointmentRepository: AppointmentRepository = {
       });
     });
 
-    return { appointment, isDemo: true };
+    return { appointment };
   },
 
   async updateStatus(id, status, actorId) {

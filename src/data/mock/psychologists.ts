@@ -47,7 +47,6 @@ export const psychologists: ReadonlyArray<Psychologist> = [
       rule('av-ananya-4', 5, '10:00', '16:00'),
     ],
     isActive: true,
-    verificationStatus: 'demo',
     avatarTone: 'sage',
   },
   {
@@ -86,7 +85,6 @@ export const psychologists: ReadonlyArray<Psychologist> = [
       rule('av-kiran-5', 6, '09:30', '13:30'),
     ],
     isActive: true,
-    verificationStatus: 'demo',
     avatarTone: 'forest',
   },
   {
@@ -124,7 +122,6 @@ export const psychologists: ReadonlyArray<Psychologist> = [
       rule('av-rhea-4', 6, '09:00', '13:00'),
     ],
     isActive: true,
-    verificationStatus: 'demo',
     avatarTone: 'sand',
   },
   {
@@ -155,7 +152,6 @@ export const psychologists: ReadonlyArray<Psychologist> = [
       rule('av-arjun-3', 5, '14:00', '18:00'),
     ],
     isActive: true,
-    verificationStatus: 'demo',
     avatarTone: 'clay',
   },
 ];
