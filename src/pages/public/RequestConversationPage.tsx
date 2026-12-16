@@ -25,6 +25,7 @@ import {
 } from '@/components/ui';
 import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { Reveal } from '@/components/shared/Reveal';
 import { EmergencyNotice } from '@/components/shared/Notices';
 import { useDocumentTitle } from '@/features/appointments/utils';
 import { contactConfig, whatsappHref } from '@/config/contact';
@@ -214,7 +215,7 @@ export function RequestConversationPage() {
                 {requestedOn ? (
                   <div className="sm:col-span-2">
                     <dt className="text-xs font-medium text-muted">
-                      Saved at (IST)
+                      Saved at (Asia/Kolkata)
                     </dt>
                     <dd className="mt-0.5 text-ink/85">{requestedOn}</dd>
                   </div>
@@ -253,21 +254,24 @@ export function RequestConversationPage() {
     <>
       <section className="surface-wash border-b border-border/60">
         <Container className="py-12 sm:py-16">
-          <PageHeader
-            eyebrow="Request a conversation"
-            title="Start with a simple hello."
-            description="Share a few basic details and we will show you a clearly labelled demo request. No message is sent, and you do not need to explain your whole story."
-          />
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Badge tone="warning">Demo request: not sent</Badge>
-            <Badge tone="sage">Online only</Badge>
-          </div>
+          <Reveal variant="fade" once>
+            <PageHeader
+              eyebrow="Request a conversation"
+              title="Start with a simple hello."
+              description="Share a few basic details and we will show you a clearly labelled demo request. No message is sent, and you do not need to explain your whole story."
+            />
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Badge tone="warning">Demo request: not sent</Badge>
+              <Badge tone="sage">Online only</Badge>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
       <Section tone="cream">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
+          <Reveal variant="rise" once>
+            <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-12">
             <Card padding="lg" className="self-start">
               <h2 className="text-2xl">A little about you</h2>
               <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -352,7 +356,7 @@ export function RequestConversationPage() {
               </form>
             </Card>
 
-            <aside className="space-y-5">
+            <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
               <Card tone="sage" padding="lg">
                 <h2 className="text-xl">What happens next</h2>
                 <ol className="mt-4 space-y-4">
@@ -447,6 +451,7 @@ export function RequestConversationPage() {
               </Card>
             </aside>
           </div>
+          </Reveal>
 
           <div className="mt-8">
             <EmergencyNotice />

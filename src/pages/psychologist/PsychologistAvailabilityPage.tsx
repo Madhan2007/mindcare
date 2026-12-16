@@ -82,7 +82,7 @@ function validateRules(rules: ReadonlyArray<AvailabilityRule>): string | null {
 }
 
 function exceptionLabel(exception: AvailabilityException): string {
-  if (exception.type === 'clinic_closed') return 'Clinic closed';
+  if (exception.type === 'clinic_closed') return 'MindCare closed';
   if (exception.type === 'leave') return 'Leave';
   return 'Break';
 }

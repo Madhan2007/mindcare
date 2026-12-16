@@ -2,6 +2,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { BriefcaseMedical, ShieldCheck, UserRound } from 'lucide-react';
 import { Badge, Card, Container, buttonClasses } from '@/components/ui';
 import { useAuth } from '@/features/auth/context';
+import { Reveal } from '@/components/shared/Reveal';
 import { ROLE_LABELS } from '@/features/auth/demoUsers';
 import { useDocumentTitle } from '@/features/appointments/utils';
 import type { Role } from '@/types/domain';
@@ -84,29 +85,31 @@ export function LoginPage() {
               </p>
             ) : null}
 
-            <div className="mt-8 grid gap-4 sm:grid-cols-3">
-              {roles.map((entry) => (
-                <button
-                  key={entry.role}
-                  type="button"
-                  onClick={() => handleSignIn(entry.role)}
-                  className="group flex h-full flex-col rounded-card border border-border bg-paper p-5 text-left transition-colors duration-200 hover:border-sage"
-                >
-                  <span className="flex size-10 items-center justify-center rounded-full bg-sage-light text-forest transition-colors group-hover:bg-forest group-hover:text-paper">
-                    <entry.icon aria-hidden="true" className="size-5" />
-                  </span>
-                  <span className="mt-3 text-base font-semibold text-forest">
-                    {entry.cta}
-                  </span>
-                  <span className="mt-1.5 text-xs leading-relaxed text-muted">
-                    {entry.description}
-                  </span>
-                  <span className="mt-4 text-xs font-medium text-sage-deep">
-                    {entry.title} portal
-                  </span>
-                </button>
-              ))}
-            </div>
+            <Reveal variant="rise" once>
+              <div className="mt-8 grid gap-4 sm:grid-cols-3">
+                {roles.map((entry) => (
+                  <button
+                    key={entry.role}
+                    type="button"
+                    onClick={() => handleSignIn(entry.role)}
+                    className="group flex h-full flex-col rounded-card border border-border bg-paper p-5 text-left transition-[border-color,box-shadow,transform] duration-base hover:-translate-y-0.5 hover:border-sage hover:shadow-soft focus-visible:border-forest"
+                  >
+                    <span className="flex size-10 items-center justify-center rounded-full bg-sage-light text-forest transition-colors group-hover:bg-forest group-hover:text-paper">
+                      <entry.icon aria-hidden="true" className="size-5" />
+                    </span>
+                    <span className="mt-3 text-base font-semibold text-forest">
+                      {entry.cta}
+                    </span>
+                    <span className="mt-1.5 text-xs leading-relaxed text-muted">
+                      {entry.description}
+                    </span>
+                    <span className="mt-auto pt-4 text-xs font-medium text-sage-deep">
+                      {entry.title} portal
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </Reveal>
 
             {user ? (
               <div className="mt-8 flex flex-col items-center justify-between gap-3 rounded-control border border-border bg-cream px-4 py-3 sm:flex-row">

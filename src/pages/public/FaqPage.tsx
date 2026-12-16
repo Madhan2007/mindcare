@@ -8,6 +8,7 @@ import {
   buttonClasses,
 } from '@/components/ui';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { Reveal } from '@/components/shared/Reveal';
 import { FaqList } from '@/components/shared/FaqList';
 import { EmergencyNotice } from '@/components/shared/Notices';
 import { useDocumentTitle } from '@/features/appointments/utils';
@@ -35,9 +36,10 @@ export function FaqPage() {
 
       <Section tone="cream">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16">
+          <Reveal variant="rise" once>
+            <div className="grid gap-10 lg:grid-cols-[0.36fr_0.64fr] lg:gap-16">
             <div className="lg:sticky lg:top-28 lg:self-start">
-              <p className="text-sm font-medium text-sage-deep">Common questions</p>
+              <p className="eyebrow">Common questions</p>
               <h2 className="mt-3 text-3xl leading-[1.1] sm:text-4xl">
                 If it is not here, just ask.
               </h2>
@@ -64,12 +66,14 @@ export function FaqPage() {
               <EmergencyNotice />
             </div>
           </div>
+          </Reveal>
         </Container>
       </Section>
 
       <Section tone="paper">
         <Container>
-          <div className="grid items-center gap-8 rounded-panel border border-sage/30 bg-sage-light/50 p-6 sm:p-9 lg:grid-cols-[1.2fr_0.8fr]">
+          <Reveal variant="rise" once>
+            <div className="grid items-center gap-8 rounded-panel border border-sage/30 bg-sage-light/50 p-6 sm:p-9 lg:grid-cols-[1.2fr_0.8fr]">
             <div className="flex gap-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-paper text-forest">
                 <MessageCircleQuestion aria-hidden="true" className="size-5" />
@@ -90,6 +94,7 @@ export function FaqPage() {
               </Link>
             </div>
           </div>
+          </Reveal>
         </Container>
       </Section>
     </>

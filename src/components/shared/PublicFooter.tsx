@@ -22,12 +22,12 @@ const policyLinks = [
 
 export function PublicFooter() {
   return (
-    <footer className="surface-forest bg-forest-deep text-paper/80">
+    <footer className="surface-forest border-t border-paper/10 bg-forest-deep text-paper/85">
       <Container className="py-14 sm:py-16">
         <div className="grid gap-10 lg:grid-cols-[1.4fr_0.9fr_0.9fr_1.15fr]">
           <div>
             <Wordmark tone="dark" compact />
-            <p className="mt-5 max-w-xs text-sm leading-relaxed text-paper/70">
+            <p className="mt-5 max-w-xs text-sm leading-relaxed text-paper/75">
               Warm, non-clinical emotional wellness support through online conversations. A quiet
               space to pause, express yourself and feel understood.
             </p>
@@ -45,7 +45,7 @@ export function PublicFooter() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="rounded transition-colors hover:text-paper hover:underline hover:underline-offset-4"
+                    className="focus-on-dark inline-flex min-h-[32px] items-center rounded transition-colors hover:text-paper hover:underline hover:underline-offset-4"
                   >
                     {link.label}
                   </Link>
@@ -61,7 +61,7 @@ export function PublicFooter() {
                 <li key={link.to}>
                   <Link
                     to={link.to}
-                    className="rounded transition-colors hover:text-paper hover:underline hover:underline-offset-4"
+                    className="focus-on-dark inline-flex min-h-[32px] items-center rounded transition-colors hover:text-paper hover:underline hover:underline-offset-4"
                   >
                     {link.label}
                   </Link>

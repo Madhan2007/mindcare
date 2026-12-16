@@ -19,7 +19,7 @@ import { useAuth } from '@/features/auth/context';
 import { useMarkNotificationsRead, useNotifications } from '@/features/appointments/hooks';
 import { useDocumentTitle } from '@/features/appointments/utils';
 import { useClinic } from '@/features/admin/hooks';
-import { formatDateLong, formatTime } from '@/lib/datetime';
+import { formatDateLong, formatTime, formatTimezoneShort } from '@/lib/datetime';
 import type { NotificationItem } from '@/types/domain';
 import { cn } from '@/lib/cn';
 
@@ -132,8 +132,9 @@ export function PatientNotificationsPage() {
                     <p className="mt-2 flex items-center gap-1.5 text-xs text-muted">
                       <MailCheck aria-hidden="true" className="size-3.5" />
                       {formatDateLong(new Date(notification.createdAt), timezone)} at{' '}
-                      {formatTime(new Date(notification.createdAt), timezone)} IST · not delivered
-                      anywhere
+                      {formatTime(new Date(notification.createdAt), timezone)}{' '}
+                      {formatTimezoneShort(new Date(notification.createdAt), timezone)} · not
+                      delivered anywhere
                     </p>
                   </div>
                 </div>

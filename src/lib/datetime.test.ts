@@ -5,6 +5,7 @@ import {
   formatDateLong,
   formatDuration,
   formatTime,
+  formatTimezoneShort,
   isValidDateKey,
   minutesSinceMidnight,
   timeFromMinutes,
@@ -76,5 +77,7 @@ describe('time helpers', () => {
     expect(formatDateLong(date, KOLKATA)).toBe('Mon, 16 Nov 2026');
     expect(formatDuration(90)).toBe('1 hr 30 min');
     expect(formatDuration(45)).toBe('45 min');
+    expect(formatTimezoneShort(date, KOLKATA)).toBe('IST');
+    expect(formatTimezoneShort(date, 'UTC')).toBe('UTC');
   });
 });

@@ -30,6 +30,7 @@ import {
   clinicWallTimeToUtc,
   formatDateLong,
   formatTime,
+  formatTimezoneShort,
   relativeDayLabel,
 } from '@/lib/datetime';
 
@@ -84,22 +85,26 @@ export function AdminDashboardPage() {
               label="Today"
               value={todays.length}
               hint={`${relativeDayLabel(new Date(), timezone)} · ${formatDateLong(clinicWallTimeToUtc(todayKey, '12:00', timezone), timezone)}`}
+              icon={<CalendarCheck2 aria-hidden="true" className="size-4" />}
             />
             <MetricCard
               label="Pending requests"
               value={pendingRequests.length}
               hint="Awaiting a demo decision"
               tone={pendingRequests.length > 0 ? 'sage' : 'paper'}
+              icon={<Clock aria-hidden="true" className="size-4" />}
             />
             <MetricCard
               label="Clients"
               value={patientsQuery.data?.length ?? 0}
               hint="Demo contact records only"
+              icon={<Users aria-hidden="true" className="size-4" />}
             />
             <MetricCard
               label="Catalogue"
               value={`${activePsychologists} / ${activeServices}`}
-              hint="Active psychologists / services"
+              hint="Active team / formats"
+              icon={<ClipboardList aria-hidden="true" className="size-4" />}
             />
           </div>
 
@@ -168,9 +173,10 @@ export function AdminDashboardPage() {
                         <p className="font-semibold text-forest">
                           {appointment.patientSnapshot.fullName}
                         </p>
-                        <p className="text-xs text-ink/70">
+                        <p className="text-xs text-ink/75">
                           {formatDateLong(new Date(appointment.startsAt), timezone)} ·{' '}
-                          {formatTime(new Date(appointment.startsAt), timezone)} IST
+                          {formatTime(new Date(appointment.startsAt), timezone)}{' '}
+                          {formatTimezoneShort(new Date(appointment.startsAt), timezone)}
                         </p>
                         <p className="text-xs text-muted">
                           {psychologistById.get(appointment.psychologistId)?.name ?? 'Unassigned'}
@@ -192,8 +198,8 @@ export function AdminDashboardPage() {
                 <h2 className="text-lg">Quick actions</h2>
                 <ul className="mt-3 space-y-1.5">
                   {[
-                    { to: '/admin/psychologists', label: 'Psychologist profiles', icon: Stethoscope },
-                    { to: '/admin/services', label: 'Service catalogue', icon: ClipboardList },
+                    { to: '/admin/psychologists', label: 'Support team', icon: Stethoscope },
+                    { to: '/admin/services', label: 'Support formats', icon: ClipboardList },
                     { to: '/admin/availability', label: 'Working hours and closures', icon: Clock },
                     { to: '/admin/patients', label: 'Client contact records', icon: Users },
                   ].map((item) => (

@@ -20,7 +20,7 @@ import { canCancel, canReschedule, useDocumentTitle } from '@/features/appointme
 import { RescheduleDialog } from '@/features/appointments/components/RescheduleDialog';
 import { useAuth } from '@/features/auth/context';
 import { useClinic } from '@/features/admin/hooks';
-import { formatDateLong, formatTime } from '@/lib/datetime';
+import { formatDateLong, formatTime, formatTimezoneShort } from '@/lib/datetime';
 import { formatInr } from '@/lib/format';
 import { toUserMessage } from '@/lib/errors';
 
@@ -126,7 +126,7 @@ export function PatientAppointmentDetailPage() {
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               <div>
                 <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
-                  Psychologist
+                  Support team
                 </dt>
                 <dd className="mt-1 text-sm text-ink/85">
                   {psychologist?.name ?? 'Not available'}
@@ -134,7 +134,9 @@ export function PatientAppointmentDetailPage() {
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-semibold tracking-wide text-muted uppercase">Service</dt>
+                <dt className="text-xs font-semibold tracking-wide text-muted uppercase">
+                  Support format
+                </dt>
                 <dd className="mt-1 text-sm text-ink/85">
                   {service?.name ?? 'Not available'}
                   <span className="block text-xs text-muted">
@@ -149,7 +151,8 @@ export function PatientAppointmentDetailPage() {
                 <dd className="mt-1 text-sm text-ink/85">
                   {formatDateLong(startsAt, timezone)}
                   <span className="block text-xs text-muted">
-                    {formatTime(startsAt, timezone)}–{formatTime(endsAt, timezone)} IST
+                    {formatTime(startsAt, timezone)}–{formatTime(endsAt, timezone)}{' '}
+                    {formatTimezoneShort(startsAt, timezone)}
                   </span>
                 </dd>
               </div>

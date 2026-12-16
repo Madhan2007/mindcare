@@ -17,6 +17,7 @@ import {
   buttonClasses,
 } from '@/components/ui';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { Reveal } from '@/components/shared/Reveal';
 import { EmergencyNotice } from '@/components/shared/Notices';
 import { ServiceCard } from '@/features/services/components/ServiceCard';
 import { useServices } from '@/features/services/hooks';
@@ -41,33 +42,36 @@ export function ServicesPage() {
     <>
       <section className="surface-wash border-b border-border/60">
         <Container className="py-12 sm:py-16">
-          <PageHeader
-            eyebrow="Our support"
-            title="Emotional wellness support, online."
-            description="Warm, non-clinical conversations through WhatsApp and Google Meet. A space to express yourself, understand your emotions and feel a little less alone."
-            actions={
-              <Link to="/book" className={buttonClasses('primary', 'md')}>
-                Request an introductory conversation
-              </Link>
-            }
-          />
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Badge tone="sage">
-              <MessageCircle aria-hidden="true" className="size-3.5" />
-              WhatsApp
-            </Badge>
-            <Badge tone="sage">
-              <Video aria-hidden="true" className="size-3.5" />
-              Google Meet
-            </Badge>
-            <Badge tone="sand">Non-clinical</Badge>
-          </div>
+          <Reveal variant="fade" once>
+            <PageHeader
+              eyebrow="Our support"
+              title="Emotional wellness support, online."
+              description="Warm, non-clinical conversations through WhatsApp and Google Meet. A space to express yourself, understand your emotions and feel a little less alone."
+              actions={
+                <Link to="/book" className={buttonClasses('primary', 'md')}>
+                  Request an introductory conversation
+                </Link>
+              }
+            />
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Badge tone="sage">
+                <MessageCircle aria-hidden="true" className="size-3.5" />
+                WhatsApp
+              </Badge>
+              <Badge tone="sage">
+                <Video aria-hidden="true" className="size-3.5" />
+                Google Meet
+              </Badge>
+              <Badge tone="sand">Non-clinical</Badge>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
       <Section tone="cream">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+          <Reveal variant="rise" once>
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <SectionHeading
                 eyebrow="How it works"
@@ -87,14 +91,16 @@ export function ServicesPage() {
               </p>
             </div>
           </div>
+          </Reveal>
         </Container>
       </Section>
 
       <Section tone="paper">
         <Container>
-          <SectionHeading
-            eyebrow="Ways to talk"
-            title="Choose the kind of space you need."
+          <Reveal variant="rise" once>
+            <SectionHeading
+              eyebrow="Ways to talk"
+              title="Choose the kind of space you need."
             description="These are sample support formats for the review prototype. We will confirm the exact format, timing and any fees with you before anything is arranged."
           />
 
@@ -125,8 +131,8 @@ export function ServicesPage() {
               />
             ) : (
               <div className="grid gap-5 sm:grid-cols-2">
-                {servicesQuery.data.map((service) => (
-                  <ServiceCard key={service.id} service={service} />
+                {servicesQuery.data.map((service, index) => (
+                  <ServiceCard key={service.id} service={service} index={index} />
                 ))}
               </div>
             )}
@@ -137,13 +143,15 @@ export function ServicesPage() {
             Consultation length, provider details and pricing are not yet confirmed. Public copy uses
             “Contact us to enquire” rather than inventing those details.
           </p>
+          </Reveal>
         </Container>
       </Section>
 
       <Section tone="cream">
         <Container>
-          <div className="grid gap-5 lg:grid-cols-2">
-            <Card tone="sage" padding="lg">
+          <Reveal variant="rise" once>
+            <div className="grid gap-5 lg:grid-cols-2">
+              <Card tone="sage" padding="lg">
               <h2 className="text-2xl">What this support is</h2>
               <ul className="mt-5 space-y-3 text-sm leading-relaxed text-ink/80">
                 {[
@@ -243,12 +251,14 @@ export function ServicesPage() {
           <div className="mt-8">
             <EmergencyNotice />
           </div>
+          </Reveal>
         </Container>
       </Section>
 
       <section className="surface-forest bg-forest py-16 text-paper sm:py-20">
         <Container>
-          <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
+          <Reveal variant="rise" once>
+            <div className="grid items-center gap-8 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <h2 className="text-3xl leading-tight text-paper sm:text-4xl">
                 Not sure where to start? That is okay.
@@ -274,6 +284,7 @@ export function ServicesPage() {
               </Link>
             </div>
           </div>
+          </Reveal>
         </Container>
       </section>
     </>

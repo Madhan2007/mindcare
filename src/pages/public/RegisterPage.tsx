@@ -15,6 +15,7 @@ import {
   buttonClasses,
 } from '@/components/ui';
 import { useDocumentTitle } from '@/features/appointments/utils';
+import { Reveal } from '@/components/shared/Reveal';
 import { useToast } from '@/components/ui/Toast';
 
 const schema = z.object({
@@ -69,8 +70,9 @@ export function RegisterPage() {
       <Container>
         <div className="mx-auto w-full max-w-4xl">
           <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-            <div>
-              <Badge tone="sage">Client accounts</Badge>
+            <Reveal variant="rise" once>
+              <div>
+                <Badge tone="sage">Client accounts</Badge>
               <h1 className="mt-4 text-3xl leading-tight sm:text-4xl">
                 A short form, and nothing clinical.
               </h1>
@@ -108,6 +110,7 @@ export function RegisterPage() {
                 </div>
               </div>
             </div>
+          </Reveal>
 
             <Card padding="lg">
               <h2 className="text-2xl">Create a client account</h2>

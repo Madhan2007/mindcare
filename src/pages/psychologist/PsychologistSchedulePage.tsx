@@ -128,7 +128,7 @@ export function PsychologistSchedulePage() {
                   </h2>
                   <Badge tone="neutral">
                     {group.appointments.length}{' '}
-                    {group.appointments.length === 1 ? 'visit' : 'visits'}
+                    {group.appointments.length === 1 ? 'conversation' : 'conversations'}
                   </Badge>
                   {notes.map((note) => (
                     <Badge
@@ -136,7 +136,7 @@ export function PsychologistSchedulePage() {
                       tone={note.type === 'clinic_closed' ? 'warning' : 'sand'}
                     >
                       {note.type === 'clinic_closed'
-                        ? 'Clinic closed'
+                        ? 'MindCare closed'
                         : note.type === 'leave'
                           ? 'Leave'
                           : 'Break'}

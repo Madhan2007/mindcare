@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
-import { LogOut, Menu, X } from 'lucide-react';
+import { ChevronDown, ExternalLink, LogOut, Menu, X } from 'lucide-react';
 import { cn } from '@/lib/cn';
-import { Avatar, Button } from '@/components/ui';
+import { Avatar, Badge, Button } from '@/components/ui';
 import { useAuth } from '@/features/auth/context';
 import { ROLE_LABELS } from '@/features/auth/demoUsers';
 import { findNavItem, type NavItem } from '@/app/router/routes';
+import { useFocusTrap } from '@/hooks/useFocusTrap';
 import { Wordmark } from './Wordmark';
 
 interface DashboardShellProps {
@@ -21,26 +22,93 @@ const toneBar: Record<DashboardShellProps['tone'], string> = {
   admin: 'bg-sand',
 };
 
-function SidebarNav({ nav, onNavigate }: { nav: ReadonlyArray<NavItem>; onNavigate?: () => void }) {
+/**
+ * Groups navigation items by their optional `group` field, rendering a section
+ * heading above each group. Items without a group render under a single default
+ * group so ungrouped nav arrays keep working unchanged.
+ */
+function groupNavItems(nav: ReadonlyArray<NavItem>) {
+  const groups: Array<{ title: string; items: Array<NavItem> }> = [];
+  const ungrouped: Array<NavItem> = [];
+  nav.forEach((item) => {
+    if (!item.group) ungrouped.push(item);
+  });
+
+  const seen = new Set<string>();
+  nav.forEach((item) => {
+    if (item.group && !seen.has(item.group)) {
+      seen.add(item.group);
+      groups.push({ title: item.group, items: [] });
+    }
+  });
+  nav.forEach((item) => {
+    if (item.group) {
+      const group = groups.find((g) => g.title === item.group);
+      if (group) group.items.push(item);
+    }
+  });
+  if (ungrouped.length) groups.unshift({ title: '', items: ungrouped });
+  return groups;
+}
+
+function SidebarGroup({
+  title,
+  items,
+  onNavigate,
+}: {
+  title: string;
+  items: ReadonlyArray<NavItem>;
+  onNavigate?: () => void;
+}) {
   return (
-    <nav aria-label="Portal navigation" className="flex flex-col gap-1 px-3">
-      {nav.map((item) => (
+    <section className="flex flex-col gap-1 py-1.5">
+      {title ? (
+        <p className="px-3 pb-1 text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
+          {title}
+        </p>
+      ) : null}
+      {items.map((item) => (
         <NavLink
           key={item.to}
           to={item.to}
           onClick={onNavigate}
           className={({ isActive }) =>
             cn(
-              'group flex items-start gap-3 rounded-control px-3 py-2.5 text-sm transition-colors',
+              'group relative flex min-h-[44px] items-center gap-3 rounded-control px-3 py-2 text-sm transition-colors duration-fast',
               isActive
                 ? 'bg-sage-light font-semibold text-forest'
-                : 'font-medium text-ink/75 hover:bg-cream hover:text-forest',
+                : 'font-medium text-ink/80 hover:bg-cream hover:text-forest',
             )
           }
         >
-          <item.icon aria-hidden="true" className="mt-0.5 size-4 shrink-0" />
-          <span>{item.label}</span>
+          {({ isActive }) => (
+            <>
+              {isActive ? (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-2 bottom-2 left-0 w-1 rounded-r-full bg-forest"
+                />
+              ) : null}
+              <item.icon aria-hidden="true" className="size-4 shrink-0" />
+              <span>{item.label}</span>
+            </>
+          )}
         </NavLink>
+      ))}
+    </section>
+  );
+}
+
+function SidebarNav({ nav, onNavigate }: { nav: ReadonlyArray<NavItem>; onNavigate?: () => void }) {
+  return (
+    <nav aria-label="Portal navigation" className="flex flex-col gap-2 px-3">
+      {groupNavItems(nav).map((group) => (
+        <SidebarGroup
+          key={group.title || 'default'}
+          title={group.title}
+          items={group.items}
+          onNavigate={onNavigate}
+        />
       ))}
     </nav>
   );
@@ -48,30 +116,64 @@ function SidebarNav({ nav, onNavigate }: { nav: ReadonlyArray<NavItem>; onNaviga
 
 export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const drawerRef = useRef<HTMLDivElement>(null);
-  const triggerRef = useRef<HTMLButtonElement>(null);
+  const profileContainerRef = useRef<HTMLDivElement>(null);
+  const profileTriggerRef = useRef<HTMLButtonElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
   const { user, signOut } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
   const current = findNavItem(nav, location.pathname);
 
+  useFocusTrap({
+    open: drawerOpen,
+    containerRef: drawerRef,
+    onEscape: () => setDrawerOpen(false),
+  });
+
   useEffect(() => {
     if (!drawerOpen) return;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    drawerRef.current?.querySelector<HTMLElement>('a, button')?.focus();
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setDrawerOpen(false);
-    };
-    document.addEventListener('keydown', onKeyDown);
     return () => {
-      document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = previousOverflow;
-      triggerRef.current?.focus();
     };
   }, [drawerOpen]);
 
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+
+    const firstItem = profileMenuRef.current?.querySelector<HTMLElement>('[role="menuitem"]');
+    firstItem?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setProfileMenuOpen(false);
+        profileTriggerRef.current?.focus();
+      }
+    };
+
+    const onPointerDown = (event: MouseEvent) => {
+      if (
+        profileContainerRef.current &&
+        !profileContainerRef.current.contains(event.target as Node)
+      ) {
+        setProfileMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [profileMenuOpen]);
+
   const handleSignOut = () => {
+    setProfileMenuOpen(false);
     signOut();
     navigate('/');
   };
@@ -91,7 +193,7 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
           <Wordmark compact />
         </div>
         <div className="px-5">
-          <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-muted uppercase">
+          <p className="text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
             {areaLabel}
           </p>
         </div>
@@ -121,7 +223,7 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
             type="button"
             aria-label="Close menu"
             tabIndex={-1}
-            className="absolute inset-0 bg-forest-deep/40"
+            className="absolute inset-0 bg-forest-deep/40 backdrop-blur-[1px] animate-fade"
             onClick={() => setDrawerOpen(false)}
           />
           <div
@@ -129,7 +231,8 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
             role="dialog"
             aria-modal="true"
             aria-label={`${areaLabel} navigation`}
-            className="relative flex h-full w-[84%] max-w-xs flex-col bg-paper shadow-lift animate-fade"
+            tabIndex={-1}
+            className="relative flex h-full w-[84%] max-w-xs flex-col bg-paper shadow-lift animate-fade focus:outline-none"
           >
             <div className={cn('h-1 w-full', toneBar[tone])} />
             <div className="flex items-center justify-between px-4 py-4">
@@ -137,13 +240,13 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
               <button
                 type="button"
                 aria-label="Close menu"
-                className="rounded-full p-2 text-muted hover:bg-cream hover:text-forest"
+                className="inline-flex size-11 items-center justify-center rounded-full text-muted transition-colors hover:bg-cream hover:text-forest"
                 onClick={() => setDrawerOpen(false)}
               >
                 <X aria-hidden="true" className="size-5" />
               </button>
             </div>
-            <p className="px-5 text-[0.65rem] font-semibold tracking-[0.16em] text-muted uppercase">
+            <p className="px-5 text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
               {areaLabel}
             </p>
             <div className="mt-4 flex-1 overflow-y-auto">
@@ -163,9 +266,8 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
         <header className="sticky top-0 z-30 border-b border-border bg-cream/92 backdrop-blur">
           <div className="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
             <button
-              ref={triggerRef}
               type="button"
-              className="inline-flex size-10 items-center justify-center rounded-control border border-border bg-paper text-forest lg:hidden"
+              className="inline-flex size-11 items-center justify-center rounded-control border border-border bg-paper text-forest transition-colors hover:bg-sage-light/60 lg:hidden"
               aria-label="Open navigation menu"
               aria-expanded={drawerOpen}
               onClick={() => setDrawerOpen(true)}
@@ -173,35 +275,85 @@ export function DashboardShell({ nav, areaLabel, tone, children }: DashboardShel
               <Menu aria-hidden="true" className="size-5" />
             </button>
             <div className="min-w-0 flex-1">
-              <p className="text-[0.65rem] font-semibold tracking-[0.16em] text-muted uppercase">
+              <p className="text-[0.7rem] font-semibold tracking-[0.14em] text-muted uppercase">
                 {areaLabel}
               </p>
-              <p className="truncate text-lg font-semibold tracking-tight text-forest">
+              <h2 className="truncate font-sans text-lg font-semibold tracking-tight text-forest">
                 {current?.label ?? 'Overview'}
-              </p>
+              </h2>
             </div>
-            <Link
-              to="/"
-              className="hidden rounded-full px-3 py-1.5 text-xs font-medium text-muted transition-colors hover:bg-sage-light hover:text-forest sm:inline-flex"
-            >
-              View public site
-            </Link>
-            <div className="flex items-center gap-2 rounded-full border border-border bg-paper py-1 pr-3 pl-1">
-              <Avatar name={user?.name ?? 'Demo user'} size="sm" className="size-8 text-xs" />
-              <span className="max-w-28 truncate text-xs font-medium text-forest">
-                {user?.name ?? 'Demo'}
-              </span>
+
+            <div ref={profileContainerRef} className="relative">
+              <button
+                ref={profileTriggerRef}
+                type="button"
+                aria-haspopup="menu"
+                aria-expanded={profileMenuOpen}
+                aria-label="Profile menu"
+                className="flex min-h-[44px] items-center gap-2 rounded-full border border-border bg-paper py-1 pr-3 pl-1 transition-colors duration-fast hover:border-sage hover:bg-sage-light/60"
+                onClick={() => setProfileMenuOpen((open) => !open)}
+              >
+                <Avatar name={user?.name ?? 'Demo user'} size="sm" className="size-8 text-xs" />
+                <span className="max-w-28 truncate text-xs font-medium text-forest">
+                  {user?.name ?? 'Demo'}
+                </span>
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    'size-3.5 shrink-0 text-muted transition-transform duration-fast',
+                    profileMenuOpen && 'rotate-180',
+                  )}
+                />
+              </button>
+              {profileMenuOpen ? (
+                <div
+                  ref={profileMenuRef}
+                  role="menu"
+                  aria-label="User actions"
+                  className="absolute right-0 z-50 mt-2 w-60 overflow-hidden rounded-card border border-border bg-paper py-1.5 shadow-lift animate-fade"
+                >
+                  <div className="border-b border-border/70 px-3.5 py-2.5">
+                    <p className="truncate text-sm font-semibold text-forest">
+                      {user?.name ?? 'Demo user'}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <Badge tone="sage">
+                        {user ? ROLE_LABELS[user.role] : 'Preview'}
+                      </Badge>
+                      <span className="text-xs text-muted">Demo session</span>
+                    </div>
+                  </div>
+                  <Link
+                    to="/"
+                    role="menuitem"
+                    className="flex min-h-[44px] items-center gap-2.5 px-3.5 py-2 text-sm text-ink/85 transition-colors hover:bg-cream hover:text-forest"
+                    onClick={() => setProfileMenuOpen(false)}
+                  >
+                    <ExternalLink aria-hidden="true" className="size-4 shrink-0 text-sage-deep" />
+                    View public site
+                  </Link>
+                  <button
+                    role="menuitem"
+                    type="button"
+                    className="flex min-h-[44px] w-full items-center gap-2.5 border-t border-border/60 px-3.5 py-2 text-sm text-ink/85 transition-colors hover:bg-cream hover:text-forest"
+                    onClick={handleSignOut}
+                  >
+                    <LogOut aria-hidden="true" className="size-4 shrink-0 text-sage-deep" />
+                    Sign out
+                  </button>
+                </div>
+              ) : null}
             </div>
           </div>
         </header>
 
-        <div className="border-b border-sand/40 bg-sand/10 px-4 py-2 text-center text-xs text-ink/70 sm:px-6">
+        <div className="border-b border-sand/40 bg-sand/10 px-4 py-2 text-center text-xs text-ink/75 sm:px-6">
           Demo workspace: every record is fictional and stored only in this browser. Nothing is
           sent to MindCare or any third party.
         </div>
 
         <main id="main" className="flex-1 px-4 py-7 sm:px-6 lg:px-8 lg:py-9" tabIndex={-1}>
-          <div className="mx-auto w-full max-w-[86rem]">{children}</div>
+          <div className="mx-auto w-full max-w-[92rem]">{children}</div>
         </main>
       </div>
     </div>

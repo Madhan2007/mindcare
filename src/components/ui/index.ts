@@ -1,4 +1,5 @@
 export { Container } from './Container';
+export { Eyebrow, type EyebrowProps } from './Eyebrow';
 export { Button, buttonClasses, type ButtonSize, type ButtonVariant } from './Button';
 export { Badge, StatusBadge, statusLabel, type BadgeTone } from './Badge';
 export { Card, CardHeader } from './Card';

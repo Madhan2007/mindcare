@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { LazyMotion, domAnimation } from 'motion/react';
 import { AuthProvider } from '@/features/auth/AuthProvider';
 import { ToastProvider } from '@/components/ui/Toast';
 
@@ -26,7 +27,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <ToastProvider>{children}</ToastProvider>
+        <LazyMotion features={domAnimation}>
+          <ToastProvider>{children}</ToastProvider>
+        </LazyMotion>
       </AuthProvider>
     </QueryClientProvider>
   );

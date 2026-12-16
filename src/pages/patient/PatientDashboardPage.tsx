@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Bell, CalendarDays, CalendarPlus, UserRound } from 'lucide-react';
+import { ArrowRight, Bell, CalendarDays, CalendarPlus, Clock, UserRound } from 'lucide-react';
 import {
   Badge,
   Card,
@@ -16,7 +16,7 @@ import { useAppointmentLookups } from '@/features/appointments/useAppointmentLoo
 import { splitAppointments, useDocumentTitle } from '@/features/appointments/utils';
 import { useAuth } from '@/features/auth/context';
 import { useClinic } from '@/features/admin/hooks';
-import { formatDateLong, formatTime } from '@/lib/datetime';
+import { formatDateLong, formatTime, formatTimezoneShort } from '@/lib/datetime';
 
 export function PatientDashboardPage() {
   useDocumentTitle('Client overview');
@@ -67,15 +67,16 @@ export function PatientDashboardPage() {
                   <h2 className="mt-2 text-2xl text-paper sm:text-3xl">
                     {psychologistById.get(nextAppointment.psychologistId)?.name ?? 'Your support team member'}
                   </h2>
-                  <p className="mt-1 text-sm text-paper/70">
+                  <p className="mt-1 text-sm text-paper/80">
                     {serviceById.get(nextAppointment.serviceId)?.name ?? 'Conversation'} ·{' '}
                     {formatDateLong(new Date(nextAppointment.startsAt), timezone)} at{' '}
-                    {formatTime(new Date(nextAppointment.startsAt), timezone)}
+                    {formatTime(new Date(nextAppointment.startsAt), timezone)}{' '}
+                    {formatTimezoneShort(new Date(nextAppointment.startsAt), timezone)}
                   </p>
                 </div>
                 <Badge tone="sage">{nextAppointment.status === 'confirmed' ? 'Confirmed' : 'Requested'}</Badge>
               </div>
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/70">
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/80">
                 Online, through WhatsApp or Google Meet. The channel and time are agreed together,
                 and meeting details are shared only after a time is confirmed.
               </p>
@@ -92,7 +93,7 @@ export function PatientDashboardPage() {
                   className={buttonClasses(
                     'ghost',
                     'sm',
-                    'border border-paper/25 text-paper hover:bg-paper/10',
+                    'focus-on-dark border border-paper/25 text-paper hover:bg-paper/10',
                   )}
                 >
                   All conversations
@@ -113,12 +114,23 @@ export function PatientDashboardPage() {
           )}
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <MetricCard label="Upcoming" value={upcoming.length} hint="Requested or confirmed" />
-            <MetricCard label="Past" value={past.length} hint="Completed, cancelled or no-show" />
+            <MetricCard
+              label="Upcoming"
+              value={upcoming.length}
+              hint="Requested or confirmed"
+              icon={<CalendarDays aria-hidden="true" className="size-4" />}
+            />
+            <MetricCard
+              label="Past"
+              value={past.length}
+              hint="Completed, cancelled or no-show"
+              icon={<Clock aria-hidden="true" className="size-4" />}
+            />
             <MetricCard
               label="Unread updates"
               value={unread}
               hint={unread === 0 ? 'You are all caught up' : 'Demo notifications only'}
+              icon={<Bell aria-hidden="true" className="size-4" />}
             />
           </div>
 

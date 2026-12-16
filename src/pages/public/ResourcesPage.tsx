@@ -18,6 +18,7 @@ import {
 } from '@/data/content/resources';
 import { cn } from '@/lib/cn';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { Reveal } from '@/components/shared/Reveal';
 import { ResourceCard } from '@/components/shared/ResourceCard';
 
 function isCategory(value: string): value is ResourceCategoryId {
@@ -60,7 +61,8 @@ export function ResourcesPage() {
 
       <Section tone="cream">
         <Container>
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+          <Reveal variant="rise" once>
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <SectionHeading
               eyebrow="Browse"
               title={activeLabel ? activeLabel.label : 'All resources'}
@@ -76,30 +78,40 @@ export function ResourcesPage() {
                 onClick={() => setSearchParams({}, { replace: true })}
                 aria-pressed={activeCategory === 'all'}
                 className={cn(
-                  'rounded-control border px-4 py-2 text-sm font-medium transition-colors',
+                  'inline-flex min-h-[44px] items-center gap-1.5 rounded-control border px-4 py-2 text-sm font-medium transition-colors',
                   activeCategory === 'all'
                     ? 'border-forest bg-forest text-paper'
                     : 'border-border bg-paper text-forest hover:border-sage',
                 )}
               >
-                All
+                <span>All</span>
+                <span className={cn('text-xs', activeCategory === 'all' ? 'text-paper/75' : 'text-muted')}>
+                  ({resources.length})
+                </span>
               </button>
-              {resourceCategories.map((category) => (
-                <button
-                  key={category.id}
-                  type="button"
-                  onClick={() => setSearchParams({ category: category.id }, { replace: true })}
-                  aria-pressed={activeCategory === category.id}
-                  className={cn(
-                    'rounded-control border px-4 py-2 text-sm font-medium transition-colors',
-                    activeCategory === category.id
-                      ? 'border-forest bg-forest text-paper'
-                      : 'border-border bg-paper text-forest hover:border-sage',
-                  )}
-                >
-                  {category.label}
-                </button>
-              ))}
+              {resourceCategories.map((category) => {
+                const count = resources.filter((item) => item.category === category.id).length;
+                const isSelected = activeCategory === category.id;
+                return (
+                  <button
+                    key={category.id}
+                    type="button"
+                    onClick={() => setSearchParams({ category: category.id }, { replace: true })}
+                    aria-pressed={isSelected}
+                    className={cn(
+                      'inline-flex min-h-[44px] items-center gap-1.5 rounded-control border px-4 py-2 text-sm font-medium transition-colors',
+                      isSelected
+                        ? 'border-forest bg-forest text-paper'
+                        : 'border-border bg-paper text-forest hover:border-sage',
+                    )}
+                  >
+                    <span>{category.label}</span>
+                    <span className={cn('text-xs', isSelected ? 'text-paper/75' : 'text-muted')}>
+                      ({count})
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -126,15 +138,17 @@ export function ResourcesPage() {
               </div>
             )}
           </div>
+          </Reveal>
         </Container>
       </Section>
 
       {activeCategory === 'all' ? (
         <Section tone="paper">
           <Container>
-            <SectionHeading
-              eyebrow="Featured"
-              title="Start with something small."
+            <Reveal variant="rise" once>
+              <SectionHeading
+                eyebrow="Featured"
+                title="Start with something small."
               description="These three resources are a gentle place to begin. There is no right order and no requirement to finish."
             />
             <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -142,13 +156,15 @@ export function ResourcesPage() {
                 <ResourceCard key={resource.slug} resource={resource} />
               ))}
             </div>
+            </Reveal>
           </Container>
         </Section>
       ) : null}
 
       <Section tone="sage">
         <Container>
-          <div className="flex flex-col items-start justify-between gap-6 rounded-panel border border-sage/30 bg-paper/60 p-6 sm:p-9 lg:flex-row lg:items-center">
+          <Reveal variant="rise" once>
+            <div className="flex flex-col items-start justify-between gap-6 rounded-panel border border-sage/30 bg-paper/60 p-6 sm:p-9 lg:flex-row lg:items-center">
             <div className="flex gap-4">
               <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-forest text-paper">
                 <MessageCircle aria-hidden="true" className="size-5" />
@@ -174,6 +190,7 @@ export function ResourcesPage() {
             Sample content only. These resources are educational and do not constitute clinical
             advice, diagnosis or treatment.
           </p>
+          </Reveal>
         </Container>
       </Section>
     </>

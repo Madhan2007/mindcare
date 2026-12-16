@@ -9,6 +9,7 @@ import {
   formatDateShort,
   formatDateLong,
   formatTime,
+  formatTimezoneShort,
   formatWeekday,
   toDateKey,
 } from '@/lib/datetime';
@@ -96,7 +97,8 @@ export function RescheduleDialog({
       <div>
         <p className="text-sm text-muted">
           Current time: {formatDateLong(new Date(appointment.startsAt), timezone)} at{' '}
-          {formatTime(new Date(appointment.startsAt), timezone)} IST
+          {formatTime(new Date(appointment.startsAt), timezone)}{' '}
+          {formatTimezoneShort(new Date(appointment.startsAt), timezone)}
         </p>
 
         <div className="mt-4 -mx-1 flex gap-2 overflow-x-auto px-1 pb-2 hide-scrollbar">
@@ -188,7 +190,8 @@ export function RescheduleDialog({
           <p className="mt-3 flex items-center gap-1.5 text-xs text-success">
             <Check aria-hidden="true" className="size-3.5" />
             New time selected: {formatDateLong(new Date(selectedSlot), timezone)} at{' '}
-            {formatTime(new Date(selectedSlot), timezone)} IST
+            {formatTime(new Date(selectedSlot), timezone)}{' '}
+            {formatTimezoneShort(new Date(selectedSlot), timezone)}
           </p>
         ) : null}
       </div>

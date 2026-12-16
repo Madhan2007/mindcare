@@ -35,16 +35,16 @@ the visible UI uses client, support team, conversation and MindCare language.
 - TanStack Query for repository-backed data and mutations.
 - React Hook Form + Zod for the enquiry, profile and admin edit forms.
 - Lucide React icons; DM Serif Display + Inter via Google Fonts with system fallbacks.
+- `three`, `@react-three/fiber`, and `@react-three/drei` (isolated behind a lazy `HeroScene` boundary in `src/features/hero3d/`) for the procedural "Still Bloom" 3D hero sculpture.
+- `motion` (`LazyMotion` + `domAnimation`) for reduced-motion-safe scroll reveals, accessible FAQ accordions, and header navigation indicators.
 - Scripts: `dev`, `build`, `preview`, `typecheck`, `lint`, `test`, `test:watch`.
 
 ### Design system (`src/components/ui`, `src/styles/index.css`)
 
-- Warm beige/sage/forest palette, serif display headings, 8px spacing rhythm and soft surfaces.
-- `Button`, `buttonClasses`, `Card`, `Badge`/`StatusBadge`, `Avatar`, `Container`, `Section`,
-  `PageHeader`, form fields, `Dialog`, `ConfirmDialog`, `Toast`, `DataTable`, `MetricCard`,
-  `EmptyState`, `ErrorState`, `Skeleton`.
-- `HeroArtwork`, `ResourceCover` and `ResourceCard` use CSS/SVG art; no stock photography.
-- Focus-visible styles globally, reduced-motion support, skip link, semantic landmarks.
+- Warm beige/sage/forest palette, fluid `clamp()` display heading scale, `.eyebrow` / `<Eyebrow>` rule motif, `.surface-grain` atmosphere, 8px spacing rhythm and soft surfaces.
+- `Button` (44px min touch target on `sm`), `buttonClasses`, `Card` (`interactive` hover/focus-within support), `Badge`/`StatusBadge` (12px min text), `Avatar`, `Container`, `Section`, `PageHeader` (`meta` and `tone` slots), `Eyebrow`, form fields, `Dialog`, `ConfirmDialog`, `Toast`, `DataTable`, `MetricCard` (icon slot), `EmptyState`, `ErrorState`, `Skeleton` (shimmer).
+- `HeroCanvas` lazily renders `StillBloom` (procedural nested organic ribbons, stone plinth, river pebbles) when WebGL is available and `prefers-reduced-motion` is off, falling back cleanly to `HeroFallback` SVG. `ResourceCover` renders category-specific editorial SVG compositions; no stock photography.
+- Focus-visible styles globally (plus `.focus-on-dark` on dark surfaces), reduced-motion support, `useFocusTrap` across `Dialog`, `PublicHeader` mobile drawer, and `DashboardShell` mobile drawer, skip link, semantic landmarks.
 
 ### Layouts and navigation
 
@@ -132,34 +132,26 @@ the visible UI uses client, support team, conversation and MindCare language.
 - Admin → Settings → Reset demo data restores the seed.
 - **No `isDemo` or `verificationStatus` fields remain in types or mock data** — all demo
   flags have been removed as part of the production-ready transformation.
-- **AuthProvider initializes as `null`** (no localStorage demo session persistence) and
-  production connects to Supabase Auth.
+- **AuthProvider initializes as `null`** (no `localStorage` demo session persistence); in-memory `signInAs` switches between preview identities for portal review while production connects to Supabase Auth.
 
 ## Verification
 
-Last verified: 7 Dec 2026
+Last verified: 16 Dec 2026
 
 | Command | Result |
 |---|---|
 | `npm run typecheck` | Pass (exit 0, no diagnostics) |
-| `npm run lint` | Pass (exit 0, 0 errors, 9 pre-existing warnings) |
-| `npm run test` | Pass (4 files, 28 tests) |
-| `npm run build` | Pass (exit 0, 294 ms) |
+| `npm run lint` | Pass (exit 0, 0 errors, 8 pre-existing warnings) |
+| `npm run test` | Pass (4 files, 33 tests) |
+| `npm run build` | Pass (exit 0) |
 
-Build output: main bundle `dist/assets/index-*.js` 404.89 kB (125.05 kB gzip); CSS is split into
-the main stylesheet and route chunks. Each route is a separate lazy chunk.
+Build output: `dist/assets/HomePage-*.js` ~34 kB (~11 kB gzip) with `three`/`@react-three/fiber`/`@react-three/drei` isolated in the lazy `dist/assets/HeroScene-*.js` chunk (~979 kB / ~264 kB gzip) loaded only when WebGL is supported and `prefers-reduced-motion` is not active.
 
-Manual browser checks (Playwright against the Vite dev server):
+Headless Chromium (Playwright) verification against the Vite dev server:
 
-- All public routes render with a single `h1`, zero console errors and zero console warnings.
-- `/book` enquiry completed end-to-end; the confirmation panel appeared and the record was saved
-  to `localStorage`. An empty submit showed validation messages.
-- Demo login → client dashboard renders online conversation language with no clinic/in-person copy.
-- FAQ disclosure opens and shows its answer; resource filters update `?category=` and the card
-  count; the mobile menu opens and closes with Escape.
-- Mobile (360px and 390px), tablet (768px), laptop (1024px) and desktop (1440px) checked for
-  horizontal overflow: none observed.
-- Public routes return HTTP 200 through the Vite dev server.
+- Checked `/`, `/services`, `/resources`, `/faq`, `/book`, `/login`, and Client, Support-team, and MindCare admin portals across `360px`, `390px`, `768px`, `1024px`, and `1440px` viewports: single `h1`, zero console/page errors, zero horizontal overflow.
+- Verified 3D WebGL canvas mounts cleanly on `/` and falls back to static `HeroFallback` SVG under `prefers-reduced-motion: reduce`.
+- Verified WCAG AA token contrast checks via `.opencode/skills/antislop-human/contrast-check.py` (4.76:1 to 12.36:1 across tested pairs).
 
 ## Deployment-ready state
 

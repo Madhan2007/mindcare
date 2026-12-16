@@ -22,7 +22,13 @@ import { useAuth } from '@/features/auth/context';
 import { useClinic, useAvailabilityExceptions } from '@/features/admin/hooks';
 import { usePsychologistById } from '@/features/psychologists/hooks';
 import { clinicToday } from '@/data/repositories';
-import { clinicWallTimeToUtc, formatDateLong, formatTime, relativeDayLabel } from '@/lib/datetime';
+import {
+  clinicWallTimeToUtc,
+  formatDateLong,
+  formatTime,
+  formatTimezoneShort,
+  relativeDayLabel,
+} from '@/lib/datetime';
 
 export function PsychologistDashboardPage() {
   useDocumentTitle('Today’s schedule');
@@ -80,18 +86,25 @@ export function PsychologistDashboardPage() {
             <MetricCard
               label="Today"
               value={todaysAppointments.length}
-              hint={todayLabel === 'Today' ? 'Visits scheduled today' : `Clinic date ${todayKey}`}
+              hint={
+                todayLabel === 'Today'
+                  ? 'Conversations scheduled today'
+                  : `Service date ${todayKey}`
+              }
+              icon={<CalendarCheck2 aria-hidden="true" className="size-4" />}
             />
             <MetricCard
               label="Upcoming"
               value={upcoming.length}
               hint="Requested or confirmed, still ahead"
+              icon={<CalendarClock aria-hidden="true" className="size-4" />}
             />
             <MetricCard
               label="Awaiting confirmation"
               value={pendingCount}
               hint="Demo requests you can confirm"
               tone={pendingCount > 0 ? 'sage' : 'paper'}
+              icon={<ClipboardList aria-hidden="true" className="size-4" />}
             />
           </div>
 
@@ -123,7 +136,7 @@ export function PsychologistDashboardPage() {
                       <span>
                         <span className="font-semibold text-forest">
                           {exception.type === 'clinic_closed'
-                            ? 'Clinic closed'
+                            ? 'MindCare closed'
                             : exception.type === 'leave'
                               ? 'Leave'
                               : 'Break'}
@@ -142,7 +155,7 @@ export function PsychologistDashboardPage() {
               <div className="mt-4 space-y-3">
                 {todaysAppointments.length === 0 ? (
                   <p className="rounded-control border border-dashed border-border px-4 py-8 text-center text-sm text-muted">
-                    No visits scheduled today. Use the schedule page to look ahead.
+                    No conversations scheduled today. Use the schedule page to look ahead.
                   </p>
                 ) : (
                   todaysAppointments.map((appointment) => (
@@ -176,9 +189,10 @@ export function PsychologistDashboardPage() {
                           <p className="font-semibold text-forest">
                             {appointment.patientSnapshot.fullName}
                           </p>
-                          <p className="text-xs text-ink/70">
+                          <p className="text-xs text-ink/75">
                             {formatDateLong(new Date(appointment.startsAt), timezone)} ·{' '}
-                            {formatTime(new Date(appointment.startsAt), timezone)} IST
+                            {formatTime(new Date(appointment.startsAt), timezone)}{' '}
+                            {formatTimezoneShort(new Date(appointment.startsAt), timezone)}
                           </p>
                           <p className="text-xs text-muted">{service?.name ?? 'Service'}</p>
                         </li>
@@ -230,7 +244,7 @@ export function PsychologistDashboardPage() {
                       className="flex items-center gap-2.5 rounded-control px-2 py-2 text-sm text-forest hover:bg-sage-light/60"
                     >
                       <CalendarCheck2 aria-hidden="true" className="size-4 text-sage" />
-                      Public profile
+                      Team profile
                     </Link>
                   </li>
                 </ul>
@@ -239,9 +253,9 @@ export function PsychologistDashboardPage() {
               <Card tone="cream" padding="lg">
                 <h2 className="text-lg">Client details</h2>
                 <p className="mt-2 text-sm leading-relaxed text-muted">
-                  You see only the minimum contact details needed for visit logistics. This demo
-                  does not store clinical notes, and neither should production without a reviewed
-                  clinical records design.
+                  You see only the minimum contact details needed for conversation logistics. This
+                  demo does not store clinical notes, and neither should production without a
+                  reviewed clinical records design.
                 </p>
               </Card>
             </div>

@@ -17,6 +17,7 @@ import {
   buttonClasses,
 } from '@/components/ui';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { Reveal } from '@/components/shared/Reveal';
 import { EmergencyNotice } from '@/components/shared/Notices';
 import { useDocumentTitle } from '@/features/appointments/utils';
 
@@ -75,7 +76,8 @@ export function AboutPage() {
 
       <Section tone="paper">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <Reveal variant="rise" once>
+            <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
             <div>
               <SectionHeading
                 eyebrow="What we stand for"
@@ -100,13 +102,15 @@ export function AboutPage() {
                 immediate danger, we will point you to emergency services.
               </p>
             </div>
-          </div>
+            </div>
+          </Reveal>
         </Container>
       </Section>
 
       <Section tone="cream">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <Reveal variant="rise" once>
+            <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <SectionHeading
               eyebrow="Our approach"
               title="What you can expect."
@@ -125,6 +129,7 @@ export function AboutPage() {
               </p>
             </div>
           </div>
+          </Reveal>
         </Container>
       </Section>
 
@@ -135,9 +140,13 @@ export function AboutPage() {
             title="Six commitments we try to keep visible."
             align="center"
           />
-          <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
-            {values.map((value) => (
+          <Reveal variant="rise" once>
+            <ul className="mt-10 grid gap-x-10 sm:grid-cols-2">
+            {values.map((value, index) => (
               <li key={value.title} className="flex gap-4 border-t border-border/80 py-5">
+                <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-forest text-paper font-semibold text-xs">
+                  {index + 1}
+                </span>
                 <value.icon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-sage-deep" />
                 <div>
                   <h3 className="text-lg leading-snug">{value.title}</h3>
@@ -146,12 +155,14 @@ export function AboutPage() {
               </li>
             ))}
           </ul>
+          </Reveal>
         </Container>
       </Section>
 
       <Section tone="sage">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <Reveal variant="rise" once>
+            <div className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
             <div>
               <SectionHeading
                 eyebrow="Our team"
@@ -188,6 +199,7 @@ export function AboutPage() {
               </Link>
             </Card>
           </div>
+          </Reveal>
           <div className="mt-8">
             <EmergencyNotice />
           </div>

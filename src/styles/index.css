@@ -57,14 +57,33 @@
     text-rendering: optimizeLegibility;
   }
 
-  h1,
-  h2,
-  h3,
-  h4 {
+  h1 {
     @apply font-display text-balance text-forest;
+    font-size: clamp(2.35rem, 3.2vw + 1.45rem, 4.35rem);
+    font-weight: 400;
+    letter-spacing: -0.014em;
+    line-height: 1.06;
+  }
+  h2 {
+    @apply font-display text-balance text-forest;
+    font-size: clamp(1.85rem, 2.2vw + 1.15rem, 3rem);
     font-weight: 400;
     letter-spacing: -0.012em;
     line-height: 1.12;
+  }
+  h3 {
+    @apply font-display text-balance text-forest;
+    font-size: clamp(1.35rem, 1.4vw + 0.95rem, 2rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.16;
+  }
+  h4 {
+    @apply font-display text-balance text-forest;
+    font-size: clamp(1.15rem, 0.8vw + 0.95rem, 1.5rem);
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    line-height: 1.22;
   }
 
   p {
@@ -161,6 +180,39 @@
     @apply font-semibold text-forest;
   }
 
+  .eyebrow {
+    @apply inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] text-sage-deep uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    display: block;
+    width: 1.5rem;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.65;
+    flex-shrink: 0;
+  }
+
+  .surface-grain {
+    background-image: radial-gradient(rgb(73 63 53 / 0.045) 0.75px, transparent 0.75px);
+    background-size: 16px 16px;
+  }
+
+  .focus-on-dark:focus-visible {
+    outline-color: var(--color-paper);
+  }
+
+  .skeleton-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgb(233 238 231 / 0.75) 25%,
+      rgb(255 252 246 / 0.9) 50%,
+      rgb(233 238 231 / 0.75) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s var(--ease-gentle) infinite;
+  }
+
   .hide-scrollbar {
     scrollbar-width: none;
   }
@@ -182,6 +234,23 @@
   .animate-fade {
     animation: fade 260ms var(--ease-gentle) both;
   }
+
+  .duration-fast {
+    transition-duration: 150ms;
+    transition-timing-function: var(--ease-gentle);
+  }
+
+  .duration-base {
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-gentle);
+  }
+
+  .hover-lift {
+    transition: transform var(--ease-gentle) 220ms;
+  }
+  .hover-lift:hover {
+    transform: translateY(-2px);
+  }
 }
 
 @keyframes rise {
@@ -201,6 +270,15 @@
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
   }
 }
 

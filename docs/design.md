@@ -23,7 +23,7 @@ For UI, copy, people, mobile layout, code comments, or a pixel clone from a refe
 - **Typography:** DM Serif Display gives headings an editorial, human voice; Inter keeps forms, metadata and dashboards legible at small sizes.
 - **Radius:** 12px controls, 20px cards and 28px feature panels create a three-step hierarchy so pills stay reserved for status and filters.
 - **Shadow:** elevation marks floating layers only (dialogs, drawers, hero artwork); flat cards use borders so the page does not look like it is hovering.
-- **Motion:** 150–220ms fades and rises clarify state changes (drawer, confirmation, accordion); there is no decorative looping motion.
+- **Motion:** 150–220ms transitions clarify state changes (drawer, accordion, confirmation), plus subtle viewport `Reveal` rises (`motion/react` `LazyMotion`) and a gentle breathing/pointer-responsive "Still Bloom" 3D hero sculpture (`src/features/hero3d/`) on WebGL-capable devices. Reduced-motion preferences disable 3D animation and reveal transforms in favour of the static `HeroFallback` SVG.
 - **Theme:** a single light theme is deliberate: the calm daylight palette is part of the brand, and no dark mode is planned for this phase.
 - **Composition:** sections alternate between two-column prose, a full-bleed forest statement, bordered lists and card grids so the page has rhythm without repeating one template.
 
@@ -276,14 +276,15 @@ Target WCAG 2.2 AA:
 
 Core components:
 
-- `Container`, `Section`, `SectionHeading`, `PageHeader`
+- `Container`, `Section`, `SectionHeading`, `PageHeader`, `Eyebrow`
 - `PublicHeader`, `PublicFooter`, `Wordmark`
 - `Button`, `Badge`, `Avatar`, `Card`
 - `TextField`, `TextareaField`, `SelectField`, `CheckboxField`, `FieldShell`
 - `EmptyState`, `ErrorState`, `LoadingPanel`, `Skeleton`, `Dialog`, `ConfirmDialog`, `Toast`
 - `MetricCard`, `DataTable`, `StatusBadge`
-- `FaqList`, `HeroArtwork`, `ResourceCover`, `ResourceCard`
+- `FaqList`, `HeroArtwork`, `HeroCanvas` (`StillBloom` + `HeroFallback`), `Reveal`, `ResourceCover`, `ResourceCard`
 - `PatientLayout`, `PsychologistLayout`, `AdminLayout` via `DashboardShell`
+- `useFocusTrap` (`src/hooks/useFocusTrap.ts`) for dialogs and mobile navigation drawers
 
 ## 18. Definition of visual completion
 

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
+import { Eyebrow } from './Eyebrow';
 
 export function SectionHeading({
   eyebrow,
@@ -25,11 +26,7 @@ export function SectionHeading({
       )}
     >
       <div className={cn('max-w-2xl', align === 'center' && 'mx-auto')}>
-        {eyebrow ? (
-          <p className="mb-2 text-sm font-medium text-sage-deep">
-            {eyebrow}
-          </p>
-        ) : null}
+        {eyebrow ? <Eyebrow className="mb-3">{eyebrow}</Eyebrow> : null}
         <h2 className="text-3xl leading-[1.1] sm:text-4xl">{title}</h2>
         {description ? (
           <p className="mt-3 text-base leading-relaxed text-muted sm:text-lg">{description}</p>

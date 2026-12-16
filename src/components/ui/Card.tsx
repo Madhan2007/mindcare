@@ -6,6 +6,7 @@ interface CardProps extends HTMLAttributes<HTMLElement> {
   as?: 'div' | 'article' | 'section' | 'li';
   tone?: 'paper' | 'cream' | 'sage' | 'forest';
   padding?: 'none' | 'sm' | 'md' | 'lg';
+  interactive?: boolean;
 }
 
 const tones = {
@@ -28,6 +29,7 @@ export function Card({
   as = 'div',
   tone = 'paper',
   padding = 'md',
+  interactive = false,
   ...rest
 }: CardProps) {
   const Tag: ElementType = as;
@@ -38,6 +40,8 @@ export function Card({
         tones[tone],
         paddings[padding],
         tone === 'forest' && '[&_h2]:text-paper [&_h3]:text-paper',
+        interactive &&
+          'hover:border-sage/60 hover:shadow-soft transition-[border-color,box-shadow] duration-base focus-within:border-forest focus-within:shadow-lift outline-none',
         className,
       )}
       {...rest}

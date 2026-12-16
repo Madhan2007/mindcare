@@ -352,7 +352,7 @@ export function AdminServicesPage() {
           rows={services}
           columns={columns}
           getRowKey={(service) => service.id}
-          caption="Service catalogue"
+          caption="Support format catalogue"
         />
       )}
 

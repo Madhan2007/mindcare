@@ -8,6 +8,7 @@ import {
   formatDayOfMonth,
   formatMonthShort,
   formatTime,
+  formatTimezoneShort,
   formatWeekday,
 } from '@/lib/datetime';
 
@@ -48,20 +49,21 @@ export function AppointmentCard({
     <Card
       as="article"
       padding="md"
-      className={isPast ? 'opacity-80' : undefined}
+      interactive={Boolean(detailsHref)}
+      className={isPast ? 'opacity-85' : undefined}
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
         <div
-          className="flex w-full shrink-0 flex-row items-center gap-3 rounded-control bg-sage-light/70 px-3 py-2 sm:w-[5.5rem] sm:flex-col sm:gap-0.5 sm:py-3"
+          className="flex w-full shrink-0 flex-row items-center gap-3 rounded-control border border-sage/20 bg-sage-light/70 px-3 py-2 sm:w-[5.5rem] sm:flex-col sm:gap-0.5 sm:py-3"
           aria-hidden="true"
         >
-          <span className="text-[0.65rem] font-semibold tracking-wide text-muted uppercase">
+          <span className="text-xs font-semibold tracking-wide text-muted uppercase">
             {formatWeekday(startsAt, timezone)}
           </span>
           <span className="font-display text-2xl leading-none text-forest">
             {formatDayOfMonth(startsAt, timezone)}
           </span>
-          <span className="text-[0.65rem] font-semibold tracking-wide text-muted uppercase">
+          <span className="text-xs font-semibold tracking-wide text-muted uppercase">
             {formatMonthShort(startsAt, timezone)}
           </span>
         </div>
@@ -92,7 +94,7 @@ export function AppointmentCard({
             <span className="inline-flex items-center gap-1.5">
               <Clock aria-hidden="true" className="size-3.5 text-sage" />
               {formatTime(startsAt, timezone)}–{formatTime(endsAt, timezone)}
-              <span className="text-xs text-muted">IST</span>
+              <span className="text-xs text-muted">{formatTimezoneShort(startsAt, timezone)}</span>
             </span>
             <span className="text-xs text-muted">
               {formatDateLong(startsAt, timezone)}

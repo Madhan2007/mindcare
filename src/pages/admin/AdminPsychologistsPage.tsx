@@ -370,7 +370,7 @@ export function AdminPsychologistsPage() {
           rows={filtered}
           columns={columns}
           getRowKey={(item) => item.id}
-          caption="Psychologist profiles"
+          caption="Support team profiles"
         />
       )}
 

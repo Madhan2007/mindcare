@@ -15,6 +15,7 @@ import {
   buttonClasses,
 } from '@/components/ui';
 import { PageHeader } from '@/components/ui/PageHeader';
+import { Reveal } from '@/components/shared/Reveal';
 import { EmergencyNotice } from '@/components/shared/Notices';
 import { useDocumentTitle } from '@/features/appointments/utils';
 import { contactConfig, whatsappHref, whatsappIsAvailable } from '@/config/contact';
@@ -44,21 +45,24 @@ export function ContactPage() {
     <>
       <section className="surface-wash border-b border-border/60">
         <Container className="py-12 sm:py-16">
-          <PageHeader
-            eyebrow="Contact"
-            title="You can start with a simple hello."
-            description="Reach out through WhatsApp, email or the request form. We will talk about what you are looking for and how MindCare can help: no diagnosis, no pressure."
-          />
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Badge tone="sage">Online support</Badge>
-            <Badge tone="sand">Placeholder contact details</Badge>
-          </div>
+          <Reveal variant="fade" once>
+            <PageHeader
+              eyebrow="Contact"
+              title="You can start with a simple hello."
+              description="Reach out through WhatsApp, email or the request form. We will talk about what you are looking for and how MindCare can help: no diagnosis, no pressure."
+            />
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <Badge tone="sage">Online support</Badge>
+              <Badge tone="sand">Placeholder contact details</Badge>
+            </div>
+          </Reveal>
         </Container>
       </section>
 
       <Section tone="cream">
         <Container>
-          <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+          <Reveal variant="rise" once>
+            <div className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
             <div className="space-y-5">
               <Card padding="lg">
                 <div className="flex items-start gap-4">
@@ -199,12 +203,14 @@ export function ContactPage() {
           <div className="mt-8">
             <EmergencyNotice />
           </div>
+          </Reveal>
         </Container>
       </Section>
 
       <Section tone="paper">
         <Container>
-          <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <Reveal variant="rise" once>
+            <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
             <SectionHeading
               eyebrow="Before you write"
               title="You do not have to know what to say."
@@ -228,6 +234,7 @@ export function ContactPage() {
               </p>
             </div>
           </div>
+          </Reveal>
         </Container>
       </Section>
     </>

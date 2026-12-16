@@ -165,6 +165,22 @@ export function formatTime(date: Date, timeZone: string = CLINIC_TIMEZONE_FALLBA
   }).format(date);
 }
 
+/** Short timezone abbreviation for a given IANA zone, e.g. "IST" for Asia/Kolkata. */
+export function formatTimezoneShort(
+  date: Date,
+  timeZone: string = CLINIC_TIMEZONE_FALLBACK,
+): string {
+  try {
+    const parts = new Intl.DateTimeFormat('en-IN', {
+      timeZone,
+      timeZoneName: 'short',
+    }).formatToParts(date);
+    return parts.find((part) => part.type === 'timeZoneName')?.value ?? timeZone;
+  } catch {
+    return timeZone;
+  }
+}
+
 export function formatDateTime(
   date: Date,
   timeZone: string = CLINIC_TIMEZONE_FALLBACK,

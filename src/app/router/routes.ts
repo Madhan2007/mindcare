@@ -21,6 +21,8 @@ export interface NavItem {
   icon: LucideIcon;
   end?: boolean;
   description?: string;
+  /** Optional section group heading this item belongs to (e.g. "Work", "Settings"). */
+  group?: string;
 }
 
 export interface PublicNavItem {
@@ -105,48 +107,56 @@ export const adminNav: ReadonlyArray<NavItem> = [
     to: '/admin/dashboard',
     icon: LayoutDashboard,
     description: 'Operational summary',
+    group: 'Operations',
   },
   {
     label: 'Conversations',
     to: '/admin/appointments',
     icon: CalendarClock,
     description: 'Search, filter and update demo requests',
+    group: 'Operations',
   },
   {
     label: 'Support team',
     to: '/admin/psychologists',
     icon: Stethoscope,
     description: 'Dashboard profiles and status',
+    group: 'Team',
   },
   {
     label: 'Clients',
     to: '/admin/patients',
     icon: Users,
     description: 'Minimum operational contact details',
+    group: 'Team',
   },
   {
     label: 'Support formats',
     to: '/admin/services',
     icon: ClipboardList,
     description: 'Conversation formats and enquiry display',
+    group: 'Catalogue',
   },
   {
     label: 'Availability',
     to: '/admin/availability',
     icon: CalendarClock,
     description: 'Working hours, leave and closures',
+    group: 'Catalogue',
   },
   {
     label: 'Reviews',
     to: '/admin/reviews',
     icon: Star,
     description: 'Moderate optional sample reviews',
+    group: 'Catalogue',
   },
   {
     label: 'Settings',
     to: '/admin/settings',
     icon: Settings,
     description: 'MindCare details and booking policy',
+    group: 'Settings',
   },
 ];
 

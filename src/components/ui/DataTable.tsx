@@ -32,13 +32,13 @@ export function DataTable<T>({ rows, columns, getRowKey, emptyState, caption }: 
         <table className="w-full border-collapse text-left text-sm">
           {caption ? <caption className="sr-only">{caption}</caption> : null}
           <thead>
-            <tr className="border-b border-border bg-cream/70">
+            <tr className="border-b border-border bg-cream/85">
               {columns.map((column) => (
                 <th
                   key={column.key}
                   scope="col"
                   className={cn(
-                    'px-4 py-3 text-xs font-semibold tracking-wide text-muted uppercase',
+                    'px-4 py-3.5 text-xs font-semibold tracking-wide text-muted uppercase',
                     column.className,
                   )}
                 >
@@ -51,10 +51,10 @@ export function DataTable<T>({ rows, columns, getRowKey, emptyState, caption }: 
             {rows.map((row) => (
               <tr
                 key={getRowKey(row)}
-                className="border-b border-border/70 last:border-0 hover:bg-cream/40"
+                className="border-b border-border/70 transition-colors duration-fast last:border-0 hover:bg-sage-light/25"
               >
                 {columns.map((column) => (
-                  <td key={column.key} className={cn('px-4 py-3 align-top', column.className)}>
+                  <td key={column.key} className={cn('px-4 py-3.5 align-top', column.className)}>
                     {column.render(row)}
                   </td>
                 ))}
@@ -67,7 +67,7 @@ export function DataTable<T>({ rows, columns, getRowKey, emptyState, caption }: 
       <ul className="space-y-3 sm:hidden">
         {rows.map((row) => (
           <li key={getRowKey(row)} className="rounded-card border border-border bg-paper p-4">
-            <dl className="space-y-2">
+            <dl className="space-y-2.5">
               {columns
                 .filter((column) => !column.hideOnMobile)
                 .map((column) => (
@@ -90,11 +90,13 @@ export function MetricCard({
   label,
   value,
   hint,
+  icon,
   tone = 'paper',
 }: {
   label: string;
   value: string | number;
   hint?: string;
+  icon?: ReactNode;
   tone?: 'paper' | 'sage' | 'forest';
 }) {
   return (
@@ -106,24 +108,37 @@ export function MetricCard({
         tone === 'forest' && 'border-forest bg-forest text-paper',
       )}
     >
+      <div className="flex items-center justify-between gap-2">
+        <p
+          className={cn(
+            'text-xs font-semibold tracking-[0.12em] uppercase',
+            tone === 'forest' ? 'text-paper/80' : 'text-muted',
+          )}
+        >
+          {label}
+        </p>
+        {icon ? (
+          <span
+            aria-hidden="true"
+            className={cn(
+              'flex size-7 items-center justify-center rounded-full',
+              tone === 'forest' ? 'bg-paper/12 text-sand' : 'bg-sage-light text-forest',
+            )}
+          >
+            {icon}
+          </span>
+        ) : null}
+      </div>
       <p
         className={cn(
-          'text-xs font-semibold tracking-[0.12em] uppercase',
-          tone === 'forest' ? 'text-paper/70' : 'text-muted',
-        )}
-      >
-        {label}
-      </p>
-      <p
-        className={cn(
-          'mt-2 font-display text-3xl leading-none',
+          'mt-2.5 font-display text-3xl leading-none tabular-nums',
           tone === 'forest' ? 'text-paper' : 'text-forest',
         )}
       >
         {value}
       </p>
       {hint ? (
-        <p className={cn('mt-1.5 text-xs', tone === 'forest' ? 'text-paper/60' : 'text-muted')}>
+        <p className={cn('mt-2 text-xs', tone === 'forest' ? 'text-paper/80' : 'text-muted')}>
           {hint}
         </p>
       ) : null}
